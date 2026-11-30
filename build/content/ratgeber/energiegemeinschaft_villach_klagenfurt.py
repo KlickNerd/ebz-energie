@@ -3,6 +3,9 @@
 Migriert von ebz-photovoltaik.at/energiegemeinschaft-villach-klagenfurt/ (Stand August 2026),
 Inhalt freigegeben, auf die Ratgeber-Vorlage umgestellt. Veraltete Adresse der Quelle durch
 die einzig gültige NAP (Triglavstraße 15) ersetzt.
+30.11.2026: EBZ-Energiegemeinschaft (EEG) mit echten Konditionen (EBZ_EG in common.py) ergänzt,
+Rechenbeispiel von 10 ct*/14 ct* auf EBZ-Konditionen umgerechnet. Nahbereich wird nicht behauptet,
+sondern bei der Anmeldung vom Netzbetreiber geprüft.
 """
 
 import os
@@ -11,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG, eg_anmelden
 
 ARTICLE = {
     "slug": "energiegemeinschaft-villach-klagenfurt",
@@ -21,8 +24,9 @@ ARTICLE = {
     "eyebrow": "Energiegemeinschaft · Villach und Klagenfurt",
     "crumb_label": "Energiegemeinschaft Villach und Klagenfurt",
     "h1": "Energiegemeinschaft in Villach und Klagenfurt: bis zu 57 Prozent weniger Netzentgelt, Ihr Strom bleibt in der Stadt",
-    "lead": ("EBZ Energie sitzt in der Villacher Triglavstraße und baut mit dem Partner energyfamily die "
-             "Energiegemeinschaft für Zentralkärnten auf. So machen Sie mit, als Erzeuger oder als Abnehmer."),
+    "lead": ("EBZ Energie sitzt in der Villacher Triglavstraße und betreibt mit dem Partner energyfamily die "
+             "EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft. So machen Sie mit, als Erzeuger oder "
+             "als Abnehmer."),
     "chips": [
         "<b>Villach, Klagenfurt</b> und Umland",
         "Lokal: <b>minus 57 %</b> Netzentgelt",
@@ -30,7 +34,7 @@ ARTICLE = {
         "Beratung <b>vor Ort</b>",
     ],
     "date_published": "2026-08-10",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "gen_hero",
     "hero_alt": "Photovoltaikanlage auf einem Wohnhausdach in Villach mit Blick über die Stadt",
 
@@ -38,17 +42,20 @@ ARTICLE = {
         "In Villach und Klagenfurt ist die Dichte an PV-Anlagen und Abnehmern hoch. Das ist ideal für lokale "
         "Erneuerbare-Energie-Gemeinschaften (EEG) am selben Trafo mit dem vollen Netzentgelt-Abschlag von 57 Prozent.",
         "Sie brauchen keine eigene Anlage: Mieter, Wohnungseigentümer und Betriebe können als Abnehmer beitreten und "
-        "günstigen Solarstrom aus der Nachbarschaft beziehen, typisch 120 bis 150 Euro Ersparnis im Jahr*.",
-        "Erzeuger mit 10 kWp bekommen einen fixen EG-Preis*: Bei niedrigem OeMAG-Tarif wie im Juli 2026 (6,146 ct) "
-        "bringt das im Beispiel bis zu 250 Euro Mehrerlös* im Jahr, bei hohem Tarif wie im Oktober 2026 (14,874 ct) "
+        "günstigen Solarstrom aus der Nachbarschaft beziehen, in der EBZ-Energiegemeinschaft im Beispiel rund 135 "
+        "bis 170 Euro im Jahr* (regional bzw. lokal, nach Servicegebühr).",
+        "Erzeuger mit 10 kWp bekommen einen fixen EG-Preis: Bei niedrigem OeMAG-Tarif wie im Juli 2026 (6,146 ct) "
+        "bringt das im Beispiel rund 100 Euro mehr* im Jahr, bei hohem Tarif wie im Oktober 2026 (14,874 ct) "
         "zahlt die OeMAG mehr.",
-        "EBZ Energie nimmt Sie direkt vor Ort auf, übernimmt die Zählpunktfreigabe beim Netzbetreiber (Kärnten Netz, "
-        "im Stadtgebiet Klagenfurt die Energie Klagenfurt GmbH) und rechnet über energyfamily ab. Start ab dem Folgemonat nach der Anmeldung.",
+        f"EBZ Energie aus Villach betreibt die EBZ-Energiegemeinschaft: {EBZ_EG['bezug_str']} Cent netto je kWh für "
+        f"Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr, Anmeldung online über energyfamily. Ob "
+        "Ihr Zählpunkt im Nahbereich liegt, prüft der Netzbetreiber (Kärnten Netz, im Stadtgebiet Klagenfurt die "
+        "Energie Klagenfurt GmbH) bei der Anmeldung. Start ab dem Folgemonat.",
     ],
     "kpis": [
         ("~4 bis 5 ct", "Netzentgelt-Ersparnis je EG-kWh, lokal*"),
         ("1,5 ct", "Elektrizitätsabgabe ab 2027 je kWh, entfällt in der EEG (2026: 0,1 ct)"),
-        ("10 ct*", "fixer EG-Preis Erzeuger, OeMAG 2026: 6,146 bis 14,874 ct"),
+        (f"{EBZ_EG['einsp_str']} ct", "EBZ-Vergütung je eingespeister kWh netto, OeMAG 2026: 6,146 bis 14,874 ct"),
         ("0 €", "Wechselkosten, Lieferant bleibt"),
     ],
 
@@ -62,8 +69,10 @@ unsere {a('referenzen', 'Referenzprojekte')}). Sie alle speisen mittags Übersch
 von den Nachbarn aus dem Netz bezogen wird. Die Energiegemeinschaft macht aus dieser zufälligen Gleichzeitigkeit ein
 Geschäft zwischen Nachbarn.</p>
 <p>Schon im Juni 2024 hat EBZ-Gründer Mario Zintl in einem Interview mit Villach im Fokus angekündigt, eine
-Energiegemeinschaft mit einem attraktiven Cent-Preis für Einspeiser und Abnehmer anzubieten. Seit 2026 ist diese
-Leistung mit unserem Abrechnungspartner energyfamily verfügbar.</p>
+Energiegemeinschaft mit einem attraktiven Cent-Preis für Einspeiser und Abnehmer anzubieten. Heute betreibt EBZ die
+EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft mit Registrierung und Abrechnung über unseren Partner
+energyfamily: {EBZ_EG['bezug_str']} Cent netto für Bezug und Einspeisung, {EBZ_EG['service_str']} Cent
+Servicegebühr auf die gehandelte Menge.</p>
 {A.net([
     ("☀", "PV-Erzeuger", "speist den Überschuss tagsüber ins Ortsnetz ein"),
     ("◎", "Smart Meter", "misst Viertelstundenwerte, der Netzbetreiber ordnet zu"),
@@ -88,20 +97,30 @@ auch die {a('/buergerenergiegemeinschaft/', 'Bürgerenergiegemeinschaft (BEG)')}
 Mitglieder lokaler und regionaler EEGs den reduzierten Netztarif; BEG und Peer-to-Peer im Nahbereich sollen ihn
 nach heutigem Stand ab 1. Jänner 2027 erhalten, die Höhe legt dann die E-Control fest. Wie die Modelle sich
 unterscheiden, erklärt der {a('/energiegemeinschaft/#elwg', 'Leitartikel zur Energiegemeinschaft')}.</p>
+<p>So sieht die Rechnung mit den Konditionen der EBZ-Energiegemeinschaft aus. Ob Ihr Anschluss lokal oder regional
+zur Gemeinschaft gehört, prüft der Netzbetreiber bei der Anmeldung, deshalb stehen beide Werte in der Tabelle.</p>
 {A.table(
     ["Rolle", "Annahmen*", "Vorteil im Jahr*"],
     [
-        ["Abnehmer ohne PV", "3.500 kWh Verbrauch, 40 % aus der Gemeinschaft, 14 ct EG-Preis statt 17 ct Lieferant, "
-         "plus Netz- und Abgabenersparnis (Elektrizitätsabgabe Stand 2027)", "rund 130 € vor Mitgliedsbeitrag"],
-        ["Erzeuger mit 10 kWp", "Überschuss zum fixen EG-Preis statt zum schwankenden OeMAG-Tarif (Juli 2026: 6,146 ct, Oktober 2026: 14,874 ct)",
-         "bis 250 € Mehrerlös beim Juli-Wert, beim Oktober-Wert weniger als bei der OeMAG"],
+        ["Abnehmer ohne PV", f"3.500 kWh Verbrauch, 40 % aus der Gemeinschaft (1.400 kWh), {EBZ_EG['bezug_str']} ct "
+         f"Bezugspreis plus {EBZ_EG['service_str']} ct Servicegebühr statt 17 ct* Lieferant, plus Netz- und "
+         "Abgabenersparnis (Elektrizitätsabgabe Stand 2027)", "rund 170 € lokal, rund 135 € regional"],
+        ["Erzeuger mit 10 kWp", f"rund 7.000 kWh Überschuss, 60 % davon in der Gemeinschaft (4.200 kWh): "
+         f"{EBZ_EG['einsp_str']} ct Vergütung, abzüglich {EBZ_EG['service_str']} ct Servicegebühr auf die gehandelte "
+         "Menge, statt OeMAG-Marktpreis (Juli 2026: 6,146 ct, Oktober 2026: 14,874 ct)",
+         "rund 100 € mehr beim Juli-Wert, rund 270 € weniger beim Oktober-Wert"],
     ],
     hl_cols=(2,),
 )}
-<p>Die genauen Werte hängen von den Tarifen der jeweiligen Gemeinschaft ab, rechnen Sie es im
+<p>Auf der Einspeiseseite ist der fixe Preis vor allem planbar, derzeit liegt er unter dem Herbst-Marktpreis der
+OeMAG. Der sichere Vorteil liegt beim eigenen Bezug, abends und im Winter sind auch PV-Besitzer Abnehmer. Ihre
+Werte hängen von Zuordnungsquote und Lieferantenpreis ab, rechnen Sie es im
 {a('eg_rechner', 'EG-Rechner')} mit Ihren Daten durch.</p>
-<p><small>*Beispielkonditionen: EG-Einspeisung 10 Cent, EG-Bezug 14 Cent je kWh, Netzentgelt-Richtwerte 2026. Jede
-Gemeinschaft legt ihre Preise selbst fest, die Konditionen nennen wir im Erstgespräch.</small></p>
+<p><small>*Beispielwerte: Lieferanten-Energiepreis 17 Cent netto, Netzentgelt-Richtwert 8,7 Cent je kWh
+(Netznutzung und Netzverlust, Netzebene 7) mit 57 Prozent (lokal) bzw. 28 Prozent (regional) Abschlag,
+Elektrizitätsabgabe 1,5 Cent (Stand 2027). Die Servicegebühr ist konservativ für Bezug und Einspeisung angesetzt.
+EBZ-Preise: Konditionen der EBZ-Energiegemeinschaft, Stand {EBZ_EG['stand']}, netto exkl. Steuern und
+Abgaben.</small></p>
 """),
         ("Mitmachen ohne eigene PV-Anlage", "ohne-pv", f"""
 <p>Das wird oft übersehen: Eine Energiegemeinschaft braucht Abnehmer, sonst bleibt der Überschuss im Netz. Wenn Sie in
@@ -114,25 +133,28 @@ EBZ dabei übernimmt, die Seite {a('eg_privat', 'Energiegemeinschaft mit EBZ fü
        "Lieferantenvertrag, egal ob Kelag oder ein anderer Anbieter, bleibt unverändert.", label="Voraussetzung:")}
 """),
         ("Der Ablauf mit EBZ vor Ort", "ablauf", f"""
+<p>Der EBZ-Energiegemeinschaft treten Sie online bei, in vier Schritten:</p>
 {A.steps([
-    ("Anfrage mit Postleitzahl",
-     "Per Telefon, Formular oder Chat. Wir prüfen anhand Ihrer Zählpunktnummer, welchem Trafo und Umspannwerk Ihr "
-     "Anschluss zugeordnet ist."),
-    ("Gespräch in Villach oder bei Ihnen",
-     "Wir besprechen Ihre Rolle (Erzeuger, Abnehmer oder beides), die Preise der Gemeinschaft und die "
-     "Kündigungsbedingungen."),
-    ("Zählpunktfreigabe",
-     "Im Kundenportal Ihres Netzbetreibers (Kärnten Netz, im Stadtgebiet Klagenfurt die Energie Klagenfurt "
-     "GmbH) geben Sie die Viertelstundenwerte für die Gemeinschaft frei. Wir zeigen Ihnen "
-     "die Klicks."),
-    ("Start im Folgemonat",
-     "Nach der Anmeldung im EDA-Portal wird Ihr Strom ab dem nächsten Monatsersten zugeordnet. Die Abrechnung sehen "
-     "Sie in der energyfamily-App."),
+    ("Link anklicken",
+     "Über den Anmeldelink unten kommen Sie direkt zur Registrierung der EBZ-Energiegemeinschaft."),
+    ("Auf der Plattform registrieren",
+     "Sie legen Ihr Konto bei energyfamily an, der Plattform für Registrierung und Abrechnung."),
+    ("Daten ergänzen und Teilnahme bestätigen",
+     "Zählpunktnummer und Kontaktdaten eintragen, Teilnahme bestätigen."),
+    ("Freigabe abwarten",
+     "Nach der Freigabe des Smart Meters durch Ihren Netzbetreiber (Kärnten Netz, im Stadtgebiet Klagenfurt die "
+     "Energie Klagenfurt GmbH) sind Sie dabei. Die Abrechnung sehen Sie in der energyfamily-App."),
 ])}
-{A.cta("Energiegemeinschaft Villach und Klagenfurt: Platz sichern",
-       "Lokale Gemeinschaften sind durch den Trafo begrenzt. Je früher Sie Ihren Zählpunkt anmelden, desto sicherer "
-       "ist Ihr Platz in der passenden Gemeinschaft.",
-       secondary=("eg_rechner", "Ersparnis berechnen"))}
+{A.box("Ob Ihr Zählpunkt im Nahbereich der EBZ-Energiegemeinschaft liegt, prüft der Netzbetreiber bei der Anmeldung. "
+       "Liegt er außerhalb, beraten wir Sie zu Peer-to-Peer, gemeinschaftlicher Erzeugungsanlage oder einer EEG in "
+       "Ihrer Nähe.", label="Nahbereich:")}
+<p>Lieber zuerst ein Gespräch? Rufen Sie an, schreiben Sie uns oder kommen Sie in die Triglavstraße 15. Wir besprechen
+Ihre Rolle (Erzeuger, Abnehmer oder beides) und zeigen Ihnen die Klicks im Kundenportal Ihres Netzbetreibers, wo Sie
+die Viertelstundenwerte für die Gemeinschaft freigeben.</p>
+<div class="art-cta"><h3>Der EBZ-Energiegemeinschaft beitreten</h3>
+<p>{EBZ_EG['bezug_str']} Cent netto für Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr auf die
+gehandelte Menge (Stand {EBZ_EG['stand']}, exkl. Steuern und Abgaben). Ihr Stromliefervertrag bleibt.</p>
+<div class="art-btns">{eg_anmelden("Jetzt der EBZ-Energiegemeinschaft beitreten", cls="btn btn--primary")}{a('eg_privat', 'Konditionen und Ablauf', cls='btn btn--light')}</div></div>
 """),
         ("Für Betriebe, Hausverwaltungen und Gemeinden rund um Villach", "gewerbe", f"""
 <p>Gewerbebetriebe mit großen Dächern in den Gewerbegebieten von Villach-Süd, St. Magdalen, Klagenfurt-Ost oder
@@ -159,8 +181,9 @@ der Artikel {a('/energiegemeinschaft-kaernten/', 'Energiegemeinschaft Kärnten')
         "toc": "Ihr Partner: EBZ Energie",
         "text": ("EBZ Energie aus Villach plant und installiert Photovoltaik, Speicher, Wärmepumpen und Wallboxen in "
                  "Kärnten und der Steiermark, mit zertifizierten Fachkräften. Dazu kommt "
-                 "die Energiegemeinschaft: Wir nehmen Sie in eine bestehende Gemeinschaft auf oder bauen mit Ihnen eine "
-                 "eigene auf, abgerechnet über die Plattform unseres Partners energyfamily. Direkt betreut: Villach, "
+                 "die EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft, abgerechnet über die Plattform "
+                 "unseres Partners energyfamily. Liegt Ihr Zählpunkt außerhalb ihres Nahbereichs, beraten wir Sie zu "
+                 "Peer-to-Peer, gemeinschaftlicher Erzeugungsanlage oder einer EEG in Ihrer Nähe. Direkt betreut: Villach, "
                  "Klagenfurt, Velden, Wernberg, Finkenstein, Arnoldstein, Feldkirchen, Moosburg, Maria Saal, "
                  "Grafenstein und das gesamte Umland."),
         "grid": [
@@ -173,20 +196,26 @@ der Artikel {a('/energiegemeinschaft-kaernten/', 'Energiegemeinschaft Kärnten')
 
     "faq": [
         ("Gibt es in Villach bereits eine Energiegemeinschaft von EBZ?",
-         "EBZ Energie baut seit 2026 gemeinsam mit energyfamily Energiegemeinschaften in Villach, Klagenfurt und dem "
-         "Umland auf. Ob an Ihrem Trafo bereits eine Gemeinschaft aktiv ist oder gerade entsteht, prüfen wir anhand "
-         "Ihrer Zählpunktnummer."),
+         "Ja. EBZ Energie aus Villach betreibt die EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft mit "
+         "Registrierung und Abrechnung über energyfamily. Ob Ihr Zählpunkt im Nahbereich liegt, prüft der "
+         "Netzbetreiber bei der Anmeldung; liegt er außerhalb, beraten wir Sie zu Peer-to-Peer, gemeinschaftlicher "
+         "Erzeugungsanlage oder einer EEG in Ihrer Nähe."),
         ("Kann ich als Mieter in Klagenfurt mitmachen?",
          "Ja. Sie brauchen nur einen eigenen Zählpunkt mit Smart Meter. Als Abnehmer beziehen Sie den Anteil Ihres "
          "Stroms, der zeitgleich in der Gemeinschaft erzeugt wird, zum EG-Preis und sparen Netzentgelt und Abgaben, "
-         "im Beispiel rund 130 Euro im Jahr vor Mitgliedsbeitrag (Abgaben Stand 2027)."),
+         "in einer Gemeinschaft mit den Konditionen der EBZ-Energiegemeinschaft im Beispiel rund 135 bis 170 Euro "
+         "im Jahr nach Servicegebühr (1.400 kWh zugeordnet, regional bzw. lokal, Abgaben Stand 2027). Ob Ihr "
+         "Zählpunkt im Nahbereich der EBZ-Energiegemeinschaft liegt, prüft der Netzbetreiber bei der Anmeldung."),
         ("Welche Stadtteile von Villach liegen im selben Nahbereich?",
          "Das lässt sich nicht pauschal sagen, weil der Nahbereich am Trafo und am Umspannwerk hängt, nicht an der "
          "Stadtteilgrenze. Die Kärnten Netz ordnet jeden Zählpunkt bei der Anmeldung zu. Wir übernehmen diese Abfrage "
          "für Sie."),
         ("Was kostet die Teilnahme bei EBZ?",
-         "Die Konditionen nennen wir im Erstgespräch transparent, bevor Sie unterschreiben. Üblich sind ein kleiner "
-         "monatlicher Beitrag für Abrechnung und Plattform (im Rechner-Beispiel 4 Euro*), keine Einrichtungsgebühr."),
+         f"In der EBZ-Energiegemeinschaft kostet Strom aus der Gemeinschaft {EBZ_EG['bezug_str']} Cent netto je kWh "
+         f"(für Haushalte {EBZ_EG['bezug_brutto_str']} Cent brutto), eingespeister Strom wird mit "
+         f"{EBZ_EG['einsp_str']} Cent netto vergütet. Dazu kommt eine Servicegebühr von {EBZ_EG['service_str']} Cent "
+         "netto je kWh, ausschließlich auf die über die Gemeinschaft bezogene bzw. gehandelte Energiemenge. Stand "
+         f"{EBZ_EG['stand']}, exkl. Steuern und Abgaben."),
         ("Muss ich meinen Stromlieferanten in Kärnten wechseln?",
          "Nein. Ihr bestehender Vertrag, egal ob Kelag oder ein anderer Anbieter, bleibt unverändert. Die Gemeinschaft "
          "deckt nur den zeitgleich erzeugten Anteil."),

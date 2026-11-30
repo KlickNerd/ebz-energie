@@ -93,7 +93,7 @@ ARTICLE = {
         "EBZ vor Ort in der <b>ganzen Steiermark</b>",
     ],
     "date_published": "2026-08-05",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "gen_eigenheim",
     "hero_alt": "Einfamilienhaus in der Steiermark mit Photovoltaikanlage auf dem Dach",
 
@@ -295,7 +295,8 @@ der jeden Monat neu festgelegt wird: Die Spalten rechnen den Juli- und den Oktob
 zeigen damit nur die Bandbreite. Verlässlich ist der Bezugsvorteil, und dieser Hebel wächst mit jeder Tariferhöhung
 beim Netzentgelt. Rechnen Sie Ihre Zahlen
 im {a('eg_rechner', 'EG-Rechner')} nach.</p>
-<p><small>*Beispielkonditionen: EG-Einspeisepreis 10 Cent je kWh, Netzentgelt-Richtwerte 2026 (SNE-VO, gilt bis
+<p><small>*Beispielkonditionen: EG-Einspeisepreis 10 Cent je kWh (im Bereich der oben genannten steirischen
+Gemeinschaften), Netzentgelt-Richtwerte 2026 (SNE-VO, gilt bis
 Ende 2026; die Höhe ab 2027 legt die E-Control neu fest), Elektrizitätsabgabe 1,5 Cent (Stand 2027; 2026 für
 Haushalte befristet 0,1 Cent, dafür noch rund 1 Cent Förderbeitrag, im Ergebnis ähnlich). Jede Gemeinschaft legt ihre Preise selbst fest, die
 Zuordnungsquote hängt von Erzeugern und Abnehmern im Nahbereich ab.</small></p>

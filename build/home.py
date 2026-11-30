@@ -15,7 +15,7 @@ aber an die verbindlichen Fakten (85 % statt 90 %, 4,9 statt 5,0, Finanzierung
 statt Leasing, Projektbericht statt Ertragsprognose).
 """
 
-from common import CLAIMS, NAP, IMG, faq_jsonld, u, a, write_page, load_reviews, STANDORTE, standort_link
+from common import CLAIMS, NAP, IMG, faq_jsonld, u, a, write_page, load_reviews, STANDORTE, standort_link, EBZ_EG
 from layout import page
 import components as C
 
@@ -64,7 +64,9 @@ FAQ = [
      "57 Prozent im Lokalbereich; die Werte ab 2027 legt die E-Control neu fest. Seit dem ElWG (Oktober 2026) gibt es "
      "fünf Modelle, darunter Bürgerenergiegemeinschaft und Peer-to-Peer-Vertrag. Teilen über Netzgrenzen hinweg, "
      "etwa mit Familie in Wien, ist laut Koordinationsstelle voraussichtlich ab April 2027 möglich, dann ohne "
-     "Netzentgelt-Rabatt."),
+     "Netzentgelt-Rabatt. EBZ betreibt eine eigene Erneuerbare-Energie-Gemeinschaft, die EBZ-Energiegemeinschaft: "
+     f"Strombezug und Vergütung je {EBZ_EG['bezug_str']} ct netto pro kWh, dazu {EBZ_EG['service_str']} ct "
+     f"Servicegebühr auf die gehandelte Menge (Stand {EBZ_EG['stand']}). Ihr Stromliefervertrag bleibt bestehen."),
     ("Kann ich die Anlage finanzieren?",
      "Ja, mit einer fairen Finanzierung ab 147 € im Monat inklusive Speicher*. Die Anlage gehört Ihnen ab dem "
      "ersten Tag, mit voller Förderung für Privatpersonen, 0 € Anzahlung und fixer Rate."),
@@ -115,8 +117,8 @@ def build():
                  "title": "Energiemanagement", "text": "Ein System steuert Anlage, Speicher, Wärmepumpe und Wallbox automatisch, mit Monitoring per App.",
                  "link_key": "ems", "link_text": "Energiemanagement"},
                 {"img": IMG["eg_drohne"], "alt": "Wohngebiet aus der Luft",
-                 "title": "Energiegemeinschaft", "text": "Überschuss mit Nachbarn oder Familie teilen, statt ihn nur einzuspeisen. In lokalen und regionalen Erneuerbare-Energie-Gemeinschaften sinkt zusätzlich das Netzentgelt.",
-                 "link_key": "eg_privat", "link_text": "Energiegemeinschaft mit PV-Anlage"},
+                 "title": "Energiegemeinschaft", "text": "Überschuss mit Nachbarn oder Familie teilen, statt ihn nur einzuspeisen. In lokalen und regionalen Erneuerbare-Energie-Gemeinschaften sinkt zusätzlich das Netzentgelt. Mitmachen geht auch ohne eigene Anlage.",
+                 "link_key": "eg_privat", "link_text": f"EBZ-Energiegemeinschaft: {EBZ_EG['bezug_str']} ct netto"},
                 {"img": IMG["balkon"], "alt": "Balkonkraftwerk an einem Geländer",
                  "title": "Balkonkraftwerk und Wallbox", "text": "Der einfache Einstieg für Mieter und die Ladelösung für Ihr E-Auto.",
                  "link_key": "balkonkraftwerke", "link_text": "Balkonkraftwerk"},
@@ -270,7 +272,7 @@ def build():
              ("foerderung_kaernten", "PV-Förderung Kärnten 2026"),
              ("foerderung_steiermark", "PV-Förderung Steiermark"),
              ("solarrechner", "PV-Rechner"),
-             ("eg_privat", "Energiegemeinschaft mit PV-Anlage"),
+             ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
              ("finanzierung", "Finanzierung ab 147 €/Monat"),
              ("referenzen", "Referenzen")],
         ),

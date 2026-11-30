@@ -3,6 +3,7 @@
 Migriert von ebz-photovoltaik.at/energiegemeinschaft/ und als Leitartikel des
 EG-Clusters ausgebaut: Inhalte aus den Cluster-Artikeln (Netzkosten, Beitreten,
 Kosten, Kärnten, OeMAG) sind hier zusammengefasst und verlinkt.
+30.11.2026: Hinweis mit Anmeldelink zur EBZ-Energiegemeinschaft im Abschnitt "beitreten" ergänzt (EBZ_EG in common.py).
 """
 
 import os
@@ -11,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG, eg_anmelden
 
 ARTICLE = {
     "slug": "energiegemeinschaft",
@@ -33,7 +34,7 @@ ARTICLE = {
         "Über <b>11.000</b> Gemeinschaften in Österreich",
     ],
     "date_published": "2026-07-22",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "eg_drohne",
     "hero_alt": "Ortschaft mit Photovoltaik auf mehreren Dächern, typisches Netzgebiet einer lokalen Energiegemeinschaft",
 
@@ -210,16 +211,18 @@ der Netzbetreiber anhand der Zählpunktnummer.</p>
 <p>Rechenbeispiel (Abgaben Stand 2027): Ein Haushalt bekommt 1.000 kWh im Jahr aus einer lokalen EEG
 zugeordnet. Mit Richtwerten von 8 Cent Netznutzung, 0,7 Cent Netzverlust und 1,5 Cent Elektrizitätsabgabe
 spart er rund 65 Euro aus Netz und Abgaben; den Erneuerbaren-Förderbeitrag zahlt 2027 laut Bundesregierung
-ohnehin niemand. Kommt ein EG-Preis von 14 Cent* statt 17 Cent* Lieferantenpreis dazu, sind es rund
-95 Euro, also etwa 9,5 Cent je zugeordneter Kilowattstunde. 2026 liegt der Abgabenteil ähnlich niedrig:
+ohnehin niemand. Kommt der Bezugspreis der EBZ-Energiegemeinschaft dazu ({EBZ_EG['bezug_str']} Cent plus
+{EBZ_EG['service_str']} Cent Servicegebühr, netto) statt 17 Cent* Lieferantenpreis, sind es rund 122 Euro, also
+etwa 12,2 Cent je zugeordneter Kilowattstunde (regional mit 28 Prozent Abschlag rund 9,6 Cent). 2026 liegt der Abgabenteil ähnlich niedrig:
 Die Elektrizitätsabgabe beträgt für Haushalte befristet nur 0,1 Cent, dafür entfällt noch rund 1 Cent
 Förderbeitrag, zusammen rund 60 Euro aus Netz und Abgaben. Der Abgabenvorteil der EEG ist also kleiner
 als früher, der Netzentgelt-Rabatt bleibt der größte Posten. Die
 Rechnung Position für Position steht im Artikel
 {a('/energiegemeinschaft-netzkosten/', 'Energiegemeinschaft und Netzkosten')}.</p>
 <p><small>*Richtwerte: Netzentgelte und Abschläge 2026 (geltende SNE-VO), Abgaben wie angegeben; die exakten
-Sätze Ihres Netzgebiets stehen auf der Netzrechnung. EG-Preise sind Beispielwerte, jede Gemeinschaft legt sie
-selbst fest. Die Höhe der Abschläge ab 2027 legt die E-Control per Verordnung neu fest; mit dem Entwurfswert
+Sätze Ihres Netzgebiets stehen auf der Netzrechnung. Lieferantenpreis 17 Cent als Beispielwert; EG-Preise:
+Konditionen der EBZ-Energiegemeinschaft, Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben, andere
+Gemeinschaften legen eigene Preise fest. Die Höhe der Abschläge ab 2027 legt die E-Control per Verordnung neu fest; mit dem Entwurfswert
 von 49 Prozent lokal sänke die Netzersparnis im Beispiel von rund 50 auf rund 43 Euro.</small></p>
 """),
         ("Was Erzeuger gewinnen: fixer Preis statt schwankendem OeMAG-Tarif", "erzeuger", f"""
@@ -229,8 +232,9 @@ September 2026 lag er bei 10,168 Cent, im Juli 2026 bei 6,146 Cent, der gesetzli
 E-Control (10,923 Cent im dritten Quartal 2026) abzüglich Ausgleichsenergiekosten. Der Tarif schwankte
 also schon innerhalb des dritten Quartals um rund 4 Cent und bis Oktober um fast 9 Cent, je nachdem, wie die Börsenpreise zur Mittagszeit stehen.</p>
 <p>In einer Energiegemeinschaft verkaufen Sie den zugeordneten Überschuss zu einem selbst vereinbarten,
-fixen Preis, typisch 8 bis 12 Cent*. Rechnerisch bei 7.000 kWh Überschuss und 60 Prozent Zuordnung:
-4.200 kWh zu 10 Cent* bringen 420 Euro im Jahr. Bei der OeMAG wären es, den jeweiligen Monatswert aufs Jahr
+fixen Preis, marktüblich 8 bis 12 Cent*, in der EBZ-Energiegemeinschaft {EBZ_EG['einsp_str']} Cent netto. Rechnerisch
+bei 7.000 kWh Überschuss und 60 Prozent Zuordnung: 4.200 kWh zu {EBZ_EG['einsp_str']} Cent abzüglich
+{EBZ_EG['service_str']} Cent Servicegebühr auf die gehandelte Menge bringen rund 357 Euro im Jahr. Bei der OeMAG wären es, den jeweiligen Monatswert aufs Jahr
 hochgerechnet, 258 Euro (Juli 2026) bis 625 Euro (Oktober 2026). Der Erzeugervorteil hängt also vom Marktpreis ab:
 In Monaten mit niedrigem Tarif bringt der EG-Preis mehr, beim Oktober-Wert von 14,874 Cent zahlt die OeMAG mehr. Verlässlich sind die Planbarkeit des fixen Preises und der
 Abnehmervorteil in den Abend- und Winterstunden, in denen Sie selbst aus der Gemeinschaft beziehen.</p>
@@ -243,7 +247,7 @@ finden Sie im Artikel {a('/oemag-einspeisetarif/', 'OeMAG-Einspeisetarif 2026')}
 Kärnten und die Steiermark im {a('/marktpreis-2026/', 'Marktpreis-Überblick 2026')}.</p>
 {A.cta("Rechnen Sie Ihre Ersparnis mit eigenen Zahlen",
        "Der Energiegemeinschaft-Rechner vergleicht OeMAG-Einspeisung mit der Gemeinschaft, auf Basis Ihrer "
-       "kWp, Ihres Verbrauchs und Ihrer Netzebene. Die Konditionen von EBZ nennen wir im Erstgespräch.",
+       "kWp, Ihres Verbrauchs und Ihrer Netzebene, vorbelegt mit den Konditionen der EBZ-Energiegemeinschaft.",
        primary=("eg_rechner", "Zum Energiegemeinschaft-Rechner"), secondary=("kontakt", "Beratung anfragen"))}
 """),
         ("Beitreten oder gründen: Voraussetzungen und Ablauf", "beitreten", f"""
@@ -284,6 +288,12 @@ mehreren Erzeugern an einem Trafo.</p>
 Gemeinschaft im Artikel {a('/energiegemeinschaft-finden/', 'Energiegemeinschaft finden')}. Wer selbst
 eine aufbauen will, findet Rechtsform, Registrierung und Zeitplan im Artikel
 {a('/energiegemeinschaft-gruenden/', 'Energiegemeinschaft gründen')}.</p>
+<div class="art-cta"><h3>Die EBZ-Energiegemeinschaft</h3>
+<p>EBZ Energie betreibt eine eigene Erneuerbare-Energie-Gemeinschaft: {EBZ_EG['bezug_str']} Cent netto je kWh für
+Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr auf die über die Gemeinschaft bezogene bzw.
+gehandelte Menge (Konditionen Stand {EBZ_EG['stand']}, exkl. Steuern und Abgaben). Ihr Stromliefervertrag bleibt,
+eine PV-Anlage ist nicht nötig. Ob Ihr Zählpunkt im Nahbereich liegt, prüft der Netzbetreiber bei der Anmeldung.</p>
+<div class="art-btns">{eg_anmelden("Jetzt der EBZ-Energiegemeinschaft beitreten", cls="btn btn--primary")}{a('eg_privat', 'Konditionen und Ablauf', cls='btn btn--light')}</div></div>
 """),
         ("Kosten und Nachteile ehrlich betrachtet", "kosten-nachteile", f"""
 <p>Die Energiegemeinschaft ist günstig, aber nicht gratis. Für den Beitritt fallen üblicherweise keine

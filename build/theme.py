@@ -1202,6 +1202,17 @@ JS = r"""
     if(pre && msgEl && !msgEl.value){ msgEl.value = pre + "\n\n"; }
   } catch(e){}
 
+  // Klick auf "Jetzt anmelden" (EBZ-Energiegemeinschaft, externe Plattform): Google-Ads-Ereignis nur mit Einwilligung.
+  // Fuer eine eigene Conversion-Aktion window.EBZ_EG_CONVERSION (send_to) setzen, sonst nur Ereignis "eg_anmeldung".
+  document.addEventListener("click", function(e){
+    var l = e.target.closest ? e.target.closest('a[data-track="eg-anmeldung"]') : null;
+    if(!l) return;
+    var ok = false; try { ok = localStorage.getItem("ebz_consent") === "granted"; } catch(err){}
+    if(!ok || typeof gtag !== "function") return;
+    gtag("event", "eg_anmeldung", {link_url: l.href, page_path: location.pathname});
+    if(window.EBZ_EG_CONVERSION){ gtag("event", "conversion", {send_to: window.EBZ_EG_CONVERSION}); }
+  });
+
   // Cookie-Banner + Google Ads (Consent Mode v2, Basis-Modus: gtag.js laedt erst nach Zustimmung)
   (function(){
     var box = document.getElementById("cookie"), KEY = "ebz_consent", loaded = false;

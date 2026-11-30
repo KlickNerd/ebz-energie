@@ -2,7 +2,8 @@
 
 Migriert von ebz-photovoltaik.at/energiegemeinschaft-netzkosten/ (Stand August 2026),
 Inhalt freigegeben, auf die Ratgeber-Vorlage umgestellt. Richtwerte der Netzentgelte und
-EG-Preise (14 ct Bezug, 17 ct Lieferant) als Beispielwerte gekennzeichnet.
+der Lieferantenpreis (17 ct) als Beispielwerte gekennzeichnet; EG-Preis seit 30.11.2026 = echte Konditionen der
+EBZ-Energiegemeinschaft (EBZ_EG in common.py: 9,90 ct Bezug + 1,40 ct Servicegebühr netto).
 Glatte Euro-Beträge ohne Nachkommastellen geschrieben (Validator-Regel gegen die Bewertungszahl).
 """
 
@@ -12,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG
 
 ARTICLE = {
     "slug": "energiegemeinschaft-netzkosten",
@@ -31,7 +32,7 @@ ARTICLE = {
         "Förderbeitrag 2027: <b>für alle ausgesetzt</b>",
     ],
     "date_published": "2026-08-15",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "gen_gewerbe",
     "hero_alt": "Photovoltaikanlage auf einem Gewerbedach, im Hintergrund Trafostation und Wohnsiedlung",
 
@@ -44,9 +45,10 @@ ARTICLE = {
         "Nur in der EEG entfällt zusätzlich die Elektrizitätsabgabe (2026 für Haushalte befristet 0,1 Cent, ab 2027 "
         "wieder 1,5 Cent pro kWh) und derzeit der Erneuerbaren-Förderbeitrag, den die Bundesregierung 2027 ohnehin für "
         "alle aussetzt. Bürgerenergiegemeinschaften bekommen das nicht, für Peer-to-Peer ist es nicht geregelt.",
-        "Rechenbeispiel 1.000 kWh aus einer lokalen EEG (Abgaben Stand 2027): rund 95 Euro Ersparnis im Jahr, also "
-        "9,5 Cent je zugeordneter Kilowattstunde, davon 6,5 Cent aus Netz und Abgaben. Aus typisch 9 bis 12,5 Cent "
-        "Netz- und Abgabenanteil je Kilowattstunde werden so rund 3 bis 5 Cent.",
+        "Rechenbeispiel 1.000 kWh aus einer lokalen EEG zu den Konditionen der EBZ-Energiegemeinschaft (Abgaben "
+        "Stand 2027, Lieferant 17 Cent*): rund 122 Euro Ersparnis im Jahr, also rund 12,2 Cent je zugeordneter "
+        "Kilowattstunde, davon 6,5 Cent aus Netz und Abgaben. Regional sind es rund 9,6 Cent. Aus typisch 9 bis "
+        "12,5 Cent Netz- und Abgabenanteil je Kilowattstunde werden so rund 3 bis 5 Cent.",
         "Der Abschlag gilt nur für die zugeordnete Menge. Wie viel das ist, hängt von Ihrem Verbrauchsprofil und der "
         "Gemeinschaft ab: 25 Prozent ohne Tagesverbrauch, 40 bis 60 Prozent mit Wärmepumpe, E-Auto oder Homeoffice.",
     ],
@@ -54,7 +56,7 @@ ARTICLE = {
         ("57 %", "Abschlag lokal (selber Trafo)"),
         ("28 %", "Abschlag regional (selbes Umspannwerk)"),
         ("1,5 ct", "Elektrizitätsabgabe ab 2027, entfällt in der EEG"),
-        ("~9,5 ct", "Ersparnis je zugeordneter kWh im Beispiel (Stand 2027)*"),
+        ("~12,2 ct", "Ersparnis je zugeordneter kWh, lokale EEG, EBZ-Konditionen (Stand 2027)*"),
     ],
 
     "sections": [
@@ -112,7 +114,8 @@ Anmeldung. Wie Sie die passende Gemeinschaft finden, steht im Artikel
 <p>Nehmen wir einen Haushalt in Kärnten, der 1.000 kWh im Jahr aus einer lokalen Erneuerbaren-Energie-Gemeinschaft
 zugeordnet bekommt. Als Richtwerte setzen wir 8 Cent Netznutzung, 0,7 Cent Netzverlust und 1,5 Cent Elektrizitätsabgabe
 an (Stand 2027; den Erneuerbaren-Förderbeitrag setzt die Bundesregierung 2027 aus), dazu 17 Cent Arbeitspreis beim
-Lieferanten und 14 Cent EG-Preis*.</p>
+Lieferanten*. Für den Gemeinschaftsstrom rechnen wir mit den Konditionen der {EBZ_EG['name']}: {EBZ_EG['bezug_str']} Cent
+Bezug plus {EBZ_EG['service_str']} Cent Servicegebühr je bezogener Kilowattstunde, netto.</p>
 {A.table(
     ["Position", "Normalbezug", "Lokale EEG", "Ersparnis"],
     [
@@ -120,15 +123,17 @@ Lieferanten und 14 Cent EG-Preis*.</p>
         ["Netzverlust 1.000 kWh", "7 €", "3,01 €", "3,99 €"],
         ["Elektrizitätsabgabe (1,5 ct, Stand 2027)", "15 €", "0 €", "15 €"],
         ["Erneuerbaren-Förderbeitrag (2027 ausgesetzt)", "0 €", "0 €", "0 €"],
-        ["Energiepreis (17 ct Lieferant vs. 14 ct EG)", "170 €", "140 €", "30 €"],
-        ["Summe netto", "272 €", "177,41 €", "94,59 €"],
+        ["Energiepreis (17 ct Lieferant vs. 9,90 ct EG plus 1,40 ct Servicegebühr)", "170 €", "113 €", "57 €"],
+        ["Summe netto", "272 €", "150,41 €", "121,59 €"],
     ],
     hl_cols=(3,),
 )}
-<p>Rund 9,5 Cent Ersparnis je zugeordneter Kilowattstunde, davon etwa 6,5 Cent aus Netz und Abgaben und 3 Cent aus
-dem günstigeren Energiepreis. Bei einer regionalen Gemeinschaft sind es rund 7 Cent. Mit den Abgaben 2026 sieht die
+<p>Rund 12,2 Cent Ersparnis je zugeordneter Kilowattstunde, davon etwa 6,5 Cent aus Netz und Abgaben und 5,7 Cent
+aus dem günstigeren Energiepreis. Bei einer regionalen Gemeinschaft (28 Prozent Abschlag) sind es rund 9,6 Cent, also
+rund 96 € für 1.000 kWh. Ob Ihr Zählpunkt lokal oder regional mit der {EBZ_EG['name']} verbunden ist, prüft der
+Netzbetreiber bei der Anmeldung. Mit den Abgaben 2026 sieht die
 Rechnung ähnlich aus: Die Elektrizitätsabgabe beträgt für Haushalte befristet nur 0,1 Cent (1 € statt 15 €), dafür
-entfällt in der EEG noch der Förderbeitrag von rund 1 Cent (10 €), zusammen rund 91 € Ersparnis. Der
+entfällt in der EEG noch der Förderbeitrag von rund 1 Cent (10 €), zusammen rund 118 € Ersparnis (lokal). Der
 Abgabenvorteil ist damit deutlich kleiner als die früher oft genannten 2,5 Cent, der größte Posten bleibt das
 Netzentgelt. Die Zahl, die am Ende zählt,
 ist aber die zugeordnete Menge: 1.000 kWh entsprechen bei einem 4.000-kWh-Haushalt einer Zuordnungsquote von
@@ -137,9 +142,12 @@ ist aber die zugeordnete Menge: 1.000 kWh entsprechen bei einem 4.000-kWh-Hausha
 Gemeinschaft weniger lohnt als erwartet, mehr dazu im Artikel
 {a('/energiegemeinschaft-nachteile/', 'Energiegemeinschaft: Nachteile')}. Den Effekt für Ihren Haushalt zeigt der
 {a('eg_rechner', 'Energiegemeinschaft-Rechner')}.</p>
-<p><small>*Beispielkonditionen: EG-Bezugspreis 14 Cent, Lieferantenpreis 17 Cent netto je kWh, Netzentgelt-Richtwerte
-und Abschläge 2026 (geltende SNE-VO), Abgaben Stand 2027. Mit dem E-Control-Entwurf für 2027 (49 Prozent lokal) sänke
-die Netzersparnis im Beispiel von rund 50 auf rund 43 €. Jede Gemeinschaft legt ihre Preise selbst fest, die Konditionen bei EBZ nennen wir im Erstgespräch.</small></p>
+<p><small>*Beispielwerte: Lieferantenpreis 17 Cent netto je kWh, Netzentgelt-Richtwerte und Abschläge 2026
+(geltende SNE-VO), Abgaben Stand 2027. Mit dem E-Control-Entwurf für 2027 (49 Prozent lokal) sänke die
+Netzersparnis im Beispiel von rund 50 auf rund 43 €. EG-Preis: Konditionen der {EBZ_EG['name']}, Stand
+{EBZ_EG['stand']}, netto exkl. Steuern und Abgaben ({EBZ_EG['bezug_str']} Cent Bezug, {EBZ_EG['service_str']} Cent
+Servicegebühr auf die über die Gemeinschaft bezogene Menge). Andere Gemeinschaften legen ihre Preise selbst fest.
+Konditionen und Anmeldung: {a('eg_privat', 'EBZ-Energiegemeinschaft')}.</small></p>
 {A.cta("Netzkosten senken, ohne den Lieferanten zu wechseln",
        "Die Energiegemeinschaft wirkt auf der Netzrechnung, nicht beim Lieferanten. EBZ bringt Sie in Kärnten und der "
        "Steiermark in eine passende Gemeinschaft.",
@@ -256,7 +264,9 @@ Steiermark aufnimmt, auf der Seite {a('eg_privat', 'Energiegemeinschaft für Pri
          "Bei Richtwerten von 8 Cent Netznutzung, 0,7 Cent Netzverlust und 1,5 Cent Elektrizitätsabgabe (Stand 2027, "
          "Förderbeitrag 2027 ausgesetzt) sind es in einer lokalen EEG rund 6,5 Cent aus Netz und Abgaben, 2026 mit "
          "0,1 Cent Elektrizitätsabgabe und rund 1 Cent Förderbeitrag rund 6 Cent. Dazu kommt die Differenz "
-         "zwischen Lieferantenpreis und EG-Preis, typisch 2 bis 4 Cent."),
+         "zwischen Lieferantenpreis und EG-Preis, typisch 2 bis 4 Cent. In der EBZ-Energiegemeinschaft (9,90 Cent "
+         "Bezug plus 1,40 Cent Servicegebühr netto, Stand November 2026) sind es gegenüber einem Lieferantenpreis "
+         "von 17 Cent 5,70 Cent, zusammen rund 12,2 Cent lokal und rund 9,6 Cent regional."),
         ("Gilt der Abschlag auch beim Stromteilen über Bundesländer hinweg?",
          "Nein. Der Abschlag ist an den Nahbereich gebunden. Eine Bürgerenergiegemeinschaft, die österreichweit "
          "funktioniert, zahlt außerhalb des Nahbereichs das volle Netzentgelt. Der Vorteil liegt dann nur im "

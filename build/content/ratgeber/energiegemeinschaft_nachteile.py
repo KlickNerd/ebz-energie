@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG
 
 ARTICLE = {
     "slug": "energiegemeinschaft-nachteile",
@@ -32,7 +32,7 @@ ARTICLE = {
         "Rabatt 2026 nur in der <b>EEG im Nahbereich</b>",
     ],
     "date_published": "2026-07-22",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "gen_hero",
     "hero_alt": "Photovoltaikanlage auf einem Hausdach, Ausgangspunkt für die Abwägung einer Energiegemeinschaft",
 
@@ -92,17 +92,20 @@ nicht zuhause ist, bekommt etwa 1.000 kWh zugeordnet, eine Zuordnungsquote von 2
 Wärmepumpe, E-Auto oder Homeoffice sind 40 bis 60 Prozent erreichbar.</p>
 <p>Was das in Euro bedeutet: Bei Richtwerten von 8 Cent Netznutzung, 0,7 Cent Netzverlust und 1,5 Cent
 Elektrizitätsabgabe (Stand 2027; den Erneuerbaren-Förderbeitrag setzt die Bundesregierung 2027 für alle aus)
-spart eine lokale EEG rund 6,5 Cent je zugeordneter Kilowattstunde aus Netz und Abgaben. Kommt ein EG-Preis
-von 14 Cent* statt 17 Cent* Lieferantenpreis dazu, sind es rund 9,5 Cent. Bei 1.000 kWh Zuordnung also rund
-95 Euro* im Jahr, bei 2.400 kWh rund 225 Euro*. 2026 ist der Abgabenteil ähnlich klein, weil die
+spart eine lokale EEG rund 6,5 Cent je zugeordneter Kilowattstunde aus Netz und Abgaben. Kommt der Preis der
+{a('eg_privat', 'EBZ-Energiegemeinschaft')} dazu ({EBZ_EG['bezug_str']} Cent Bezug plus {EBZ_EG['service_str']} Cent
+Servicegebühr statt 17 Cent* Lieferantenpreis, also 5,70 Cent weniger), sind es rund 12,2 Cent, in einer regionalen
+EEG rund 9,6 Cent. Bei 1.000 kWh Zuordnung also rund 122 Euro* im Jahr (regional rund 96 Euro*), bei 2.400 kWh
+rund 290 Euro* (regional rund 230 Euro*). Auch hier gilt: Gespart wird nur auf die zugeordnete Menge. 2026 ist der Abgabenteil ähnlich klein, weil die
 Elektrizitätsabgabe für Haushalte befristet nur 0,1 Cent beträgt.
 Die Rechnung Position für Position steht im Artikel
 {a('/energiegemeinschaft-netzkosten/', 'Energiegemeinschaft und Netzkosten')}.</p>
 {A.box("Der Netzentgelt-Abschlag ist kein Rabatt auf die ganze Stromrechnung. Alles, was Sie außerhalb der "
        "Gemeinschaft vom Lieferanten beziehen, wird weiterhin zum vollen Tarif verrechnet. Entscheidend ist "
        "deshalb nicht der Prozentsatz, sondern die zugeordnete Menge.", label="Wichtig:")}
-<p><small>*Richtwerte 2026 für das Netzentgelt laut E-Control, Abgaben Stand 2027 (Parlament, BMF), EG-Preis
-und Lieferantenpreis sind Beispielwerte. Jede Gemeinschaft legt ihre Preise selbst fest.</small></p>
+<p><small>*Richtwerte 2026 für das Netzentgelt laut E-Control, Abgaben Stand 2027 (Parlament, BMF), der
+Lieferantenpreis ist ein Beispielwert. EG-Preis: Konditionen der {EBZ_EG['name']}, Stand {EBZ_EG['stand']}, netto
+exkl. Steuern und Abgaben. Andere Gemeinschaften legen ihre Preise selbst fest.</small></p>
 """),
         ("Nachteil 2 und 3: Aufwand und laufende Kosten", "aufwand-kosten", f"""
 <p><b>Organisatorischer Aufwand:</b> Eine EEG oder Bürgerenergiegemeinschaft braucht eine Rechtsform (etwa
@@ -116,7 +119,8 @@ Artikel {a('/energiegemeinschaft-gruenden/', 'Energiegemeinschaft gründen')}.</
 je Zählpunkt und Monat oder 0,5 bis 2 Cent je abgerechneter Kilowattstunde, im Jahr 25 bis 100 Euro.
 Bei geringer Zuordnung kann das den Vorteil spürbar schmälern: Wer nur 500 kWh im Jahr zugeordnet
 bekommt, spart rund 50 Euro* und zahlt davon einen guten Teil als Gebühr wieder ab. Für kleine Abnehmer
-ist deshalb ein Gebührenmodell je Kilowattstunde günstiger als die Pauschale. Alle Kostenarten stehen im
+ist deshalb ein Gebührenmodell je Kilowattstunde günstiger als die Pauschale (in der EBZ-Energiegemeinschaft
+{EBZ_EG['service_str']} Cent Servicegebühr je bezogener Kilowattstunde, bei 500 kWh also 7 Euro). Alle Kostenarten stehen im
 Artikel {a('/energiegemeinschaft-kosten/', 'Energiegemeinschaft: Kosten und Abrechnung')}.</p>
 {A.box_dark("Faustregel vor dem Beitritt",
     "Liegt die jährliche Gebühr über 30 Prozent Ihres erwarteten Vorteils, passt die Gemeinschaft nicht zu "
@@ -205,9 +209,12 @@ Modelle im Einzelnen unterscheidet, erklärt der
 <p>Für Erzeuger mit einer {a('photovoltaik', 'PV-Anlage')} ist eine Energiegemeinschaft in der Regel attraktiv,
 weil sie dem Überschuss einen fix vereinbarten Preis gibt: typisch 8 bis 12 Cent*, ohne den OeMAG-Vertrag zu
 kündigen. Der OeMAG-Tarif schwankte 2026 zwischen 6,146 Cent (Juli) und 14,874 Cent (Oktober). Bei 7.000 kWh
-Überschuss und 60 Prozent Zuordnung bringen 4.200 kWh zu 10 Cent* 420 Euro im Jahr, bei der OeMAG wären es, den
-jeweiligen Monatswert aufs Jahr hochgerechnet, 258 bis 625 Euro. Der Erzeugervorteil ist also nicht garantiert; verlässlich ist der Vorteil beim
-eigenen Bezug abends und im Winter. Reine Abnehmer profitieren
+Überschuss und 60 Prozent Zuordnung bringen 4.200 kWh in der EBZ-Energiegemeinschaft ({EBZ_EG['einsp_str']} Cent
+Vergütung, abzüglich {EBZ_EG['service_str']} Cent Servicegebühr auf die gehandelte Menge) rechnerisch 357 Euro* im
+Jahr, bei der OeMAG wären es, den jeweiligen Monatswert aufs Jahr hochgerechnet, 258 bis 625 Euro. Der fixe Preis
+liegt damit über dem Juli-Marktpreis, aber unter dem Herbst-Marktpreis (September 10,168 Cent, Oktober 14,874 Cent).
+Der Erzeugervorteil ist also nicht garantiert, das gilt auch für die EBZ-Energiegemeinschaft; verlässlich ist der
+Vorteil beim eigenen Bezug abends und im Winter. Reine Abnehmer profitieren
 ebenfalls, aber weniger stark, und am meisten, wenn sie tagsüber verbrauchen. Wie Haushalte mit Nachbarn
 oder Familie starten, zeigt der Ratgeber
 {a('/energiegemeinschaft-privat/', 'Energiegemeinschaft für Privathaushalte')}.</p>
@@ -228,7 +235,9 @@ und die Teilnahme an einer Energiegemeinschaft ist dort eine der zulässigen Bet
         ["Großunternehmen ab 250 Mitarbeitern", "EEG nicht möglich, Bürgerenergiegemeinschaft prüfen"],
     ],
 )}
-<p><small>*Beispielrechnung mit 10 Cent EG-Einspeisepreis. Jede Gemeinschaft legt ihre Preise selbst fest.</small></p>
+<p><small>*Marktübliche Spanne 8 bis 12 Cent. Rechnung mit den Konditionen der {EBZ_EG['name']}, Stand
+{EBZ_EG['stand']}, netto exkl. Steuern und Abgaben; die Servicegebühr ist dabei vorsichtig auch auf die eingespeiste
+Menge angesetzt. Andere Gemeinschaften legen ihre Preise selbst fest.</small></p>
 """),
         ("Fazit: Nachteile der Energiegemeinschaft", "fazit", f"""
 <p>Die Nachteile einer Energiegemeinschaft sind real, aber beherrschbar: eine Ersparnis, die nur für die

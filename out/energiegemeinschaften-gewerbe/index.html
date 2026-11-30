@@ -18,7 +18,7 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});window.EBZ_ADS_ID="AW-10792977949";</script>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261108">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261130">
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -67,6 +67,13 @@
       <h2 class="center eg-reveal">Zwei Ausgangslagen, ein Ziel: Strom bleibt in der Region</h2>
       <p class="lead center eg-reveal" style="max-width:66ch;margin-inline:auto">Ob Betriebsdach oder Gemeindegebäude, wir rechnen mit Ihren Viertelstundenwerten und zeigen vorab, welche Mengen und Erlöse realistisch sind. Wer selbst gründen will, findet den Ablauf im <a href="/energiegemeinschaft-gruenden/">Ratgeber Energiegemeinschaft gründen</a>.</p>
       <div class="audience" style="margin-top:36px"><article class="aud-card eg-reveal"><img class="aud-card__media" src="/assets/img/pv-gewerbe.jpg" alt="Gewerbebetrieb mit großer Photovoltaikanlage auf dem Hallendach" loading="lazy" width="560" height="350"><div class="aud-card__body"><h3>Energiegemeinschaft Unternehmen und Landwirtschaft: Wochenendüberschuss wird zum zweiten Standbein</h3><ul class="checklist"><li>50 bis 500 kWp typische Dachanlagen auf Hallen, Ställen und Scheunen</li><li>Werktags Eigenverbrauch, am Wochenende liefert das Dach an die Gemeinschaft</li><li>Fixer EG-Preis statt monatlich schwankendem OeMAG-Marktpreis</li><li>Voraussetzung EEG: KMU bis 250 Mitarbeiter, sonst Bürgerenergiegemeinschaft oder EVA</li></ul><a href="#beratung" class="btn btn--primary">Für meinen Betrieb anfragen</a></div></article><article class="aud-card eg-reveal"><img class="aud-card__media" src="/assets/img/energiegemeinschaft-ort.jpg" alt="Ortschaft mit Photovoltaik auf mehreren Dächern, Gemeinde als Energiegemeinschaft" loading="lazy" width="560" height="350"><div class="aud-card__body"><h3>Energiegemeinschaft Gemeinde und Hausverwaltung: Bürgerstrom für Schule, Bauhof und Wohnanlage</h3><ul class="checklist"><li>Gemeindedächer als Erzeuger, kommunale Gebäude und Straßenbeleuchtung als Abnehmer</li><li>Bürgerinnen und Bürger als Mitglieder, Wertschöpfung bleibt im Ort</li><li>Mehrparteienhaus: GEA im Gebäude plus EEG nach außen</li><li>Reporting für Gemeinderat und Eigentümerversammlung</li></ul><a href="#beratung" class="btn btn--primary">Für meine Gemeinde anfragen</a></div></article></div>
+    </div>
+  </section>
+  <section class="section--tight section">
+    <div class="wrap" style="max-width:820px;text-align:center">
+      <p class="eyebrow eg-reveal">Ohne eigene Gründung</p>
+      <h2 class="eg-reveal">Der EBZ-Energiegemeinschaft beitreten statt selbst gründen</h2>
+      <div class="eg-reveal" style="max-width:70ch;margin-inline:auto"><p class="lead">Nicht jeder Betrieb will einen eigenen Verein führen. EBZ betreibt die EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft, der auch kleine und mittlere Unternehmen, Landwirte und Gemeinden beitreten können. Konditionen (Stand November 2026, netto exkl. Steuern und Abgaben): Strombezug 9,90 ct je kWh, Vergütung für eingespeisten Strom 9,90 ct je kWh, Servicegebühr 1,40 ct je über die Gemeinschaft bezogener bzw. gehandelter kWh. Ihr Stromliefervertrag bleibt bestehen. Ob Ihr Standort im Nahbereich der Gemeinschaft liegt und ob für größere Mengen dieselben Konditionen gelten, klären wir vorab mit Ihnen.</p><p class="lead">Details, Rechenbeispiel und Anmeldung stehen auf der Seite <a href="/leistungen/energiegemeinschaft/">EBZ-Energiegemeinschaft: Konditionen und Anmeldung</a>. Direkt registrieren: <a href="https://www.efy.at/register?request_group=239dba63-0929-47b4-a9a5-f2a7739ca271&amp;inviter_id=f354c842-d061-70f3-3d08-c7bf713e48be" target="_blank" rel="noopener" data-track="eg-anmeldung">zur Anmeldung bei energyfamily</a>.</p></div>
     </div>
   </section>
   <section class="section">
@@ -127,37 +134,40 @@
     <input id="e-quote" type="number" min="10" max="100" step="5" value="50" inputmode="numeric">
     <p class="calc__hint">Anteil Ihres Stroms, der zeitgleich in der Gemeinschaft erzeugt oder verbraucht wird. Typisch 25 bis 60 %.</p></div>
   <div class="field field--row">
-    <div><label for="e-einsp">EG-Einspeisepreis (ct/kWh)*</label><input id="e-einsp" type="number" min="0" max="30" step="0.5" value="10" inputmode="decimal"></div>
-    <div><label for="e-bezugpreis">EG-Bezugspreis (ct/kWh)*</label><input id="e-bezugpreis" type="number" min="0" max="40" step="0.5" value="14" inputmode="decimal"></div>
+    <div><label for="e-einsp">EG-Einspeisepreis (ct/kWh)*</label><input id="e-einsp" type="number" min="0" max="30" step="0.01" value="9.90" inputmode="decimal"></div>
+    <div><label for="e-bezugpreis">EG-Bezugspreis (ct/kWh)*</label><input id="e-bezugpreis" type="number" min="0" max="40" step="0.01" value="9.90" inputmode="decimal"></div>
   </div>
+  <div class="field"><label for="e-service">Servicegebühr je über die Gemeinschaft gehandelter kWh (ct)*</label>
+    <input id="e-service" type="number" min="0" max="10" step="0.01" value="1.40" inputmode="decimal">
+    <p class="calc__hint">Gerechnet auf zugeordneten Bezug und zugeordnete Einspeisung. Gemeinschaften mit Monatsbeitrag statt Servicegebühr: Beitrag pro Jahr durch die zugeordneten kWh teilen.</p></div>
   <div class="field"><label for="e-oemag">Vergleich: OeMAG-Marktpreis (ct/kWh)</label>
     <input id="e-oemag" type="number" min="0" max="40" step="0.001" value="10.168" inputmode="decimal">
     <p class="calc__hint">Was Sie ohne Gemeinschaft für die Einspeisung bekämen. Vorgabe: 10,168 ct (September 2026). 2026 schwankte der Wert zwischen 6,146 ct (Juli) und 14,874 ct (Oktober), aktuell auf oem-ag.at.</p></div>
-  <p class="form-note">*Beispielkonditionen: 10 ct Einspeisung, 14 ct Bezug, 4 € Beitrag pro Monat. Jede Gemeinschaft legt ihre Preise selbst fest. Der Rechner läuft nur in Ihrem Browser.</p>
+  <p class="form-note">*Vorgabe sind die Konditionen der EBZ-Energiegemeinschaft (Stand November 2026, netto): 9,90 ct Vergütung, 9,90 ct Bezug, 1,40 ct Servicegebühr je kWh. Für andere Gemeinschaften deren Preise eintragen. Der Rechner läuft nur in Ihrem Browser.</p>
 </form>
         <div>
           <div class="calc__res eg-reveal">
   <h3>Ihr Richtwert</h3>
-  <p class="calc__big"><span id="e-gesamt">0 €</span><small>Vorteil pro Jahr nach Beitrag*</small></p>
+  <p class="calc__big"><span id="e-gesamt">0 €</span><small>Vorteil pro Jahr nach Servicegebühr*</small></p>
   <div class="calc__grid">
     <div><b id="e-mehr">0 €</b><span>Einspeisung: EG-Preis gegenüber OeMAG-Marktpreis*</span></div>
     <div><b id="e-bezugv">0 €</b><span>Ersparnis Bezug (Energiepreis + Netzentgelt + Abgaben)*</span></div>
     <div><b id="e-zug">0 kWh</b><span>zugeordnete kWh pro Jahr</span></div>
-    <div><b id="e-beitrag">48 €</b><span>Jahresbeitrag Plattform*</span></div>
+    <div><b id="e-servicesum">0 €</b><span>Servicegebühr pro Jahr*</span></div>
   </div>
   <p class="calc__note" id="e-hinweis"></p>
-  <a class="btn btn--primary btn--lg" id="e-cta" href="/kontakt/">Energiegemeinschaft in meiner Nähe anfragen</a>
-  <a class="btn btn--light" href="/leistungen/energiegemeinschaft/">Energiegemeinschaft mit PV-Anlage</a>
-  <p class="calc__note">*Richtwerte mit Beispielkonditionen. Die echten Preise legt die jeweilige Gemeinschaft fest, den Nahbereich prüft der Netzbetreiber.</p>
+  <a href="https://www.efy.at/register?request_group=239dba63-0929-47b4-a9a5-f2a7739ca271&amp;inviter_id=f354c842-d061-70f3-3d08-c7bf713e48be" class="btn btn--primary btn--lg" target="_blank" rel="noopener" data-track="eg-anmeldung">Der EBZ-Energiegemeinschaft beitreten</a>
+  <a class="btn btn--light" id="e-cta" href="/kontakt/">Ergebnis prüfen lassen</a>
+  <p class="calc__note">*Richtwerte mit den Konditionen der EBZ-Energiegemeinschaft (netto, exkl. Steuern und Abgaben) und einem Beispiel-Lieferantenpreis von 17 ct. Ob Ihr Zählpunkt im Nahbereich liegt, prüft der Netzbetreiber bei der Anmeldung.</p>
 </div>
-          <details class="calc__assume"><summary>Annahmen und Richtwerte*</summary><ul><li>Einspeisung in der Gemeinschaft 10 ct je kWh (Beispiel, änderbar) gegenüber dem OeMAG-Marktpreis, im Rechner änderbar (Vorgabe 10,168 ct, September 2026; Juli 2026: 6,146 ct, Oktober 2026: 14,874 ct). Liegt der EG-Preis unter dem Marktpreis, wird die Differenz negativ ausgewiesen.</li><li>Bezug in der Gemeinschaft 14 ct je kWh (Beispiel, änderbar) statt rund 17 ct Energiepreis beim Lieferanten.</li><li>Netznutzungs- und Netzverlustentgelt zusammen rund 8,7 ct je kWh (Netzebene 7): minus 57 % lokal, minus 28 % regional, minus 64 % bei ausschließlicher Teilnahme auf Netzebene 4/5, kein Abschlag österreichweit. Das sind die Werte der geltenden SNE-VO (E-Control) bis Ende 2026 für Mitglieder einer Erneuerbare-Energie-Gemeinschaft; laut E-Control-Entwurf fallen sie 2027 niedriger aus (49 % lokal, 22 % regional, Entwurf). Für Bürgerenergiegemeinschaft, Peer-to-Peer und Eigenversorgung im Nahbereich ist ein Rabatt voraussichtlich ab 1. Jänner 2027 vorgesehen, die Höhe legt die E-Control fest.</li><li>Elektrizitätsabgabe 1,5 ct je kWh (Normalsatz ab 2027) entfällt für Strom aus Erneuerbare-Energie-Gemeinschaften (nicht in der Bürgerenergiegemeinschaft, für Peer-to-Peer nicht geregelt). 2026 gilt für Haushalte befristet 0,1 ct, für Unternehmen 0,82 ct, der Vorteil ist 2026 also kleiner. Den Erneuerbaren-Förderbeitrag setzt die Bundesregierung 2027 für alle Stromkunden aus, er ist deshalb kein EEG-Vorteil mehr und nicht eingerechnet.</li><li>Zuordnungsquote: Nur zeitgleich erzeugter und verbrauchter Strom wird zugeordnet; typisch 25 bis 60 %, mit Speicher oder Energiemanagement mehr.</li><li>Mitgliedsbeitrag 4 € pro Monat (Beispiel der Abrechnungsplattform), einmalige Kosten nicht eingerechnet. Umsatzsteuer 20 % nicht berücksichtigt, Haushalte sparen brutto entsprechend mehr.</li></ul></details>
+          <details class="calc__assume"><summary>Annahmen und Richtwerte*</summary><ul><li>Einspeisung in der Gemeinschaft 9,90 ct je kWh netto (EBZ-Energiegemeinschaft, änderbar) gegenüber dem OeMAG-Marktpreis, im Rechner änderbar (Vorgabe 10,168 ct, September 2026; Juli 2026: 6,146 ct, Oktober 2026: 14,874 ct). Liegt der EG-Preis unter dem Marktpreis, wird die Differenz negativ ausgewiesen.</li><li>Bezug in der Gemeinschaft 9,90 ct je kWh netto (EBZ-Energiegemeinschaft, änderbar) statt rund 17 ct* Energiepreis beim Lieferanten (Beispiel).</li><li>Servicegebühr 1,40 ct je kWh netto (EBZ-Energiegemeinschaft), gerechnet auf zugeordneten Bezug und zugeordnete Einspeisung. Ein Monatsbeitrag fällt in diesen Konditionen nicht an.</li><li>Netznutzungs- und Netzverlustentgelt zusammen rund 8,7 ct je kWh (Netzebene 7): minus 57 % lokal, minus 28 % regional, minus 64 % bei ausschließlicher Teilnahme auf Netzebene 4/5, kein Abschlag österreichweit. Das sind die Werte der geltenden SNE-VO (E-Control) bis Ende 2026 für Mitglieder einer Erneuerbare-Energie-Gemeinschaft; laut E-Control-Entwurf fallen sie 2027 niedriger aus (49 % lokal, 22 % regional, Entwurf). Für Bürgerenergiegemeinschaft, Peer-to-Peer und Eigenversorgung im Nahbereich ist ein Rabatt voraussichtlich ab 1. Jänner 2027 vorgesehen, die Höhe legt die E-Control fest.</li><li>Elektrizitätsabgabe 1,5 ct je kWh (Normalsatz ab 2027) entfällt für Strom aus Erneuerbare-Energie-Gemeinschaften (nicht in der Bürgerenergiegemeinschaft, für Peer-to-Peer nicht geregelt). 2026 gilt für Haushalte befristet 0,1 ct, für Unternehmen 0,82 ct, der Vorteil ist 2026 also kleiner. Den Erneuerbaren-Förderbeitrag setzt die Bundesregierung 2027 für alle Stromkunden aus, er ist deshalb kein EEG-Vorteil mehr und nicht eingerechnet.</li><li>Zuordnungsquote: Nur zeitgleich erzeugter und verbrauchter Strom wird zugeordnet; typisch 25 bis 60 %, mit Speicher oder Energiemanagement mehr.</li><li>Alle Werte netto. Umsatzsteuer 20 % nicht berücksichtigt, Haushalte sparen brutto entsprechend mehr.</li></ul></details>
         </div>
       </div>
     </div>
   </section>
   <script>
 (function(){
-  var OEMAG0=10.168, NETZ=8.7, ABG=1.5, LIEF=17.0, BEITRAG=48;
+  var OEMAG0=10.168, NETZ=8.7, ABG=1.5, LIEF=17.0;
   var RAB={lokal:0.57,regional:0.28,ne45:0.64,at:0};
   var $=function(id){return document.getElementById(id);};
   var eur=function(v){return Math.round(v).toLocaleString("de-DE")+" €";};
@@ -167,6 +177,7 @@
     var quote=Math.max(10,Math.min(100,+$("e-quote").value||50))/100;
     var einsp=Math.max(0,Math.min(30,+$("e-einsp").value||0));
     var bezp=Math.max(0,Math.min(40,+$("e-bezugpreis").value||0));
+    var sv=$("e-service"), serv=sv&&sv.value!==""?Math.max(0,Math.min(10,+sv.value||0)):0;
     var oe=$("e-oemag"), OEMAG=oe&&oe.value!==""?Math.max(0,Math.min(40,+oe.value||0)):OEMAG0;
     var ueb=rolle==="abnehmer"?0:Math.max(0,+$("e-ueberschuss").value||0);
     var bez=rolle==="erzeuger"?0:Math.max(0,+$("e-bezug").value||0);
@@ -176,19 +187,20 @@
     var zugU=ueb*quote, zugB=bez*quote;
     var mehr=zugU*(einsp-OEMAG)/100;
     var bezv=zugB*((LIEF-bezp)+netz+abgabe)/100;
-    var gesamt=mehr+bezv-BEITRAG;
+    var service=(zugU+zugB)*serv/100;
+    var gesamt=mehr+bezv-service;
     $("e-mehr").textContent=sgn(mehr); $("e-bezugv").textContent=eur(bezv);
     $("e-zug").textContent=Math.round(zugU+zugB).toLocaleString("de-DE")+" kWh";
-    $("e-beitrag").textContent=eur(BEITRAG);
+    $("e-servicesum").textContent=(service>0?"minus ":"")+eur(service);
     $("e-gesamt").textContent=sgn(gesamt);
     var hint="";
-    if(zugU>0 && einsp<OEMAG){ hint="Hinweis: Ihr EG-Einspeisepreis liegt unter dem eingegebenen OeMAG-Marktpreis von "+OEMAG.toLocaleString("de-DE")+" ct. Der Vorteil kommt dann aus Bezug und Netzentgelt; der Marktpreis schwankt monatlich (2026 zwischen 6,146 und 14,874 ct), der EG-Preis ist fix vereinbart."; }
+    if(zugU>0 && einsp-serv<OEMAG){ hint="Hinweis: Ihr EG-Einspeisepreis (nach Servicegebühr) liegt unter dem eingegebenen OeMAG-Marktpreis von "+OEMAG.toLocaleString("de-DE")+" ct. Der Vorteil kommt dann aus Bezug und Netzentgelt; der Marktpreis schwankt monatlich (2026 zwischen 6,146 und 14,874 ct), der EG-Preis ist fix vereinbart."; }
     if(bereich==="at"){ hint+=(hint?" ":"")+"Österreichweit teilen sieht das ElWG über eine Bürgerenergiegemeinschaft vor, über mehrere Netzbetreiber hinweg laut Koordinationsstelle voraussichtlich ab April 2027. Netzentgelt-Rabatt und Abgabenbefreiung gibt es dafür nicht, sie gelten nur im Nahbereich in der Erneuerbare-Energie-Gemeinschaft."; }
     $("e-hinweis").textContent=hint;
     var cta=$("e-cta"); var base=cta.getAttribute("href").split("?")[0];
     cta.setAttribute("href", base+"?anliegen="+encodeURIComponent("EG-Rechner: "+ueb+" kWh Überschuss, "+bez+" kWh Bezug, "+bereich+", Richtwert "+Math.round(gesamt)+" €/Jahr"));
   }
-  ["e-rolle","e-ueberschuss","e-bezug","e-bereich","e-quote","e-einsp","e-bezugpreis","e-oemag"].forEach(function(id){ var el=$(id); if(el){ el.addEventListener("input",calc); el.addEventListener("change",calc);} });
+  ["e-rolle","e-ueberschuss","e-bezug","e-bereich","e-quote","e-einsp","e-bezugpreis","e-service","e-oemag"].forEach(function(id){ var el=$(id); if(el){ el.addEventListener("input",calc); el.addEventListener("change",calc);} });
   if($("e-rolle")) calc();
 })();
 </script>
@@ -483,7 +495,7 @@ Das Angebot wahr sehr detailliert und verständlich.“</p><div class="rev-meta"
       <button type="button" class="btn btn--primary js-cookie" data-choice="granted">Alle akzeptieren</button>
     </div>
   </div>
-  <script src="/assets/js/main.js?v=20261108" defer></script>
+  <script src="/assets/js/main.js?v=20261130" defer></script>
   <script src="/assets/js/chatbot.js" defer></script>
 </body>
 </html>

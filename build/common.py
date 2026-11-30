@@ -81,6 +81,27 @@ GSC_VERIFICATION = "uILDYt2dby_-jXvB2MkbzM1zUr5RF7oFmLeIn0-8zlo"
 ADS_ID = "AW-10792977949"
 ADS_CONVERSION = "AW-10792977949/uGLzCKDeI5wYEJ2Mv5oo"  # Anfrage gesendet (feuert auf /danke/)
 
+# EBZ-Energiegemeinschaft (Kunden-Mail an Bestandskunden, 30.11.2026): Erneuerbare-Energie-Gemeinschaft (EEG),
+# Abrechnung und Registrierung ueber energyfamily (efy.at). Preise netto in ct/kWh, exkl. Steuern und Abgaben.
+# Servicegebuehr laut Kunde "ausschliesslich auf die ueber die Energiegemeinschaft bezogene bzw. gehandelte Energiemenge".
+# OFFEN (Kunde): lokal oder regional, welches Netzgebiet, Servicegebuehr auch fuer Erzeuger (Rechner nimmt konservativ
+# beide Seiten an), Preisbindung/Kuendigungsfrist, gleiche Preise fuer Betriebe.
+EBZ_EG = {
+    "name": "EBZ-Energiegemeinschaft",
+    "modell": "Erneuerbare-Energie-Gemeinschaft (EEG)",
+    "bezug": 9.90,       # ct/kWh netto, Strombezug aus der Gemeinschaft
+    "einsp": 9.90,       # ct/kWh netto, Verguetung fuer eingespeisten Strom
+    "service": 1.40,     # ct/kWh netto, Servicegebuehr je ueber die EG bezogener bzw. gehandelter kWh
+    "bezug_str": "9,90", "einsp_str": "9,90", "service_str": "1,40",
+    "bezug_brutto_str": "11,88", "service_brutto_str": "1,68",   # + 20 % USt (Haushalte)
+    "stand": "November 2026",
+    # Registrierungslink (energyfamily), &amp; weil der Wert direkt in href-Attributen landet
+    "anmelden": ("https://www.efy.at/register?request_group=239dba63-0929-47b4-a9a5-f2a7739ca271"
+                 "&amp;inviter_id=f354c842-d061-70f3-3d08-c7bf713e48be"),
+}
+# Attribute fuer jeden Anmelde-Link (neuer Tab, Klickmessung in main.js nur mit Einwilligung)
+EBZ_EG_LINK_ATTR = 'target="_blank" rel="noopener" data-track="eg-anmeldung"'
+
 # Website-Chatbot: Cloudflare-Worker "ebzbot" (Quelle lokal unter chatbot/worker.js, nicht im Repo). Widget: build/chatbot.py
 CHATBOT_URL = "https://ebzbot.klicknerds.workers.dev"
 
@@ -254,6 +275,12 @@ def a(key_or_path, text, cls=None, extra=""):
     c = f' class="{cls}"' if cls else ""
     e = f" {extra}" if extra else ""
     return f'<a href="{href(key_or_path)}"{c}{e}>{text}</a>'
+
+
+def eg_anmelden(text="Jetzt anmelden", cls="btn btn--primary btn--lg"):
+    """Link zur Registrierung in der EBZ-Energiegemeinschaft (energyfamily), neuer Tab, Klickmessung."""
+    c = f' class="{cls}"' if cls else ""
+    return f'<a href="{EBZ_EG["anmelden"]}"{c} {EBZ_EG_LINK_ATTR}>{text}</a>'
 
 
 def tel_link(cls=None, label=None):

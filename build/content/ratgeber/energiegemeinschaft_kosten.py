@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG
 
 ARTICLE = {
     "slug": "energiegemeinschaft-kosten",
@@ -31,7 +31,7 @@ ARTICLE = {
         "<b>3 Rechnungen:</b> Netz, Lieferant, EG",
     ],
     "date_published": "2026-08-25",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "gen_detail",
     "hero_alt": "Montagedetail einer Photovoltaikanlage, deren Überschuss in einer Energiegemeinschaft abgerechnet wird",
 
@@ -89,13 +89,16 @@ solange die Zuordnungsquote nicht im Keller liegt. Wovon die Quote abhängt, erk
 günstiger. Der Aufschlag je abgerechneter Kilowattstunde ist für kleine Abnehmer günstiger, weil sie nur
 zahlen, wenn tatsächlich Strom zugeordnet wird. Manche Plattformen kombinieren beides oder staffeln nach
 Gemeinschaftsgröße. Fragen Sie vor dem Beitritt nach dem Modell und rechnen Sie es mit Ihrer
-voraussichtlichen Zuordnungsmenge durch. Bei EBZ nennen wir die Konditionen im Erstgespräch, bevor Sie
-unterschreiben.</p>
+voraussichtlichen Zuordnungsmenge durch. Die {EBZ_EG['name']} rechnet nach dem zweiten Modell ab: Sie verlangt eine
+Servicegebühr von {EBZ_EG['service_str']} Cent netto je über die Gemeinschaft bezogener bzw. gehandelter
+Kilowattstunde.</p>
 {A.table(
     ["Modell", "Beispiel*", "Kosten bei 1.000 kWh Zuordnung", "Kosten bei 3.000 kWh Zuordnung", "Günstiger für"],
     [
         ["Pauschale je Zählpunkt", "4 € je Monat", "48 € im Jahr", "48 € im Jahr", "Vielverbraucher, Wärmepumpe, E-Auto"],
         ["Aufschlag je kWh", "1,5 ct je abgerechneter kWh", "15 € im Jahr", "45 € im Jahr", "kleine Abnehmer, Wohnungen"],
+        ["Servicegebühr je kWh (EBZ-Energiegemeinschaft)**", "1,40 ct je bezogener bzw. gehandelter kWh",
+         "14 € im Jahr", "42 € im Jahr", "bis rund 3.400 kWh Zuordnung günstiger als 4 € Pauschale"],
     ],
     hl_cols=(2, 3),
 )}
@@ -103,7 +106,10 @@ unterschreiben.</p>
        "zu Ihrem Verbrauchsprofil. Dann lohnt sich ein anderes Gebührenmodell oder eine andere Gemeinschaft.",
        label="Faustregel:")}
 <p><small>*Beispielwerte innerhalb der marktüblichen Spannen (2 bis 8 Euro je Monat, 0,5 bis 2 Cent je kWh).
-Die tatsächlichen Konditionen legt jede Gemeinschaft selbst fest.</small></p>
+Die tatsächlichen Konditionen legt jede Gemeinschaft selbst fest. **Konditionen der {EBZ_EG['name']}, Stand
+{EBZ_EG['stand']}, netto exkl. Steuern und Abgaben ({EBZ_EG['service_brutto_str']} Cent brutto für Haushalte).
+Die Servicegebühr fällt auf die über die Gemeinschaft bezogene bzw. gehandelte Energiemenge an. Wer selbst
+einspeist und bezieht, sollte sie für beide Mengen einrechnen.</small></p>
 """),
         ("Kosten je Modell nach dem ElWG", "elwg-modelle", f"""
 <p>Seit 1. Oktober 2026 regelt das Elektrizitätswirtschaftsgesetz (ElWG) fünf Modelle für gemeinsam genutzten
@@ -172,13 +178,15 @@ der reduzierte Netztarif nach heutigem Stand erst ab 1. Jänner 2027 vorgesehen.
 Die Energiemenge auf dieser Rechnung sinkt entsprechend. Wer einen Tarif mit Mindestabnahme oder
 Grundgebühr hat, sollte prüfen, ob sich der Tarif noch rechnet.</p>
 <p><b>Gemeinschaft:</b> Die dritte Rechnung kommt von der Energiegemeinschaft selbst. Abnehmer zahlen den
-EG-Preis je zugeordneter Kilowattstunde plus Mitgliedsbeitrag, Erzeuger bekommen eine Gutschrift. Die
+EG-Preis je zugeordneter Kilowattstunde plus Mitgliedsbeitrag oder Servicegebühr, Erzeuger bekommen eine
+Gutschrift. Die
 Umsatzsteuer hängt von der Rechtsform ab: Vereine unter der Kleinunternehmergrenze rechnen ohne
 Umsatzsteuer ab, größere Gemeinschaften mit.</p>
 {A.cta("Transparente Konditionen statt Kleingedrucktem",
-       "EBZ nennt Ihnen Einspeisepreis, Bezugspreis und Gebühr vor dem Beitritt. Keine Einrichtungsgebühr, "
-       "kurze Kündigungsfrist.",
-       primary=("kontakt", "Kostenlose Erstberatung"), secondary=("eg_rechner", "Ersparnis berechnen"))}
+       f"Die {EBZ_EG['name']} nennt ihre Preise offen: {EBZ_EG['bezug_str']} Cent Bezug, "
+       f"{EBZ_EG['einsp_str']} Cent Vergütung für eingespeisten Strom und {EBZ_EG['service_str']} Cent "
+       "Servicegebühr je gehandelter Kilowattstunde, netto. Ihr bestehender Stromliefervertrag bleibt.",
+       primary=("eg_privat", "Konditionen und Anmeldung"), secondary=("eg_rechner", "Ersparnis berechnen"))}
 """),
         ("Strompreis in der Energiegemeinschaft: Was bei der Preisfestlegung zu beachten ist", "preise", f"""
 <p>Die Gemeinschaft legt Einspeise- und Bezugspreis selbst fest. Drei Regeln haben sich bewährt. Erstens:
@@ -187,22 +195,25 @@ im Juli und 14,874 Cent im Oktober), sonst fehlt der Anreiz für Erzeuger. Zweit
 liegen, sonst fehlt der Anreiz für Abnehmer. Drittens: Die Differenz zwischen beiden deckt die
 Gemeinschaftskosten.</p>
 {A.table(
-    ["Preis", "Marktübliche Spanne", "Beispielwert*", "Vergleichswert"],
+    ["Preis", "Marktübliche Spanne", "Beispielwert*", "EBZ-Energiegemeinschaft**", "Vergleichswert"],
     [
-        ["EG-Einspeisepreis (Erzeuger bekommt)", "8 bis 12 ct", "10 ct", "OeMAG Okt. 2026: 14,874 ct (Juli: 6,146 ct)"],
-        ["EG-Bezugspreis (Abnehmer zahlt)", "12 bis 16 ct", "14 ct", "Lieferant Arbeitspreis: 12 bis 20 ct netto"],
-        ["Differenz (deckt Verwaltung)", "2 bis 4 ct", "4 ct", "plus Mitgliedsbeitrag 2 bis 8 € je Monat"],
+        ["EG-Einspeisepreis (Erzeuger bekommt)", "8 bis 12 ct", "10 ct", "9,90 ct, abzüglich 1,40 ct Servicegebühr auf die gehandelte Menge",
+         "OeMAG Okt. 2026: 14,874 ct (Juli: 6,146 ct)"],
+        ["EG-Bezugspreis (Abnehmer zahlt)", "12 bis 16 ct", "14 ct", "9,90 ct plus 1,40 ct Servicegebühr",
+         "Lieferant Arbeitspreis: 12 bis 20 ct netto"],
+        ["Differenz (deckt Verwaltung)", "2 bis 4 ct", "4 ct", "keine Preisdifferenz, Kosten über die Servicegebühr",
+         "plus Mitgliedsbeitrag 2 bis 8 € je Monat"],
     ],
-    hl_cols=(2,),
+    hl_cols=(3,),
 )}
 <p>Welche Bezugs- und Einspeisepreise konkrete Gemeinschaften verlangen, zeigt der
 {a('/energiegemeinschaft-vergleich/', 'Energiegemeinschaft-Vergleich mit Tarifen und Gebühren')}. Wie sich das
 gegen den OeMAG-Tarif rechnet, zeigt der Artikel
-{a('/oemag-einspeisetarif/', 'OeMAG-Einspeisetarif 2026')}. Wer die Anlage über EBZ plant, bekommt die
-Preise der Gemeinschaft im Erstgespräch genannt, nicht erst im Vertrag. Wie Aufnahme und Abrechnung bei uns
-ablaufen, beschreibt die Seite {a('eg_privat', 'Energiegemeinschaft mit EBZ für Privathaushalte')}.</p>
-<p><small>*Beispielwerte aus dem Markt. Jede Gemeinschaft legt ihre Preise selbst fest, die Konditionen von
-EBZ erfahren Sie im Erstgespräch.</small></p>
+{a('/oemag-einspeisetarif/', 'OeMAG-Einspeisetarif 2026')}. Der fixe Preis der {EBZ_EG['name']} liegt unter dem
+Herbst-Marktpreis 2026 und über dem Sommerwert, ist aber planbar. Wie Aufnahme und Abrechnung ablaufen und ob Ihr
+Zählpunkt in Frage kommt, beschreibt die Seite {a('eg_privat', 'EBZ-Energiegemeinschaft: Konditionen und Anmeldung')}.</p>
+<p><small>*Beispielwerte aus dem Markt. Jede Gemeinschaft legt ihre Preise selbst fest. **Konditionen der
+{EBZ_EG['name']}, Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben.</small></p>
 """),
         ("Versteckte Kosten und wie Sie sie vermeiden", "versteckte-kosten", f"""
 <p>Vier Punkte tauchen in Verträgen auf, die Sie vorher lesen sollten:</p>
@@ -225,8 +236,9 @@ Zehnfache zurück. Die Abrechnung ist komplexer als eine normale Stromrechnung, 
 macht sie unsichtbar. Entscheidend ist, dass Sie Gebührenmodell, Preise und Kündigungsfrist vor dem
 Beitritt kennen.</p>
 {A.cta("Kosten und Nutzen für Ihren Haushalt",
-       "Der Rechner zeigt Ihren erwarteten Jahresvorteil. Die Konditionen von EBZ erfahren Sie im Erstgespräch.",
-       primary=("eg_rechner", "Zum Rechner"), secondary=("kontakt", "Konditionen anfragen"))}
+       "Der Rechner zeigt Ihren erwarteten Jahresvorteil, die Konditionen der EBZ-Energiegemeinschaft stehen auf "
+       "der Leistungsseite.",
+       primary=("eg_rechner", "Zum Rechner"), secondary=("eg_privat", "EBZ-Konditionen ansehen"))}
 """),
     ],
 
@@ -235,21 +247,24 @@ Beitritt kennen.</p>
         "toc": "Ihr Partner: EBZ Energie",
         "text": ("EBZ Energie aus Villach plant und installiert Photovoltaik, Speicher, Wärmepumpen und Wallboxen "
                  "in Kärnten und der Steiermark, mit zertifizierten Fachkräften. "
-                 "Dazu kommt die Energiegemeinschaft: Wir nehmen Sie in eine bestehende Gemeinschaft auf oder bauen "
-                 "mit Ihnen eine eigene auf, abgerechnet über die Plattform unseres Partners energyfamily mit rund "
+                 "Dazu kommt die Energiegemeinschaft: Wir nehmen Sie in die EBZ-Energiegemeinschaft oder eine andere "
+                 "bestehende Gemeinschaft auf oder bauen mit Ihnen eine eigene auf, abgerechnet über die Plattform unseres Partners energyfamily mit rund "
                  "330 Gemeinschaften und rund 15.000 Nutzern."),
         "grid": [
             ("Alles aus einer Hand", "PV, Speicher, Wärmepumpe, Wallbox und EG-Anbindung vom selben Team."),
             ("Regional verankert", "Sitz in Villach, Montage in ganz Kärnten und der Steiermark."),
             ("Abrechnung inklusive", "Zählpunktfreigabe, Aufnahme und monatliche Abrechnung über energyfamily."),
-            ("Konditionen vorab", "Einspeisepreis, Bezugspreis und Gebühr nennen wir vor dem Beitritt."),
+            ("Konditionen offen", "EBZ-Energiegemeinschaft: 9,90 ct Bezug, 9,90 ct Vergütung, 1,40 ct "
+             "Servicegebühr je kWh, netto."),
         ],
     },
 
     "faq": [
         ("Was kostet die Teilnahme an einer Energiegemeinschaft?",
          "Laufend 2 bis 8 Euro je Zählpunkt und Monat oder ein Aufschlag von 0,5 bis 2 Cent je abgerechneter "
-         "Kilowattstunde. Einrichtungsgebühren sind unüblich. Im Jahr sind das 25 bis 100 Euro."),
+         "Kilowattstunde. Einrichtungsgebühren sind unüblich. Im Jahr sind das 25 bis 100 Euro. Die "
+         "EBZ-Energiegemeinschaft verlangt eine Servicegebühr von 1,40 Cent netto je über die Gemeinschaft "
+         "bezogener bzw. gehandelter Kilowattstunde (Stand November 2026), bei 1.000 kWh also 14 Euro im Jahr."),
         ("Was kostet es, eine Energiegemeinschaft zu gründen?",
          "Als Verein etwa 50 bis 150 Euro für Vereinsregister, Statuten und Konto, die Registrierung bei "
          "ebutilities und der Netzbetreibervertrag sind kostenlos. Eine Genossenschaft kostet mehrere hundert Euro "
@@ -266,7 +281,9 @@ Beitritt kennen.</p>
          "Typisch sind 8 bis 12 Cent Einspeisung und 12 bis 16 Cent Bezug je Kilowattstunde. Der Einspeisepreis "
          "liegt damit innerhalb der Spanne des OeMAG-Marktpreises, der 2026 zwischen 6,146 Cent (Juli) und 14,874 Cent "
          "(Oktober) schwankte, je nach Monat also darüber oder darunter, ist aber fix vereinbart; der Bezugspreis liegt unter dem "
-         "Arbeitspreis der meisten Lieferanten. Die Differenz deckt die Gemeinschaftskosten."),
+         "Arbeitspreis der meisten Lieferanten. Die Differenz deckt die Gemeinschaftskosten. In der "
+         "EBZ-Energiegemeinschaft gelten 9,90 Cent Bezug und 9,90 Cent Vergütung netto, dazu 1,40 Cent "
+         "Servicegebühr auf die gehandelte Menge (Stand November 2026)."),
         ("Fällt auf den EG-Strom Umsatzsteuer an?",
          "Das hängt von der Rechtsform der Gemeinschaft ab. Vereine unter der Kleinunternehmergrenze rechnen ohne "
          "Umsatzsteuer ab, größere Gemeinschaften weisen sie aus. Für Privatpersonen als Erzeuger gilt bis "
@@ -310,7 +327,8 @@ Beitritt kennen.</p>
     ],
     "cta": {
         "h3": "Konditionen vor dem Beitritt",
-        "text": "Einspeisepreis, Bezugspreis, Gebühr und Kündigungsfrist: Wir nennen Ihnen alle Zahlen im Erstgespräch.",
+        "text": ("EBZ-Energiegemeinschaft: 9,90 ct Bezug, 9,90 ct Vergütung, 1,40 ct Servicegebühr je kWh, netto "
+                 "(Stand November 2026). Alles Weitere klären wir im Erstgespräch."),
         "primary": ("kontakt", "Kostenlose Beratung"),
     },
     "final_h2": "Klare Zahlen statt Kleingedrucktem",

@@ -17,6 +17,9 @@ Grundgebühr je kWh = 48 € / 1.000 kWh.
 Weggelassen mangels eigener Belege: Wien Energie, Salzburg AG ENOX.share, Kelag-Gemeinschaften, OurPower,
 eFriends. Für "ben" nur die Bezeichnung "BEN - BEG" auf energiegemeinschaft.info belegt.
 Interessenkonflikt offen gekennzeichnet: EBZ rechnet Energiegemeinschaften über energyfamily ab.
+30.11.2026: EBZ-Energiegemeinschaft (EEG, Konditionen EBZ_EG in common.py, Quelle "Konditionen EBZ Energie GmbH",
+Stand November 2026) als "Angebot des Seitenbetreibers" in beide Tariftabellen aufgenommen, Transparenzhinweis
+ergänzt, Aussagen "keine eigenen Tarife" entfernt. Damit 11 statt 10 Einträge.
 """
 
 import os
@@ -25,7 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG, eg_anmelden
 
 
 def ext(url, label):
@@ -43,6 +46,8 @@ Q_RAIKA = ext("https://www.raiffeisen.at/ktn/de/privatkunden/energiegenossenscha
               "raiffeisen.at, Kärnten")
 Q_EF = ext("https://www.energyfamily.at/preise", "energyfamily.at/preise")
 Q_EGON = ext("https://egon.energy/preise/", "egon.energy/preise")
+Q_EBZ = f"Konditionen EBZ Energie GmbH, {EBZ_EG['stand']}"
+EBZ_NAME = "<b>EBZ-Energiegemeinschaft</b> (EBZ Energie GmbH, Villach), Angebot des Seitenbetreibers"
 Q_SMART = ext("https://fd.smartenergy.at/fileadmin/user_upload/downloads/Preisblatt_smartCOMMUNITY.pdf",
               "smartCOMMUNITY Preisblatt")
 
@@ -51,14 +56,15 @@ ARTICLE = {
     "path": "/energiegemeinschaft-vergleich/",
     "cluster": "Energiegemeinschaft",
     "title": "Energiegemeinschaft Vergleich 2026: Tarife, Gebühren | EBZ",
-    "description": ("Energiegemeinschaft Vergleich, Stand November 2026: 10 Anbieter und Plattformen mit Bezug "
+    "description": ("Energiegemeinschaft Vergleich, Stand November 2026: 11 Anbieter und Plattformen mit Bezug "
                     "8,9 bis 12,5 ct netto, Einspeisung 7 bis 10 ct, Gebühren und Bindung."),
     "eyebrow": "Energiegemeinschaft · Vergleich",
     "crumb_label": "Energiegemeinschaft Vergleich",
-    "h1": "Energiegemeinschaft Vergleich 2026: 10 Anbieter und Plattformen mit Tarifen, Gebühren und Bindung",
+    "h1": "Energiegemeinschaft Vergleich 2026: 11 Anbieter und Plattformen mit Tarifen, Gebühren und Bindung",
     "lead": ("Fronius, Raiffeisen, neoom, EG Austria und Co. werben mit günstigem Gemeinschaftsstrom. Wir haben die "
              "offiziellen Tarifblätter von zehn Anbietern und Plattformen gelesen und die Werte nebeneinander "
-             "gestellt, netto und brutto sauber getrennt. Ohne Ranking, denn die passende Gemeinschaft hängt von "
+             "gestellt, netto und brutto sauber getrennt. Dazu kommt die EBZ-Energiegemeinschaft, offen als Angebot "
+             "des Seitenbetreibers gekennzeichnet. Ohne Ranking, denn die passende Gemeinschaft hängt von "
              "Ihrem Netzgebiet, Ihrer PV-Anlage und Ihrem Verbrauch ab."),
     "chips": [
         "Stand: <b>November 2026</b>",
@@ -67,7 +73,7 @@ ARTICLE = {
         "Bis zu <b>5 Modelle</b> je Zählpunkt",
     ],
     "date_published": "2026-11-20",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "eg_drohne",
     "hero_alt": "Luftaufnahme eines kleinen Dorfes zwischen Feldern und Waldrand im Abendlicht",
 
@@ -130,10 +136,17 @@ Lieferanten, nicht mit dem Gesamtpreis pro kWh. Die Grundlagen zu EEG und BEG er
          "12,50 ct netto vor Netzersparnis (1.10. bis 31.12.2026)",
          "Geschäftsanteil 10 €, bei Kündigung zurück", "jederzeit kündbar, Sperrfrist für Anteile", "ja",
          f"{Q_RAIKA}, Stand 1.10.2026"],
+        [EBZ_NAME, "EEG im Nahbereich, Registrierung und Abrechnung über energyfamily",
+         f"{EBZ_EG['bezug_str']} ct netto, {EBZ_EG['bezug_brutto_str']} ct brutto für Haushalte",
+         f"Servicegebühr {EBZ_EG['service_str']} ct netto ({EBZ_EG['service_brutto_str']} ct brutto) je über die "
+         "Gemeinschaft bezogener bzw. gehandelter kWh",
+         "keine Angabe", "ja", Q_EBZ],
     ],
     hl_cols=(2,),
 )}
-<p>Alle Werte laut den offiziellen Seiten bzw. Tarifblättern der Anbieter, abgerufen am 20. November 2026.
+<p>Alle Werte laut den offiziellen Seiten bzw. Tarifblättern der Anbieter, abgerufen am 20. November 2026; die
+Werte der EBZ-Energiegemeinschaft sind die Konditionen der EBZ Energie GmbH, Stand {EBZ_EG['stand']}, netto exkl.
+Steuern und Abgaben.
 <b>Preise ändern sich</b>, teils jedes Quartal. Wo eine Angabe fehlt, steht "keine Angabe": Fragen Sie vor dem
 Beitritt nach. Ein Absatz in der Konditionenübersicht von EG-OE nennt zusätzlich 4 € Teilnahmegebühr je
 Bezugszählpunkt, Website und Tariftabelle nennen 0 €: Lassen Sie sich das schriftlich bestätigen.</p>
@@ -162,6 +175,8 @@ für Erzeuger fallen je kWh oder je Zählpunkt an und mindern den Erlös.</p>
          "Gemeinschaftsabschlag (Höhe nicht angegeben)", Q_EGINFO],
         ["Raiffeisen Energie-Genossenschaften Kärnten", "9,50 ct (1.10. bis 31.12.2026)",
          "einmalige Gebühr je Einspeisezählpunkt (Höhe nicht angegeben)", Q_RAIKA],
+        [EBZ_NAME, f"{EBZ_EG['einsp_str']} ct netto",
+         f"Servicegebühr {EBZ_EG['service_str']} ct netto je über die Gemeinschaft gehandelter kWh", Q_EBZ],
     ],
     hl_cols=(1,),
 )}
@@ -199,7 +214,9 @@ vereinbaren ihn selbst. Für Mitglieder zählt dann der Tarif der Gemeinschaft, 
 )}
 {A.box("EBZ Energie arbeitet bei der Abrechnung von Energiegemeinschaften mit energyfamily zusammen. "
        "energyfamily steht hier trotzdem nur mit den Angaben der eigenen Website in der Liste, nach denselben "
-       "Kriterien wie alle anderen.",
+       "Kriterien wie alle anderen. Außerdem betreibt EBZ Energie, der Betreiber dieser Website, die "
+       "EBZ-Energiegemeinschaft. Sie steht in den Tabellen als Angebot des Seitenbetreibers gekennzeichnet, mit "
+       f"den Konditionen der EBZ Energie GmbH (Stand {EBZ_EG['stand']}) und ohne Bevorzugung im Vergleich.",
        label="Transparenz:")}
 <p>Für Gründer im Nahbereich lohnt der Blick auf die Gebührenmodelle: Eine Gebühr je kWh wächst mit dem
 geteilten Strom, eine Gebühr je Zählpunkt bleibt fix. Wie eine Gründung abläuft, steht unter
@@ -236,10 +253,20 @@ netto für BEN - BEG und getrennten Tag- und Nachtpreisen für die Einspeisung.<
 <h3>BEG Kärnten</h3>
 <p>Die BEG Kärnten hat ihren Sitz in Kärnten, steht laut eigener Seite aber in ganz Österreich offen. Sie nennt
 12,00 Cent inkl. USt als Fixpreis für den Bezug, 8,0 Cent Einspeisevergütung und keine Grundgebühr.</p>
-{A.cta("Welche Gemeinschaft passt zu Ihrer PV-Anlage?",
-       "Wir prüfen Netzebene und Netzbetreiber Ihres Zählpunkts und zeigen, ob sich lokal, österreichweit oder "
-       "beides lohnt. Eigene Stromtarife verkaufen wir nicht.",
-       secondary=("eg_privat", "Energiegemeinschaft mit EBZ"))}
+<h3>EBZ-Energiegemeinschaft (Angebot des Seitenbetreibers)</h3>
+<p>EBZ Energie aus Villach, der Betreiber dieser Website, betreibt die EBZ-Energiegemeinschaft, eine
+Erneuerbare-Energie-Gemeinschaft (EEG). Registrierung und Abrechnung laufen über energyfamily. Laut Konditionen der
+EBZ Energie GmbH (Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben) kostet der Bezug
+{EBZ_EG['bezug_str']} Cent ({EBZ_EG['bezug_brutto_str']} Cent brutto für Haushalte), eingespeister Strom wird mit
+{EBZ_EG['einsp_str']} Cent vergütet, die Servicegebühr beträgt {EBZ_EG['service_str']} Cent je kWh, ausschließlich
+auf die über die Gemeinschaft bezogene bzw. gehandelte Energiemenge. Der bestehende Stromliefervertrag bleibt. Weil es
+eine EEG ist, gelten Netzentgelt-Rabatt und Abgabenbefreiung im Nahbereich; ob Ihr Zählpunkt dazugehört, prüft der
+Netzbetreiber bei der Anmeldung. Liegt er außerhalb, beraten wir Sie zu Peer-to-Peer, gemeinschaftlicher
+Erzeugungsanlage oder einer EEG in Ihrer Nähe. Zu Bindung und Kündigung enthalten die Konditionen keine Angabe.</p>
+<div class="art-cta"><h3>Welche Gemeinschaft passt zu Ihrer PV-Anlage?</h3>
+<p>Wir prüfen Netzebene und Netzbetreiber Ihres Zählpunkts und zeigen, ob sich lokal, österreichweit oder beides
+lohnt. Wenn die EBZ-Energiegemeinschaft für Sie passt, melden Sie sich direkt online an.</p>
+<div class="art-btns">{eg_anmelden("Der EBZ-Energiegemeinschaft beitreten", cls="btn btn--primary")}{a('eg_privat', 'Energiegemeinschaft mit EBZ', cls='btn btn--light')}</div></div>
 """),
         ("Checkliste: Worauf Sie beim Vergleich achten", "checkliste", f"""
 <ul>
@@ -310,13 +337,15 @@ Ihr Netzgebiet schon angebunden ist.</p>
 <p>Die verglichenen Gemeinschaften liegen beim Bezug zwischen 8,9 und 12,5 Cent netto, bei der Einspeisung zwischen
 7 und 10 Cent. Den Unterschied machen oft die Gebühren und die Frage, ob Sie im Nahbereich einen Netzrabatt
 bekommen. Wer eine PV-Anlage hat, sollte die Gemeinschaft als Ergänzung zur OeMAG sehen, nicht als Ersatz.</p>
-<p>EBZ Energie verkauft keinen Strom und hat keine eigenen Gemeinschaftstarife. Wir planen und montieren die
+<p>EBZ Energie betreibt die EBZ-Energiegemeinschaft (Konditionen oben, als Angebot des Seitenbetreibers
+gekennzeichnet). Wir planen und montieren die
 {a('photovoltaik', 'Photovoltaikanlage')} in Kärnten und der Steiermark, binden sie an eine Gemeinschaft an
 (Abrechnung über energyfamily) und helfen bei der Gründung im Nahbereich, auch für
 {a('eg_gewerbe', 'Betriebe und Gemeinden')}. Umgesetzte Anlagen zeigen unsere {a('referenzen', 'Referenzen')}.</p>
 <p><small>*Eigene Umrechnungen auf Basis der Anbieterangaben: Brutto = Nettopreis mal 1,2 plus Servicegebühr laut
 Anbieter, ohne Grundgebühren, Netzentgelte und Abgaben. Alle Anbieterwerte Stand November 2026 (abgerufen am
-20.11.2026), Preise ändern sich. Keine vollständige Marktübersicht, keine Wertung.</small></p>
+20.11.2026), EBZ-Energiegemeinschaft laut Konditionen der EBZ Energie GmbH, Stand {EBZ_EG['stand']}. Preise ändern
+sich. Keine vollständige Marktübersicht, keine Wertung.</small></p>
 {A.cta("PV-Anlage plus Energiegemeinschaft, ehrlich gerechnet",
        "Wir rechnen Eigenverbrauch, OeMAG und Gemeinschaft für Ihre Anlage durch und binden Sie an, "
        "wo es sich lohnt.",
@@ -331,7 +360,8 @@ Anbieter, ohne Grundgebühren, Netzentgelte und Abgaben. Alle Anbieterwerte Stan
                  "Energiemanagement in Kärnten und der Steiermark, mit zertifizierten Fachkräften und einem festen "
                  "Ansprechpartner von der Planung bis zur Übergabe. Bei der Energiegemeinschaft nehmen wir Sie in "
                  "eine bestehende Gemeinschaft auf oder bauen mit Ihnen eine eigene im Nahbereich auf, abgerechnet "
-                 "über unseren Partner energyfamily. Strom verkaufen wir nicht."),
+                 "über unseren Partner energyfamily. Dazu kommt die eigene EBZ-Energiegemeinschaft, eine "
+                 "Erneuerbare-Energie-Gemeinschaft."),
         "grid": [
             ("Netzebene geprüft", "Lokal, regional oder österreichweit: Wir klären, was für Ihren Zählpunkt geht."),
             ("Ehrlicher Vergleich", "Gemeinschaft und OeMAG nebeneinander, mit Ihren Mengen."),
@@ -359,6 +389,13 @@ Anbieter, ohne Grundgebühren, Netzentgelte und Abgaben. Alle Anbieterwerte Stan
          "Das hängt von der Genossenschaft ab, jede legt ihre Preise selbst fest. In Kärnten gelten laut Raiffeisen "
          "von Oktober bis Dezember 2026 12,50 Cent netto Bezug vor Netzersparnis und 9,50 Cent Einspeisung, dazu "
          "ein Geschäftsanteil von 10 €, der bei Kündigung zurückkommt."),
+        ("Was kostet die EBZ-Energiegemeinschaft?",
+         f"Laut Konditionen der EBZ Energie GmbH (Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben) "
+         f"{EBZ_EG['bezug_str']} Cent je kWh für den Bezug ({EBZ_EG['bezug_brutto_str']} Cent brutto für Haushalte), "
+         f"{EBZ_EG['einsp_str']} Cent Vergütung für eingespeisten Strom und {EBZ_EG['service_str']} Cent "
+         "Servicegebühr je über die Gemeinschaft bezogener bzw. gehandelter kWh. EBZ Energie betreibt diese "
+         "Erneuerbare-Energie-Gemeinschaft selbst und ist Betreiber dieser Website. Ob Ihr Zählpunkt im Nahbereich "
+         "liegt, prüft der Netzbetreiber bei der Anmeldung."),
         ("Bringt Einspeisen in die Energiegemeinschaft mehr als die OeMAG?",
          "Nicht in jedem Monat. Die verglichenen Gemeinschaften zahlen 7 bis 10 Cent fix, die OeMAG zahlte im Juli "
          "2026 6,146 Cent und im Oktober 14,874 Cent. In die Gemeinschaft geht ohnehin nur die Menge, die andere "
@@ -380,7 +417,8 @@ Anbieter, ohne Grundgebühren, Netzentgelte und Abgaben. Alle Anbieterwerte Stan
 
     "author_note": ("Mario Zintl führt die EBZ Energie GmbH in Villach. EBZ plant und installiert Photovoltaik in "
                     "Kärnten und der Steiermark und bindet Anlagen an Energiegemeinschaften an; bei der Abrechnung "
-                    "arbeitet EBZ mit energyfamily zusammen. Eigene Stromtarife hat EBZ nicht. Die Anbieterwerte "
+                    "arbeitet EBZ mit energyfamily zusammen. EBZ betreibt außerdem die EBZ-Energiegemeinschaft, die "
+                    "im Vergleich als Angebot des Seitenbetreibers gekennzeichnet ist. Die Anbieterwerte "
                     "stammen von den offiziellen Seiten (Stand November 2026) und ändern sich laufend. Keine Rechts- "
                     "oder Steuerberatung."),
     "sources": [
@@ -415,7 +453,7 @@ Anbieter, ohne Grundgebühren, Netzentgelte und Abgaben. Alle Anbieterwerte Stan
         ("/energiegemeinschaft-beitreten/", "Energiegemeinschaft beitreten: Schritt für Schritt"),
         ("/energiegemeinschaft-kosten/", "Was eine Energiegemeinschaft kostet"),
         ("/buergerenergiegemeinschaft/", "Bürgerenergiegemeinschaft: österreichweit Strom teilen"),
-        ("eg_privat", "Energiegemeinschaft mit EBZ: PV-Anlage plus Anbindung"),
+        ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
     ],
     "cta": {
         "h3": "Energiegemeinschaft passend zur PV-Anlage",

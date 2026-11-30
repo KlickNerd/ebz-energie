@@ -343,7 +343,7 @@ ab 2027 und netzübergreifende Umsetzung stehen noch nicht endgültig fest.</sma
     "related": [
         ("/energiegemeinschaft/", "Energiegemeinschaft in Österreich: alle Modelle"),
         ("/energiegemeinschaft-privat/", "Energiegemeinschaft privat: mit Familie und Nachbarn"),
-        ("eg_privat", "Energiegemeinschaft mit EBZ: Anlage und Anbindung"),
+        ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
         ("/oemag-einspeisetarif/", "OeMAG-Einspeisetarif: was Einspeisen bringt"),
     ],
     "cta": {

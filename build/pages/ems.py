@@ -366,7 +366,7 @@ def build():
             bullets=[
                 a("/smart-meter/", "Smart Meter") + ": Voraussetzung für stundengenaue Abrechnung",
                 a("/dynamischer-stromtarif/", "Dynamischer Tarif") + ": Börsenpreis statt Fixpreis, automatisch genutzt",
-                a("eg_privat", "Energiegemeinschaft mit PV-Anlage") + ": Überschuss teilen, Netzentgelt-Rabatt nur im Nahbereich",
+                a("eg_privat", "EBZ-Energiegemeinschaft beitreten") + ": Überschuss teilen, Netzentgelt-Rabatt nur im Nahbereich",
             ],
             cta=("eg_privat", "Zur Energiegemeinschaft"),
             reverse=True,

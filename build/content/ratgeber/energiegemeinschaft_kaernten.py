@@ -6,6 +6,8 @@ Beispielwerte (Sternchen), Netzentgelt-Abschläge laut E-Control 2026.
 20.11.2026: ElWG-Übergangsphase korrigiert, Tariftabelle Kärntner Anbieter (nur selbst
 geprüfte Anbieterseiten, Stand November 2026), Regionen-Abschnitt mit Firmenbuch-/
 Gemeindebelegen, Elektrizitätsabgabe 2026 (0,1 ct Haushalt, 0,82 ct Betrieb) korrigiert.
+30.11.2026: EBZ-Energiegemeinschaft (EEG, Konditionen EBZ_EG in common.py) als eigene, gekennzeichnete Zeile in der
+Anbieter-Tabelle; Rechenbeispiel Einspeisung auf EBZ-Konditionen umgestellt (8,50 ct nach Servicegebühr).
 """
 
 import os
@@ -14,7 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG, eg_anmelden
 
 
 def _ext(url, text):
@@ -40,7 +42,7 @@ ARTICLE = {
         "Start in <b>4 bis 8 Wochen</b>",
     ],
     "date_published": "2026-08-05",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "eg_drohne",
     "hero_alt": "Ortschaft in Kärnten aus der Luft mit Photovoltaikanlagen auf mehreren Dächern",
 
@@ -49,17 +51,18 @@ ARTICLE = {
         "und Betriebe verkaufen, statt ihn zum monatlich schwankenden OeMAG-Marktpreis abzugeben "
         "(Juli 2026: 6,146 Cent, Oktober 2026: 14,874 Cent). Je nach Monat liegt der EG-Preis darüber oder darunter, "
         "dafür ist er planbar.",
-        "Veröffentlichte Tarife in Kärnten (Stand November 2026): Bezug 10,0 bis 12,5 Cent netto, Einspeisung "
-        "8,0 bis 10,0 Cent je kWh, Anbieter sind unter anderem BEG Kärnten, die Raiffeisen Energie-Genossenschaften "
-        "und regionale EEGs.",
+        "Veröffentlichte Tarife in Kärnten (Stand November 2026): Bezug 9,9 bis 12,5 Cent netto, Einspeisung "
+        "8,0 bis 10,0 Cent je kWh, Anbieter sind unter anderem BEG Kärnten, die Raiffeisen Energie-Genossenschaften, "
+        "regionale EEGs und die EBZ-Energiegemeinschaft von EBZ Energie.",
         "Der Netzbetreiber bestimmt den Nahbereich: in den meisten Gemeinden die Kärnten Netz, im Stadtgebiet "
         "Klagenfurt die Energie Klagenfurt. Derselbe Trafo bedeutet lokal (minus 57 Prozent Netzentgelt in der EEG), "
         "dasselbe Umspannwerk regional (minus 28 Prozent).",
         "Erneuerbare-Energie-Gemeinschaften sind zusätzlich von Elektrizitätsabgabe (2026: 0,1 Cent je kWh für "
         "Haushalte, 0,82 Cent für Betriebe, ab 2027 wieder 1,5 Cent) und Erneuerbaren-Förderbeitrag befreit. Für BEG "
         "und Peer-to-Peer gilt das nicht. Den Förderbeitrag setzt die Bundesregierung 2027 ohnehin für alle aus.",
-        "EBZ Energie aus Villach plant und montiert die PV-Anlage, bindet Sie an eine Gemeinschaft an und wickelt "
-        "Zählpunktfreigabe und Abrechnung über die Plattform energyfamily ab.",
+        "EBZ Energie aus Villach plant und montiert die PV-Anlage und betreibt die EBZ-Energiegemeinschaft (EEG): "
+        f"{EBZ_EG['bezug_str']} Cent netto für Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr, "
+        "Registrierung und Abrechnung über die Plattform energyfamily.",
     ],
     "kpis": [
         ("~1.100 kWh", "Jahresertrag je kWp in Kärnten"),
@@ -101,15 +104,19 @@ Kilowattstunde an der gesetzlichen Untergrenze, im September bei 10,168 Cent, im
 Werte in unserem {a('marktpreis', 'Marktpreis-Überblick')}). Planbar ist er damit nicht. Drittens die Netzstruktur: Kärnten ist kleinteilig besiedelt, viele
 Ortschaften hängen an einem gemeinsamen Trafo. Das erleichtert lokale Energiegemeinschaften mit dem vollen
 Netzentgelt-Abschlag.</p>
-{A.box("7.000 kWh Überschuss, davon landen 60 Prozent in der Gemeinschaft, zu 10 Cent*: Gegenüber dem Juli-Wert "
-       "der OeMAG (rund 6 Cent) sind das 168 Euro mehr im Jahr, gegenüber dem Oktober-Wert (14,874 Cent) rund 205 Euro "
+{A.box(f"7.000 kWh Überschuss, davon landen 60 Prozent (4.200 kWh) in der Gemeinschaft, in der "
+       f"EBZ-Energiegemeinschaft zu {EBZ_EG['einsp_str']} Cent Vergütung, abzüglich {EBZ_EG['service_str']} Cent "
+       "Servicegebühr auf die gehandelte Menge (gerechnet 8,50 Cent)*: Gegenüber dem Juli-Wert der OeMAG "
+       "(6,146 Cent) sind das rund 99 Euro mehr im Jahr, gegenüber dem Oktober-Wert (14,874 Cent) rund 268 Euro "
        "weniger. Auf der Einspeiseseite ist der EG-Preis damit vor allem planbar. Dazu kommt die Bezugsseite, denn in den "
        "Abend- und Winterstunden sind Sie selbst Abnehmer und sparen in einer EEG im Nahbereich beim EG-Strom Netzentgelt und Abgaben.", label="Grob durchgerechnet:")}
 <p>Unser {a('eg_rechner', 'Energiegemeinschaft-Rechner')} rechnet das mit Ihren Werten durch. Wo die Grenzen liegen,
 etwa bei kleinen Überschüssen oder fehlendem Smart Meter, steht ehrlich im Artikel
 {a('/energiegemeinschaft-nachteile/', 'Nachteile einer Energiegemeinschaft')}.</p>
-<p><small>*Beispielkonditionen: EG-Einspeisepreis 10 Cent, EG-Bezugspreis 14 Cent je kWh. Jede Gemeinschaft legt
-ihre Preise selbst fest, die tatsächlichen Konditionen nennen wir im Erstgespräch.</small></p>
+<p><small>*Konditionen der EBZ-Energiegemeinschaft, Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben:
+{EBZ_EG['einsp_str']} Cent Vergütung, {EBZ_EG['service_str']} Cent Servicegebühr, in der Rechnung konservativ auch
+auf die eingespeiste Menge angesetzt. Jede andere Gemeinschaft legt ihre Preise selbst fest, veröffentlichte Tarife
+Kärntner Anbieter zeigt die Tabelle unten.</small></p>
 """),
         ("Netzgebiet, Nahbereich und Netzbetreiber in Kärnten", "nahbereich", f"""
 <p>Ob eine Energiegemeinschaft in Ihrer Gemeinde lokal oder regional ist, entscheidet nicht die Postleitzahl, sondern
@@ -155,8 +162,9 @@ Rahmen der Erstberatung. Was der Abschlag Position für Position bringt, steht i
         ("Energiegemeinschaften in Kärnten: Angebote und Tarife im Überblick", "anbieter", f"""
 <p>In Kärnten gibt es mehrere Wege in eine Energiegemeinschaft: die Bürgerenergiegemeinschaft BEG Kärnten, die
 Raiffeisen Energie-Genossenschaften (laut Raiffeisen 51 Genossenschaften in Kärnten), regionale EEGs einzelner
-Gemeinden oder Stadtteile und Gemeinschaften, die EBZ mit Ihnen aufbaut. Die folgende Tabelle zeigt nur Werte, die
-die Anbieter selbst veröffentlichen. Angaben zur Netz- und Abgabenersparnis stammen von den Anbietern und beziehen
+Gemeinden oder Stadtteile und die EBZ-Energiegemeinschaft von EBZ Energie, dem Betreiber dieser Website. Die folgende
+Tabelle zeigt nur Werte, die die Anbieter selbst veröffentlichen; die letzte Zeile enthält unsere eigenen Konditionen
+und ist als Angebot von EBZ gekennzeichnet. Angaben zur Netz- und Abgabenersparnis stammen von den Anbietern und beziehen
 sich auf die Abgaben 2026. Anbieter über Kärnten hinaus stellt der
 {a('/energiegemeinschaft-vergleich/', 'Energiegemeinschaft-Vergleich')} gegenüber.</p>
 {A.table(
@@ -193,10 +201,18 @@ sich auf die Abgaben 2026. Anbieter über Kärnten hinaus stellt der
          "für Gemeinden: Projektierung, Betriebsführung, Software für Verwaltung und Abrechnung",
          "keine Angabe", "keine Angabe", "keine Angabe",
          _ext("https://www.kelag.at/gemeinden/uebersicht-energiegemeinschaft.htm", "kelag.at")],
+        ["<b>EBZ-Energiegemeinschaft</b> (Angebot von EBZ Energie, Villach, Betreiber dieser Website)",
+         "EEG, Registrierung und Abrechnung über energyfamily",
+         "Nahbereich; ob Ihr Zählpunkt dazugehört, prüft der Netzbetreiber bei der Anmeldung",
+         f"{EBZ_EG['bezug_str']} ct netto ({EBZ_EG['bezug_brutto_str']} ct brutto für Haushalte)",
+         f"{EBZ_EG['einsp_str']} ct netto",
+         f"Servicegebühr {EBZ_EG['service_str']} ct netto je über die Gemeinschaft bezogener bzw. gehandelter kWh",
+         a('eg_privat', 'Konditionen EBZ Energie GmbH')],
     ],
 )}
 <p><small>Stand November 2026 (Anbieterseiten abgerufen am 20.11.2026, EEG Oisternig: Preisblatt gültig ab
-1.4.2026). Preise ändern sich, bitte beim Anbieter prüfen. „Netto“ heißt ohne Umsatzsteuer; ob auf die
+1.4.2026; EBZ-Energiegemeinschaft: Konditionen der EBZ Energie GmbH, Stand {EBZ_EG['stand']}, netto exkl. Steuern
+und Abgaben). Preise ändern sich, bitte beim Anbieter prüfen. „Netto“ heißt ohne Umsatzsteuer; ob auf die
 Einspeisevergütung Umsatzsteuer anfällt, hängt davon ab, ob Sie als Privatperson, Kleinunternehmer oder Betrieb
 einspeisen.</small></p>
 <h3>Wie die EG-Preise im Vergleich zur OeMAG abschneiden</h3>
@@ -211,14 +227,20 @@ einspeist, profitiert auf beiden Seiten.</p>
 <p>Die genannten Gemeinschaften rechnen Strom ab, die PV-Anlage selbst, den {a('batteriespeicher', 'Speicher')} und
 die Optimierung des Eigenverbrauchs organisieren Sie dort separat. EBZ Energie kommt von der Anlage: Wir planen und
 montieren PV-Anlage, Speicher, Wallbox und {a('ems', 'Energiemanagementsystem')} so, dass Ihr Überschuss dann anfällt,
-wenn die Gemeinschaft ihn braucht. Danach binden wir Sie an eine Gemeinschaft an, abgerechnet über energyfamily,
-eine österreichische Plattform mit rund 330 aktiven Gemeinschaften und rund 15.000 Nutzern. Gibt es in Ihrem Trafo-
-oder Umspannwerksbereich keine passende Gemeinschaft, gründen wir mit Ihnen und Ihren Nachbarn eine neue im
-Nahbereich; für Gemeinden und Betriebe beschreibt das die Seite
+wenn die Gemeinschaft ihn braucht. Dazu kommt die EBZ-Energiegemeinschaft (Konditionen in der Tabelle), abgerechnet
+über energyfamily, eine österreichische Plattform mit rund 330 aktiven Gemeinschaften und rund 15.000 Nutzern. Ob Ihr
+Zählpunkt in ihrem Nahbereich liegt, prüft der Netzbetreiber bei der Anmeldung. Liegt er außerhalb, beraten wir Sie
+zu Peer-to-Peer, gemeinschaftlicher Erzeugungsanlage oder einer EEG in Ihrer Nähe, oder wir gründen mit Ihnen und
+Ihren Nachbarn eine neue Gemeinschaft im Nahbereich; für Gemeinden und Betriebe beschreibt das die Seite
 {a('eg_gewerbe', 'Energiegemeinschaft für Gewerbe und Gemeinden')}. Einer der oben genannten Gemeinschaften können Sie
 trotzdem beitreten: Seit dem ElWG darf ein Zählpunkt an bis zu fünf Modellen gleichzeitig teilnehmen. Alle Details zur
 Leistung für Haushalte: {a('eg_privat', 'Energiegemeinschaft für Private')}, ausgeführte Anlagen sehen Sie unter
 {a('referenzen', 'unseren Referenzen')}.</p>
+<div class="art-cta"><h3>Der EBZ-Energiegemeinschaft beitreten</h3>
+<p>{EBZ_EG['bezug_str']} Cent netto für Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr auf die
+gehandelte Menge. Online registrieren, Teilnahme bestätigen, nach der Freigabe des Smart Meters durch den
+Netzbetreiber sind Sie dabei.</p>
+<div class="art-btns">{eg_anmelden("Jetzt der EBZ-Energiegemeinschaft beitreten", cls="btn btn--primary")}{a('eg_privat', 'Konditionen und Ablauf', cls='btn btn--light')}</div></div>
 """),
         ("Energiegemeinschaften in den Kärntner Regionen", "regionen", f"""
 <p>Viele Kärntner suchen nicht nach „Kärnten“, sondern nach ihrem Tal oder Bezirk. Hier steht je Region, welche
@@ -364,8 +386,9 @@ zusammengefasst.</p>
         ("Welche Energiegemeinschaften gibt es in Kärnten?",
          "Unter anderem die Bürgerenergiegemeinschaft BEG Kärnten (österreichweit offen), die Raiffeisen "
          "Energie-Genossenschaften (laut Raiffeisen 51 in Kärnten) und regionale EEGs wie EEG 2R2 Völkermarkt, die "
-         "Klagenfurter EEGs KLU Nord bis Mitte oder die EEG Wulfenia in Hermagor. Die veröffentlichten Tarife liegen "
-         "bei 10,0 bis 12,5 Cent netto für den Bezug und 8,0 bis 10,0 Cent für die Einspeisung (Stand November 2026)."),
+         "Klagenfurter EEGs KLU Nord bis Mitte oder die EEG Wulfenia in Hermagor, dazu die EBZ-Energiegemeinschaft "
+         "von EBZ Energie aus Villach. Die veröffentlichten Tarife liegen bei 9,9 bis 12,5 Cent netto für den Bezug "
+         "und 8,0 bis 10,0 Cent für die Einspeisung (Stand November 2026)."),
         ("Gibt es eine Energiegemeinschaft der Kelag?",
          "Laut Kelag-Website betreibt die Kelag keine eigene Energiegemeinschaft, der Privatkunden beitreten können; "
          "sie verweist an die Betreiber der jeweiligen Modelle. Für Gemeinden bietet die Kelag Projektierung, "
@@ -400,8 +423,10 @@ zusammengefasst.</p>
         ("Was kostet die Teilnahme?",
          "Das legt jede Gemeinschaft selbst fest. BEG Kärnten und die regionalen EEGs auf deren Plattform verlangen "
          "laut eigener Angabe keine Anmelde- oder Grundgebühr, bei den Raiffeisen Energie-Genossenschaften zeichnen "
-         "Sie einen Geschäftsanteil von 10 Euro. Bei EBZ erfahren Sie die genauen Konditionen im Erstgespräch, "
-         "bevor Sie sich entscheiden."),
+         "Sie einen Geschäftsanteil von 10 Euro. In der EBZ-Energiegemeinschaft kostet der Bezug "
+         f"{EBZ_EG['bezug_str']} Cent netto je kWh, die Vergütung für eingespeisten Strom beträgt "
+         f"{EBZ_EG['einsp_str']} Cent netto, dazu kommt eine Servicegebühr von {EBZ_EG['service_str']} Cent netto je "
+         f"über die Gemeinschaft bezogener bzw. gehandelter kWh (Stand {EBZ_EG['stand']})."),
         ("Wie lange dauert der Einstieg in Kärnten?",
          "Vom Erstgespräch bis zur ersten zugeordneten Kilowattstunde vergehen in der Regel vier bis acht Wochen. "
          "Der größte Zeitfaktor ist die Zählpunktanmeldung beim Netzbetreiber (Kärnten Netz oder im Stadtgebiet "

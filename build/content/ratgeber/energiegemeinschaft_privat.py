@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG
 
 ARTICLE = {
     "slug": "energiegemeinschaft-privat",
@@ -31,7 +31,7 @@ ARTICLE = {
         "EEG: lokal <b>minus 57 %</b> Netzentgelt",
     ],
     "date_published": "2026-08-20",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "gen_eigenheim",
     "hero_alt": "Einfamilienhaus mit Photovoltaikanlage am Dach, Ausgangspunkt einer privaten Energiegemeinschaft",
 
@@ -86,19 +86,24 @@ Situationen: Familie im selben Ort, Nachbarn am selben Trafo und Wohnungen im se
 E-Auto 200 Meter weiter. Das ist der klassische Fall für eine kleine Erneuerbare-Energie-Gemeinschaft,
 sofern beide am selben Trafo hängen, was in einer Siedlung oder einem Ortsteil häufig ist. Die Eltern
 verkaufen den Überschuss zum vereinbarten Preis an die Tochter, die Tochter spart Netzentgelt und
-Abgaben. Bei 4.000 kWh zugeordneter Menge und den Richtwerten aus unserem
-{a('/energiegemeinschaft-netzkosten/', 'Netzkosten-Artikel')} (rund 9,5 Cent Vorteil je Kilowattstunde
-bei 14 Cent* EG-Preis statt 17 Cent* Lieferantenpreis, Abgaben Stand 2027) sind das rund 380 Euro* Vorteil
-für die Familie im Jahr, je nachdem, wie der EG-Preis gewählt wird.</p>
+Abgaben. Mit den Konditionen der {EBZ_EG['name']} ({EBZ_EG['bezug_str']} Cent Bezug plus
+{EBZ_EG['service_str']} Cent Servicegebühr statt 17 Cent* Lieferantenpreis) und den Richtwerten aus unserem
+{a('/energiegemeinschaft-netzkosten/', 'Netzkosten-Artikel')} (Abgaben Stand 2027) bringt jede zugeordnete
+Kilowattstunde in einer lokalen EEG rund 12,2 Cent Vorteil, in einer regionalen rund 9,6 Cent. Bei 4.000 kWh
+zugeordneter Menge sind das rund 490 Euro* im Jahr (regional rund 385 Euro*). In einer eigenen
+Gemeinschaft hängt der Vorteil davon ab, welchen EG-Preis die Familie vereinbart.</p>
 <p>Zwei Personen können eine EEG {a('/energiegemeinschaft-gruenden/', 'selbst gründen')}, der Aufwand mit
 Verein und Netzbetreibervertrag ist aber derselbe wie für zwanzig. Deshalb unser Rat: Treten Sie zu zweit
-einer bestehenden Gemeinschaft im Nahbereich bei oder lassen Sie die Abrechnung über eine Plattform laufen.
+einer bestehenden Gemeinschaft im Nahbereich bei, etwa der
+{a('eg_privat', 'EBZ-Energiegemeinschaft')} (ob Ihre Zählpunkte in ihrem Nahbereich liegen, prüft der
+Netzbetreiber bei der Anmeldung), oder lassen Sie die Abrechnung über eine Plattform laufen.
 Seit Oktober 2026 ist für diesen Fall auch ein {a('/peer-to-peer-strom/', 'Peer-to-Peer-Vertrag')} möglich, der ohne Verein auskommt,
 sofern beide Zählpunkte beim selben Netzbetreiber liegen. Reduziertes Netzentgelt gibt es dafür
 voraussichtlich erst ab 2027, die Abgabenbefreiung gar nicht.</p>
 <p><small>*Richtwerte 2026 für das Netzentgelt laut E-Control. Abgaben Stand 2027: Elektrizitätsabgabe 1,5 Cent
 (2026 für Haushalte befristet 0,1 Cent), Erneuerbaren-Förderbeitrag 2027 laut Bundesregierung für alle ausgesetzt.
-EG-Preise und Lieferantenpreis sind Beispielwerte. Jede Gemeinschaft legt ihre Preise selbst fest.</small></p>
+Der Lieferantenpreis ist ein Beispielwert. EG-Preise: Konditionen der {EBZ_EG['name']}, Stand {EBZ_EG['stand']},
+netto exkl. Steuern und Abgaben. Andere Gemeinschaften legen ihre Preise selbst fest.</small></p>
 """),
         ("Fall 2: Nachbarn am selben Trafo", "nachbarn", f"""
 <p>Der Nachbar hat ein Scheunendach mit 30 kWp, Sie haben keinen Platz für PV. Auch hier ist die lokale
@@ -235,9 +240,12 @@ Fällen gilt: Die Anlage sollte von Anfang an auf das Teilen ausgelegt sein.</p>
          "Erneuerbaren-Energie-Gemeinschaften teilnehmen. Sie sind mit großen Dachflächen oft die wichtigsten "
          "Erzeuger einer Nachbarschafts-EEG."),
         ("Wie viel bringt eine private Energiegemeinschaft im Jahr?",
-         "Bei 4.000 kWh zugeordneter Menge und rund 9,5 Cent Vorteil je Kilowattstunde (lokale EEG, Netzentgelt "
-         "2026, Abgaben Stand 2027) sind es rund 380 Euro für die Familie. Abzuziehen sind 2 bis 8 Euro je Zählpunkt und Monat für "
-         "die Abrechnungsplattform. Wie viel zugeordnet wird, hängt vom Verbrauchsprofil der Abnehmer ab."),
+         "Bei 4.000 kWh zugeordneter Menge und rund 12,2 Cent Vorteil je Kilowattstunde (lokale EEG zu den "
+         "Konditionen der EBZ-Energiegemeinschaft: 9,90 Cent Bezug plus 1,40 Cent Servicegebühr netto statt 17 Cent "
+         "Lieferantenpreis, Netzentgelt 2026, Abgaben Stand 2027) sind es rund 490 Euro im Jahr, in einer "
+         "regionalen EEG rund 385 Euro. Die Servicegebühr ist darin schon abgezogen; andere Gemeinschaften "
+         "verlangen oft 2 bis 8 Euro je Zählpunkt und Monat für die Abrechnungsplattform. Wie viel zugeordnet "
+         "wird, hängt vom Verbrauchsprofil der Abnehmer ab."),
     ],
 
     "author_note": ("Mario Zintl führt die EBZ Energie GmbH in Villach. Sein Team plant und installiert PV-Anlagen, "

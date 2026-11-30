@@ -22,7 +22,7 @@ BEG/P2P/EVA im Nahbereich voraussichtlich ab 1.1.2027 (Hoehe legt die E-Control 
 ab April 2027, bis dahin nur Zaehlpunkte beim selben Netzbetreiber. Abgabenbefreiung nur EEG.
 """
 
-from common import IMG, NAP, AUTHOR, AUTHOR_ROLE, faq_jsonld, u, a, write_page, load_reviews
+from common import IMG, NAP, AUTHOR, AUTHOR_ROLE, EBZ_EG, faq_jsonld, u, a, write_page, load_reviews, eg_anmelden
 from layout import page
 import components as C
 
@@ -196,6 +196,22 @@ def body():
                 ],
                 "cta": ("kontakt", "Für meine Gemeinde anfragen"),
             },
+        ),
+        C.text_block(
+            eyebrow="Ohne eigene Gründung",
+            h2="Der EBZ-Energiegemeinschaft beitreten statt selbst gründen",
+            paragraphs=[
+                ("Nicht jeder Betrieb will einen eigenen Verein führen. EBZ betreibt die EBZ-Energiegemeinschaft, eine "
+                 "Erneuerbare-Energie-Gemeinschaft, der auch kleine und mittlere Unternehmen, Landwirte und Gemeinden beitreten "
+                 f"können. Konditionen (Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben): Strombezug "
+                 f"{EBZ_EG['bezug_str']} ct je kWh, Vergütung für eingespeisten Strom {EBZ_EG['einsp_str']} ct je kWh, "
+                 f"Servicegebühr {EBZ_EG['service_str']} ct je über die Gemeinschaft bezogener bzw. gehandelter kWh. Ihr "
+                 "Stromliefervertrag bleibt bestehen. Ob Ihr Standort im Nahbereich der Gemeinschaft liegt und ob für größere "
+                 "Mengen dieselben Konditionen gelten, klären wir vorab mit Ihnen."),
+                ("Details, Rechenbeispiel und Anmeldung stehen auf der Seite "
+                 + a("eg_privat", "EBZ-Energiegemeinschaft: Konditionen und Anmeldung") + ". Direkt registrieren: "
+                 + eg_anmelden("zur Anmeldung bei energyfamily", cls=None) + "."),
+            ],
         ),
         C.cards_section(
             eyebrow="Netzebene 7 / 6 / 4-5 und Nahbereich",
@@ -378,7 +394,7 @@ def body():
             ("/energiegemeinschaft-netzkosten/", "Netzentgelt-Rabatt nach Netzebene"),
             ("/energiegemeinschaft-steiermark/", "Energiegemeinschaft gründen Steiermark: Netzgebiete und Partner"),
             ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft gründen Kärnten: Netzgebiete und Partner"),
-            ("eg_privat", "Energiegemeinschaft für Privathaushalte"),
+            ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
             ("pv_gewerbe", "Photovoltaik für Betriebe"),
             ("ems", "Lastmanagement mit EMS"),
             ("/referenzen/#gewerbe-oberoesterreich", "40 kWp Gewerbe-Referenz mit 13.500 €/Jahr"),

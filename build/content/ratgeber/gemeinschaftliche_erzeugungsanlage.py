@@ -405,7 +405,7 @@ Rechtslage, Förderungen und OeMAG-Marktpreis Stand November 2026; die Werte än
         ("eg", "Energiegemeinschaft: alle Modelle nach ElWG"),
         ("/energiegemeinschaft-vergleich/", "Energiegemeinschaft im Vergleich: GEA, EEG, BEG, P2P"),
         ("/energiegemeinschaft-privat/", "Energiegemeinschaft privat: mit Nachbarn und Familie"),
-        ("eg_privat", "Energiegemeinschaft mit EBZ: PV und Anbindung"),
+        ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
     ],
     "cta": {
         "h3": "Sonnenstrom für alle Wohnungen",

@@ -3,6 +3,8 @@
 Migriert von ebz-photovoltaik.at/energiegemeinschaft-beitreten/ (Stand August 2026),
 Inhalt freigegeben, auf die Ratgeber-Vorlage umgestellt. EG-Preise als Beispielwerte
 gekennzeichnet, Hinweis auf österreichweite Bürgerenergiegemeinschaft ergänzt.
+30.11.2026: Abschnitt "Der EBZ-Energiegemeinschaft beitreten" mit den Konditionen der EBZ-Energiegemeinschaft
+(EBZ_EG in common.py), Rechenbeispiele auf EBZ-Konditionen umgestellt.
 """
 
 import os
@@ -11,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 import article as A
-from common import a
+from common import a, EBZ_EG, eg_anmelden
 
 ARTICLE = {
     "slug": "energiegemeinschaft-beitreten",
@@ -30,7 +32,7 @@ ARTICLE = {
         "Kündbar <b>monatlich bis quartalsweise</b>",
     ],
     "date_published": "2026-08-10",
-    "date_modified": "2026-11-20",
+    "date_modified": "2026-11-30",
     "hero_img": "team_quer",
     "hero_alt": "Team von EBZ Energie berät zum Beitritt in eine Energiegemeinschaft",
 
@@ -45,7 +47,9 @@ ARTICLE = {
         "14,874 Cent). Je nach Monat liegt der EG-Preis darüber oder darunter, dafür ist er planbar. Der Lieferantenvertrag bleibt bestehen.",
         "Kosten: meist 2 bis 8 Euro Mitgliedsbeitrag im Monat, keine Einrichtungsgebühr, Kündigungsfrist ein bis "
         "drei Monate.",
-        "EBZ Energie nimmt Kunden in Kärnten und der Steiermark auf und erledigt die Schritte beim Netzbetreiber mit. "
+        f"EBZ Energie betreibt die EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft: "
+        f"{EBZ_EG['bezug_str']} Cent netto je kWh für Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr "
+        f"je über die Gemeinschaft gehandelter kWh, Anmeldung online in vier Schritten. "
         "Eine Bürgerenergiegemeinschaft darf sich über ganz Österreich erstrecken (ohne Netzentgelt-Rabatt); "
         "mit Zählpunkten bei verschiedenen Netzbetreibern geht das laut Koordinationsstelle voraussichtlich erst "
         "ab April 2027.",
@@ -66,7 +70,8 @@ findet sich in fast jedem Umspannwerksbereich eine aktive Gemeinschaft oder eine
 erspart Ihnen Rechtsform, Vereinsregister, Netzbetreibervertrag und Abrechnungssoftware. Das alles steht schon.
 Dieser Ratgeber beschreibt den Ablauf des Beitritts Schritt für Schritt. Wer in Kärnten oder der Steiermark
 nicht selbst suchen will: Den {a('eg_privat', 'Beitritt über EBZ Energie')} inklusive Zählpunktfreigabe,
-Aufnahme und Abrechnung über energyfamily beschreibt unsere Leistungsseite.</p>
+Aufnahme und Abrechnung über energyfamily beschreibt unsere Leistungsseite, die Preise der
+EBZ-Energiegemeinschaft stehen {a('#ebz-energiegemeinschaft', 'weiter unten in diesem Ratgeber')}.</p>
 <p>Gründen lohnt sich dann, wenn Sie mehrere Erzeuger und Abnehmer kennen, die an einem Trafo hängen, oder wenn eine
 Gemeinde oder ein Betrieb die Gemeinschaft als eigenes Projekt aufsetzen will. Dafür haben wir den Artikel
 {a('/energiegemeinschaft-gruenden/', 'Energiegemeinschaft gründen')} geschrieben. Hier geht es um den Beitritt.
@@ -135,41 +140,85 @@ fest. Die Unterschiede der Modelle erklärt der
 ], "Abrechnung über die Plattform",
    "Der EG-Strom wird zum vereinbarten Preis abgerechnet (bei EBZ über energyfamily). Physisch fließt der Strom "
    "wie bisher durchs Netz, neu ist nur die Zuordnung per Smart Meter.")}
-{A.cta("Beitritt in Kärnten oder der Steiermark: Wir übernehmen die Schritte",
-       "EBZ prüft den Nahbereich, aktiviert mit Ihnen die Viertelstundenwerte und meldet den Zählpunkt an. Sie "
-       "unterschreiben, wir erledigen den Rest.",
-       secondary=("eg_rechner", "Ersparnis berechnen"))}
+"""),
+        ("Der EBZ-Energiegemeinschaft beitreten", "ebz-energiegemeinschaft", f"""
+<p><b>EBZ Energie betreibt eine eigene Energiegemeinschaft: die EBZ-Energiegemeinschaft, eine
+Erneuerbare-Energie-Gemeinschaft (EEG).</b> Registrierung und Abrechnung laufen über die Plattform energyfamily. Sie
+können als Abnehmer, als Erzeuger oder in beiden Rollen mitmachen. Eine eigene PV-Anlage brauchen Sie nicht, Ihr
+bestehender Stromliefervertrag bleibt: Reicht der Gemeinschaftsstrom nicht, liefert Ihr bisheriger Versorger wie
+gewohnt.</p>
+{A.table(
+    ["Position", "Preis netto je kWh", "Hinweis"],
+    [
+        ["Strombezug aus der Gemeinschaft", f"{EBZ_EG['bezug_str']} ct",
+         f"für Haushalte {EBZ_EG['bezug_brutto_str']} ct brutto"],
+        ["Vergütung für eingespeisten Strom", f"{EBZ_EG['einsp_str']} ct",
+         "für die Menge, die in der Gemeinschaft zeitgleich verbraucht wird"],
+        ["Servicegebühr", f"{EBZ_EG['service_str']} ct",
+         f"brutto {EBZ_EG['service_brutto_str']} ct, ausschließlich auf die über die Energiegemeinschaft bezogene "
+         "bzw. gehandelte Energiemenge"],
+    ],
+    hl_cols=(1,),
+)}
+<p><small>Konditionen der EBZ-Energiegemeinschaft, Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben.</small></p>
+<h3>In vier Schritten dabei</h3>
+{A.steps([
+    ("Link anklicken", "Über den Anmeldelink unten kommen Sie direkt zur Registrierung der EBZ-Energiegemeinschaft."),
+    ("Auf der Plattform registrieren", "Sie legen Ihr Konto bei energyfamily an, der Plattform für Registrierung und Abrechnung."),
+    ("Daten ergänzen und Teilnahme bestätigen", "Zählpunktnummer und Kontaktdaten eintragen, Teilnahme bestätigen."),
+    ("Freigabe abwarten", "Nach der Freigabe des Smart Meters durch Ihren Netzbetreiber sind Sie dabei."),
+])}
+{A.box("Ob Ihr Zählpunkt im Nahbereich der EBZ-Energiegemeinschaft liegt, prüft der Netzbetreiber bei der Anmeldung. "
+       "Liegt er außerhalb, beraten wir Sie zu Peer-to-Peer, gemeinschaftlicher Erzeugungsanlage oder einer EEG in "
+       "Ihrer Nähe.", label="Nahbereich:")}
+<div class="art-cta"><h3>Jetzt der EBZ-Energiegemeinschaft beitreten</h3>
+<p>{EBZ_EG['bezug_str']} Cent netto für Bezug und Einspeisung, {EBZ_EG['service_str']} Cent Servicegebühr auf die
+gehandelte Menge. Die Registrierung dauert wenige Minuten.</p>
+<div class="art-btns">{eg_anmelden("Jetzt der EBZ-Energiegemeinschaft beitreten", cls="btn btn--primary")}{a('eg_privat', 'Konditionen und Ablauf', cls='btn btn--light')}</div></div>
 """),
         ("Was der Beitritt für Abnehmer bringt", "abnehmer", f"""
 <p>Als reiner Stromkunde ohne PV-Anlage profitieren Sie dreifach. Erstens zahlen Sie für den EG-Anteil den
-Gemeinschaftspreis, der meist unter dem Arbeitspreis Ihres Lieferanten liegt (im Beispiel unseres Rechners
-14 Cent*). Zweitens sparen Sie in einer lokalen oder regionalen EEG auf diesen Anteil 28 bis 57 Prozent des
+Gemeinschaftspreis, der meist unter dem Arbeitspreis Ihres Lieferanten liegt (in der EBZ-Energiegemeinschaft
+{EBZ_EG['bezug_str']} Cent netto plus {EBZ_EG['service_str']} Cent Servicegebühr, gegenüber beispielsweise
+17 Cent* netto beim Lieferanten). Zweitens sparen Sie in einer lokalen oder regionalen EEG auf diesen Anteil 28 bis 57 Prozent des
 Netznutzungs- und Netzverlustentgelts.
 Drittens entfällt bei einer Erneuerbaren-Energie-Gemeinschaft die Elektrizitätsabgabe: 2026 für Haushalte befristet
 nur 0,1 Cent, ab 2027 wieder 1,5 Cent je kWh. Den Erneuerbaren-Förderbeitrag setzt die Bundesregierung 2027 für alle
-Stromkunden aus, er ist dann kein Vorteil der Gemeinschaft mehr. Wie viel EG-Strom Ihnen zugeordnet wird, hängt von Ihrem Verbrauchsprofil ab: Wer
+Stromkunden aus, er ist dann kein Vorteil der Gemeinschaft mehr. In der EBZ-Energiegemeinschaft ergibt das je
+zugeordneter Kilowattstunde rund 12,2 Cent Vorteil bei lokaler und rund 9,6 Cent bei regionaler Zuordnung
+(Abgaben Stand 2027)*, bei 1.000 zugeordneten Kilowattstunden also rund 122 bzw. 96 Euro im Jahr. Wie viel EG-Strom Ihnen zugeordnet wird, hängt von Ihrem Verbrauchsprofil ab: Wer
 tagsüber verbraucht (Homeoffice, Wärmepumpe, E-Auto am Wochenende) bekommt mehr als ein Haushalt, der nur abends
 zuhause ist. Die Rechnung je Position steht im Artikel
 {a('/energiegemeinschaft-netzkosten/', 'Energiegemeinschaft und Netzkosten')}, Beispiele für Haushalte mit
 Nachbarn oder Familie im Ratgeber {a('/energiegemeinschaft-privat/', 'Energiegemeinschaft privat')}.</p>
 """),
         ("Was der Beitritt für Erzeuger bringt", "erzeuger", f"""
-<p>Als PV-Besitzer verkaufen Sie den Überschuss zum EG-Einspeisepreis, typisch zwischen 8 und 12 Cent*, der in der
-Gemeinschaft fix vereinbart wird. Der OeMAG-Tarif schwankt dagegen monatlich: Im Juli 2026 lag er bei 6,146 Cent, im
+<p>Als PV-Besitzer verkaufen Sie den Überschuss zum EG-Einspeisepreis, der in der Gemeinschaft fix vereinbart wird.
+In der EBZ-Energiegemeinschaft sind das {EBZ_EG['einsp_str']} Cent netto Vergütung, abzüglich
+{EBZ_EG['service_str']} Cent Servicegebühr auf die gehandelte Menge; andere Gemeinschaften zahlen typisch 8 bis
+12 Cent*. Der OeMAG-Tarif schwankt dagegen monatlich: Im Juli 2026 lag er bei 6,146 Cent, im
 September 2026 bei 10,168 Cent, im Oktober 2026 bei 14,874 Cent (Stand November 2026). Nur der Anteil, der zeitgleich in der Gemeinschaft verbraucht
 wird, bekommt den EG-Preis. Der Rest geht weiter an die OeMAG oder Ihren Einspeisevertragspartner, dort ändert sich
-nichts. Ob der EG-Preis über dem OeMAG-Wert liegt, hängt vom Monat ab (im Oktober 2026 lag die OeMAG über typischen EG-Preisen); verlässlich ist der Vorteil beim Bezug:
+nichts. Ob der EG-Preis über dem OeMAG-Wert liegt, hängt vom Monat ab (im Oktober 2026 lag die OeMAG über typischen
+EG-Preisen). Rechnet man die Servicegebühr auch auf der Erzeugerseite ab, bleiben 8,50 Cent je zugeordneter
+Kilowattstunde: 2,35 Cent mehr als beim Juli-Wert, 1,67 Cent weniger als im September und 6,37 Cent weniger als im
+Oktober 2026. Der fixe Preis ist planbar, liegt derzeit aber unter dem Herbst-Marktpreis; verlässlich ist der Vorteil beim Bezug:
 Abends und im Winter sind Sie selbst Abnehmer und profitieren von den Ersparnissen oben. Den Vergleich mit allen Zahlen ziehen wir im Artikel
 {a('/oemag-einspeisetarif/', 'OeMAG-Einspeisetarif oder Energiegemeinschaft')}. Ein
 {a('batteriespeicher', 'Batteriespeicher')} verschiebt Überschuss zusätzlich in die Abendstunden, in denen die
 Gemeinschaft mehr braucht.</p>
-<p><small>*Beispielkonditionen aus dem Markt (EG-Einspeisung 10 Cent, EG-Bezug 14 Cent je kWh). Jede Gemeinschaft
-legt ihre Preise selbst fest, die Konditionen bei EBZ nennen wir im Erstgespräch.</small></p>
+<p><small>*Beispielwerte: Lieferanten-Energiepreis 17 Cent netto, Netzentgelt-Richtwert 8,7 Cent je kWh
+(Netznutzung und Netzverlust, Netzebene 7) mit 57 Prozent (lokal) bzw. 28 Prozent (regional) Abschlag,
+Elektrizitätsabgabe 1,5 Cent (Stand 2027); EG-Einspeisepreise anderer Gemeinschaften 8 bis 12 Cent. EBZ-Preise:
+Konditionen der EBZ-Energiegemeinschaft, Stand {EBZ_EG['stand']}, netto exkl. Steuern und Abgaben. Jede andere
+Gemeinschaft legt ihre Preise selbst fest.</small></p>
 """),
         ("Kosten, Kündigung und Risiko", "kosten", f"""
 <p>Die meisten Gemeinschaften verlangen einen Mitgliedsbeitrag zwischen zwei und acht Euro im Monat oder einen
 kleinen Aufschlag je abgerechneter Kilowattstunde. Damit werden Plattform, Abrechnung und Verwaltung finanziert.
-Einrichtungsgebühren sind unüblich. Die Kündigungsfristen liegen bei einem bis drei Monaten.</p>
+Einrichtungsgebühren sind unüblich. Die Kündigungsfristen liegen bei einem bis drei Monaten. Die
+EBZ-Energiegemeinschaft verrechnet eine Servicegebühr von {EBZ_EG['service_str']} Cent netto je kWh, ausschließlich
+auf die über die Energiegemeinschaft bezogene bzw. gehandelte Energiemenge (Stand {EBZ_EG['stand']}).</p>
 {A.box("Ein wirtschaftliches Risiko besteht nicht, weil der Lieferantenvertrag bestehen bleibt und nicht zugeordnete "
        "Mengen wie bisher abgerechnet werden.", label="Gut zu wissen:")}
 <p>Die ehrliche Liste der Einschränkungen finden Sie im Artikel
@@ -196,9 +245,10 @@ zeigt der {a('eg_rechner', 'Energiegemeinschaft-Rechner')}.</p>
         "toc": "Ihr Partner: EBZ Energie",
         "text": ("EBZ Energie aus Villach plant und installiert Photovoltaik, Speicher, Wärmepumpen und Wallboxen in "
                  "Kärnten und der Steiermark, mit zertifizierten Fachkräften. Dazu kommt "
-                 "die Energiegemeinschaft: Wir nehmen Sie in eine bestehende Gemeinschaft auf oder bauen mit Ihnen eine "
-                 "eigene auf, abgerechnet über die Plattform unseres Partners energyfamily mit rund 330 Gemeinschaften "
-                 "und rund 15.000 Nutzern."),
+                 "die eigene EBZ-Energiegemeinschaft, eine Erneuerbare-Energie-Gemeinschaft, abgerechnet über die "
+                 "Plattform unseres Partners energyfamily mit rund 330 Gemeinschaften und rund 15.000 Nutzern. Liegt "
+                 "Ihr Zählpunkt außerhalb ihres Nahbereichs, beraten wir Sie zu Peer-to-Peer, gemeinschaftlicher "
+                 "Erzeugungsanlage oder einer EEG in Ihrer Nähe."),
         "grid": [
             ("Nahbereich vorab geprüft", "Wir fragen Trafo und Umspannwerk ab, bevor Sie unterschreiben."),
             ("Viertelstundenwerte aktiviert", "Wir zeigen Ihnen das Opt-in im Kundenportal Ihres Netzbetreibers."),
@@ -224,7 +274,15 @@ zeigt der {a('eg_rechner', 'Energiegemeinschaft-Rechner')}.</p>
          "die Zählpunktanmeldung beim Netzbetreiber, die nur zum Monatsersten wirksam wird."),
         ("Was kostet der Beitritt?",
          "Typisch sind zwei bis acht Euro Mitgliedsbeitrag im Monat oder ein kleiner Aufschlag je Kilowattstunde. "
-         "Einrichtungsgebühren sind unüblich. Die Kündigungsfrist liegt meist bei einem bis drei Monaten."),
+         "Einrichtungsgebühren sind unüblich. Die Kündigungsfrist liegt meist bei einem bis drei Monaten. In der "
+         f"EBZ-Energiegemeinschaft zahlen Sie {EBZ_EG['bezug_str']} Cent netto je bezogener kWh und "
+         f"{EBZ_EG['service_str']} Cent netto Servicegebühr je über die Gemeinschaft bezogener bzw. gehandelter kWh "
+         f"(Stand {EBZ_EG['stand']})."),
+        ("Wie trete ich der EBZ-Energiegemeinschaft bei?",
+         "In vier Schritten: Anmeldelink anklicken, auf der Plattform energyfamily registrieren, Daten ergänzen und "
+         "Teilnahme bestätigen. Nach der Freigabe des Smart Meters durch den Netzbetreiber sind Sie dabei. Ob Ihr "
+         "Zählpunkt im Nahbereich liegt, prüft der Netzbetreiber bei der Anmeldung; liegt er außerhalb, beraten wir "
+         "Sie zu Peer-to-Peer, gemeinschaftlicher Erzeugungsanlage oder einer EEG in Ihrer Nähe."),
         ("Kann ich in mehreren Energiegemeinschaften gleichzeitig sein?",
          "Ja. Seit dem ElWG kann jeder Zählpunkt an bis zu fünf Bürgerenergie-Modellen gleichzeitig teilnehmen, "
          "etwa an einer EEG und einem Peer-to-Peer-Vertrag. Teilnahmefaktoren legen fest, welcher Anteil wohin "
