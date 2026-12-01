@@ -1,7 +1,19 @@
 {
   "rating": "4,9",
-  "count": 111,
+  "count": 115,
   "reviews": [
+    {
+      "author": "Kevin Haas",
+      "rating": 5,
+      "text": "Schnell, transparent und unkompliziert!!!!\nVielen Dank dafür!",
+      "date": "2026-10-15"
+    },
+    {
+      "author": "Mario Janesch",
+      "rating": 5,
+      "text": "⭐⭐⭐⭐⭐ Absolute Empfehlung - von der Planung bis zur Inbetriebnahme alles top!\n\nIch bin mit der EBZ Energie GmbH rundum zufrieden. Von der ersten Planung über die Montage bis hin zur Inbetriebnahme meiner modernen…",
+      "date": "2026-10-15"
+    },
     {
       "author": "Holm Hüttenwirt",
       "rating": 5,
