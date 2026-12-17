@@ -79,7 +79,7 @@ ORT = {
              "selbst nutzen, speichern und den Rest in einer "
              + a("eg_privat", "Energiegemeinschaft") + " teilen. Welche Gemeinschaften es in Oberkärnten "
              "und im Mölltal gibt, steht im Ratgeber "
-             + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft in Kärnten") + "."),
+             + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft Kärnten") + "."),
             ("Bei der Wärme ist Spittal ein Sonderfall, den man kennen muss. Im Stadtgebiet betreibt die Kelag "
              "Energie &amp; Wärme ein Fernwärmenetz, das laut Kelag zu rund 98 Prozent mit Biomasse gespeist wird. "
              "Wo eine Leitung vor dem Haus liegt, ist der Anschluss oft die einfachste Lösung. Wo keine liegt, also "
@@ -210,7 +210,7 @@ ORT = {
     "links": [
         ("/photovoltaik-komplettanlage-10-kwp-mit-speicher-und-montage/", "PV-Komplettanlage 10 kWp mit Speicher: Kosten"),
         ("/waermepumpe-im-altbau/", "Wärmepumpe im Altbau"),
-        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft in Kärnten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten"),
     ],
     "faq": [
         ("Was kostet eine PV-Anlage mit Speicher in Spittal an der Drau?",

@@ -16,12 +16,12 @@ from common import a, EBZ_EG
 ARTICLE = {
     "slug": "energiegemeinschaft-nachteile",
     "path": "/energiegemeinschaft-nachteile/",
-    "title": "Energiegemeinschaft: 7 Nachteile ehrlich bewertet | EBZ",
-    "description": ("Nachteile einer Energiegemeinschaft: nur 25 bis 60 % des Verbrauchs vergünstigt, 2 bis 8 € "
-                    "Gebühr im Monat, Smart Meter, Nahbereich, Rabatt 2026 nur EEG."),
+    "title": "Energiegemeinschaft Nachteile 2026: 7 Haken mit Zahlen | EBZ",
+    "description": ("Lohnt sich eine Energiegemeinschaft? 7 Nachteile mit Zahlen: nur 25 bis 60 % des Stroms "
+                    "günstiger, 25 bis 100 € Gebühr im Jahr, Smart Meter, Nahbereich."),
     "eyebrow": "Energiegemeinschaft · Nachteile",
     "crumb_label": "Nachteile",
-    "h1": "Energiegemeinschaft: 7 Nachteile ehrlich bewertet und wie Sie sie klein halten",
+    "h1": "Energiegemeinschaft Nachteile: 7 Haken ehrlich bewertet und wie Sie sie klein halten",
     "lead": ("Energiegemeinschaften bringen Vorteile, aber sie sind nicht für jeden und in jeder Situation die "
              "beste Lösung. Dieser Ratgeber nennt die Nachteile mit Zahlen, damit Sie eine fundierte "
              "Entscheidung treffen können."),
@@ -32,9 +32,16 @@ ARTICLE = {
         "Rabatt 2026 nur in der <b>EEG im Nahbereich</b>",
     ],
     "date_published": "2026-07-22",
-    "date_modified": "2026-11-30",
+    "date_modified": "2026-12-17",
     "hero_img": "gen_hero",
     "hero_alt": "Photovoltaikanlage auf einem Hausdach, Ausgangspunkt für die Abwägung einer Energiegemeinschaft",
+
+    "eg_promo": {
+        "h3": "Nachteile klein halten: die EBZ-Energiegemeinschaft",
+        "text": ("Fixer Preis statt Börse: 9,90 Cent netto je kWh für Bezug und Einspeisung. Die Servicegebühr von 1,40 Cent "
+                 "fällt nur auf die Menge an, die tatsächlich über die Gemeinschaft fließt. Ihr Stromliefervertrag und Ihr "
+                 "OeMAG-Vertrag bleiben, die Anmeldung läuft online über energyfamily."),
+    },
 
     "tldr": [
         "Der wichtigste Nachteil: Vergünstigt wird nur Strom, der zeitgleich erzeugt und verbraucht wird. Ein "
@@ -345,6 +352,8 @@ Schritt für Sie lohnt.</p>
         ("/energiegemeinschaft-kosten/", "Energiegemeinschaft: Kosten und Abrechnung"),
         ("/energiegemeinschaft-netzkosten/", "Netzkosten: Was in der Energiegemeinschaft günstiger wird"),
         ("batteriespeicher", "Batteriespeicher: Überschuss in den Abend verschieben"),
+        ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten: Anbieter und Tarife"),
     ],
     "cta": {
         "h3": "Rechnet es sich bei Ihnen?",

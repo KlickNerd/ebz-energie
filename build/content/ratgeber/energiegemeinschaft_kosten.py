@@ -324,6 +324,8 @@ Beitritt kennen.</p>
         ("/energiegemeinschaft-beitreten/", "Energiegemeinschaft beitreten: Ablauf in vier Schritten"),
         ("/energiegemeinschaft-gruenden/", "Energiegemeinschaft gründen: Ablauf in sechs Schritten"),
         ("eg_rechner", "Energiegemeinschaft-Rechner: Jahresvorteil berechnen"),
+        ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten: Anbieter und Tarife"),
     ],
     "cta": {
         "h3": "Konditionen vor dem Beitritt",

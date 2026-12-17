@@ -133,7 +133,7 @@ ORT = {
              "Die Stadt nennt die Förderung lokaler und regionaler Energiegemeinschaften als Ziel bis 2040. Wie Sie "
              "Überschussstrom mit Nachbarn teilen, steht auf unserer Seite zur "
              + a("eg_privat", "Energiegemeinschaft") + ", welche Gemeinschaften im Bezirk St. Veit arbeiten, im "
-             "Ratgeber " + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft in Kärnten") + "."),
+             "Ratgeber " + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft Kärnten") + "."),
         ],
     },
 
@@ -232,7 +232,7 @@ ORT = {
 
     "links": [
         ("/waermepumpe-im-altbau/", "Wärmepumpe im Altbau"),
-        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft in Kärnten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten"),
         ("/pv-speicher-nachruesten/", "PV-Speicher nachrüsten"),
         ("/photovoltaik-komplettanlage-10-kwp-mit-speicher-und-montage/", "10 kWp mit Speicher und Montage"),
     ],

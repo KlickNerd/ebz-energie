@@ -31,9 +31,16 @@ ARTICLE = {
         "EEG: lokal <b>minus 57 %</b> Netzentgelt",
     ],
     "date_published": "2026-08-20",
-    "date_modified": "2026-11-30",
+    "date_modified": "2026-12-17",
     "hero_img": "gen_eigenheim",
     "hero_alt": "Einfamilienhaus mit Photovoltaikanlage am Dach, Ausgangspunkt einer privaten Energiegemeinschaft",
+
+    "eg_promo": {
+        "h3": "Ohne eigenen Verein: der EBZ-Energiegemeinschaft beitreten",
+        "text": ("Sie wollen nicht selbst gründen? In der EBZ-Energiegemeinschaft beziehen Sie Strom aus der Region oder "
+                 "geben Ihren PV-Überschuss weiter, für 9,90 Cent netto je kWh. Ihr Stromliefervertrag bleibt, die "
+                 "Anmeldung dauert online wenige Minuten. Ob Ihr Zählpunkt im Nahbereich liegt, prüft der Netzbetreiber."),
+    },
 
     "tldr": [
         "Eine private Energiegemeinschaft ist ab zwei Teilnehmern möglich, etwa Eltern und Kinder oder zwei "
@@ -271,7 +278,9 @@ Fällen gilt: Die Anlage sollte von Anfang an auf das Teilen ausgelegt sein.</p>
         ("/energiegemeinschaft-gruenden/", "Energiegemeinschaft gründen: Ablauf in sechs Schritten"),
         ("/energiegemeinschaft-kosten/", "Energiegemeinschaft: Kosten und Abrechnung"),
         ("/energiegemeinschaft-finden/", "Energiegemeinschaft finden: Nahbereich prüfen"),
-        ("eg_privat", "Energiegemeinschaft mit EBZ: Leistungsseite für Privatkunden"),
+        ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten: Anbieter und Tarife"),
+        ("/energiegemeinschaft-steiermark/", "Energiegemeinschaft Steiermark: Anbieter und Regionen"),
     ],
     "cta": {
         "h3": "Welches Modell passt zu Ihnen?",

@@ -142,7 +142,7 @@ ORT = {
              + a("batteriespeicher", "Speicher") + " und Leistungsregelung von Anfang an mit. Was Sie nicht "
              "selbst verbrauchen, können Sie auch in einer Energiegemeinschaft teilen; welche es im Raum "
              "Feldkirchen gibt, steht im Ratgeber "
-             + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft in Kärnten") + "."),
+             + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft Kärnten") + "."),
         ],
         "bullets": [
             "Baumitteilung an die Stadtgemeinde Feldkirchen, nach der Montage die Bauvollendungsmeldung",
@@ -208,7 +208,7 @@ ORT = {
         ("/photovoltaik-komplettanlage-10-kwp-mit-speicher-und-montage/", "10 kWp mit Speicher: Kosten"),
         ("/foerderung-pv-speicher-kaernten/", "Speicherförderung Kärnten"),
         ("/waermepumpe-im-altbau/", "Wärmepumpe im Altbau"),
-        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft in Kärnten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten"),
     ],
     "faq": [
         ("Was kostet eine Photovoltaikanlage mit Speicher in Feldkirchen in Kärnten?",

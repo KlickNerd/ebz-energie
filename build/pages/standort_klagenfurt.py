@@ -221,7 +221,7 @@ def build():
                  "voraussichtlich ab April 2027. Welche regionalen Gemeinschaften es im Netz der Stadtwerke gibt, "
                  "steht im Ratgeber "
                  + a("/energiegemeinschaft-villach-klagenfurt/", "Energiegemeinschaft Villach und Klagenfurt")
-                 + " und in der " + a("/energiegemeinschaft-kaernten/#regionen", "Übersicht der Kärntner Regionen") + "."),
+                 + ", alle Regionen im Überblick unter " + a("/energiegemeinschaft-kaernten/#regionen", "Energiegemeinschaft Kärnten") + "."),
             ],
             img=IMG["gen_detail"],
             alt="Montagedetail einer Photovoltaikanlage: Modulklemmen und Unterkonstruktion auf einem Ziegeldach (Symbolbild)",

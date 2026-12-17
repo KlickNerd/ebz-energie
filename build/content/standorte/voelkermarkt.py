@@ -198,7 +198,7 @@ ORT = {
     "umgebung": ["Bleiburg", "Eberndorf", "St. Kanzian am Klopeiner See", "Griffen", "Eisenkappel-Vellach",
                  "Feistritz ob Bleiburg", "Sittersdorf", "Globasnitz", "Gallizien", "Ruden", "Neuhaus", "Diex"],
     "links": [
-        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft in Kärnten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten"),
         ("/photovoltaik-komplettanlage-10-kwp-mit-speicher-und-montage/", "PV-Komplettanlage 10 kWp mit Speicher"),
         ("/notstrom/", "Notstrom mit Photovoltaik und Speicher"),
     ],

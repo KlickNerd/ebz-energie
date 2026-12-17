@@ -27,11 +27,11 @@ def _ext(url, text):
 ARTICLE = {
     "slug": "energiegemeinschaft-kaernten",
     "path": "/energiegemeinschaft-kaernten/",
-    "title": "Energiegemeinschaft Kärnten: Anbieter, Tarife 2026 | EBZ",
-    "description": "Energiegemeinschaft Kärnten: Tarife von BEG Kärnten, Raiffeisen und regionalen EEGs im Vergleich, bis 57 % Netzrabatt, Gemeinschaften je Region, Einstieg mit EBZ.",
+    "title": "Energiegemeinschaft Kärnten: Anbieter, Tarife, Beitritt | EBZ",
+    "description": "Energiegemeinschaft Kärnten: Tarife von BEG Kärnten, Raiffeisen und regionalen EEGs, bis 57 % Netzrabatt, Gemeinschaften je Region. EBZ-EEG: 9,90 ct netto.",
     "eyebrow": "Energiegemeinschaft · Kärnten",
     "crumb_label": "Energiegemeinschaft Kärnten",
-    "h1": "Energiegemeinschaft in Kärnten: Anbieter, Tarife und Netzrabatt im Überblick",
+    "h1": "Energiegemeinschaft Kärnten 2026: Anbieter, Tarife und Netzrabatt im Überblick",
     "lead": ("Welche Energiegemeinschaften es in Kärnten gibt, was sie für Bezug und Einspeisung verrechnen und wie viel "
              "Netzentgelt Sie sparen: Hier stehen die veröffentlichten Tarife (Stand November 2026), die Gemeinschaften "
              "in den Regionen und der Einstieg mit EBZ Energie."),
@@ -42,9 +42,17 @@ ARTICLE = {
         "Start in <b>4 bis 8 Wochen</b>",
     ],
     "date_published": "2026-08-05",
-    "date_modified": "2026-11-30",
+    "date_modified": "2026-12-17",
     "hero_img": "eg_drohne",
     "hero_alt": "Ortschaft in Kärnten aus der Luft mit Photovoltaikanlagen auf mehreren Dächern",
+
+    "eg_promo": {
+        "eyebrow": "Angebot von EBZ Energie, Villach",
+        "h3": "Energiegemeinschaft in Kärnten beitreten: die EBZ-Energiegemeinschaft",
+        "text": ("EBZ Energie aus Villach betreibt eine eigene Erneuerbare-Energie-Gemeinschaft. Sie beziehen Strom aus der "
+                 "Region oder geben Ihren PV-Überschuss weiter, Ihr Stromliefervertrag bleibt. Ob Ihr Kärntner Zählpunkt "
+                 "im Nahbereich liegt und der Netzentgelt-Rabatt gilt, prüft der Netzbetreiber bei der Anmeldung."),
+    },
 
     "tldr": [
         "Eine Energiegemeinschaft (EG) lässt Sie PV-Überschuss zu einem vereinbarten Preis an Haushalte "

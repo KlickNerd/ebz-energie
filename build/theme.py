@@ -913,6 +913,16 @@ img[src*="team-fachbetrieb.jpg"],img[src*="team-ebz-mission.jpg"],img[src*="team
 .art-cta h3{color:#fff;margin:0 0 8px}
 .art-cta p{color:#c6dbe2;margin:0 0 18px}
 .art-btns{display:flex;gap:12px;flex-wrap:wrap}
+.art-egpromo{background:linear-gradient(150deg,var(--petrol),var(--petrol-3));color:#fff;border-radius:var(--radius);padding:26px 28px;margin:28px 0 34px;box-shadow:var(--shadow)}
+.art-egpromo__eyebrow{font-family:var(--font-head);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)!important;margin:0 0 6px!important}
+.art-egpromo h3{color:#fff;margin:0 0 8px;font-size:1.3rem}
+.art-egpromo p{color:#c6dbe2;margin:0 0 16px}
+.art-egpromo__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.art-egpromo__facts div{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.art-egpromo__facts b{display:block;font-family:var(--font-head);font-weight:800;font-size:1.35rem;color:var(--amber);white-space:nowrap}
+.art-egpromo__facts span{font-size:.88rem;color:#e4eef1}
+.art-egpromo p.art-egpromo__note{font-size:.82rem;color:#9fbcc6;margin:14px 0 0}
+@media (max-width:560px){.art-egpromo{padding:22px 20px}.art-egpromo__facts{grid-template-columns:1fr}.art-egpromo__facts div{display:flex;align-items:baseline;gap:12px}.art-egpromo__facts b{flex:0 0 86px;font-size:1.2rem}}
 .art-partner{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:36px 0}
 .art-partner h2{margin-top:0!important}
 .art-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 22px}

@@ -250,7 +250,7 @@ ORT = {
     "links": [
         ("/waermepumpe-im-altbau/", "Wärmepumpe im Altbau"),
         ("/notstrom/", "Notstrom mit Photovoltaik und Speicher"),
-        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft in Kärnten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten"),
     ],
     "faq": [
         ("Wie viel Strom erzeugt eine Photovoltaikanlage in Hermagor?",

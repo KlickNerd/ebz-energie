@@ -14,7 +14,7 @@ und ohne handgeschriebenes Layout-HTML bleibt.
 import re
 import html as _html
 
-from common import (NAP, IMG, AUTHOR, AUTHOR_ROLE, S, u, href, a, tel_link,
+from common import (NAP, IMG, AUTHOR, AUTHOR_ROLE, S, u, href, a, tel_link, EBZ_EG, eg_anmelden,
                     faq_jsonld, article_jsonld, breadcrumb_jsonld, write_page)
 from layout import page
 import components as C
@@ -78,6 +78,29 @@ def cta(h3, text, primary=("kontakt", "Kostenlose Beratung anfragen"), secondary
     if secondary:
         btns += a(secondary[0], secondary[1], cls="btn btn--light")
     return f'<div class="art-cta"><h3>{h3}</h3><p>{text}</p><div class="art-btns">{btns}</div></div>'
+
+
+def eg_promo(h3=None, text=None, eyebrow="Angebot von EBZ Energie"):
+    """Anmelde-Kasten zur EBZ-Energiegemeinschaft, weit oben im Artikel (nach Kurzfassung/KPIs).
+    Im ARTICLE-Dict per "eg_promo": True (Standardtext) oder dict(h3=..., text=...) aktivieren."""
+    h3 = h3 or f"Die {EBZ_EG['name']}: {EBZ_EG['bezug_str']} Cent netto je kWh"
+    text = text or (f"EBZ Energie betreibt eine eigene Erneuerbare-Energie-Gemeinschaft. Sie beziehen Strom aus der Region "
+                    f"oder geben Ihren PV-Überschuss weiter, Ihr Stromliefervertrag bleibt. Ob Ihr Zählpunkt im "
+                    f"Nahbereich liegt (dann gilt der Netzentgelt-Rabatt), prüft der Netzbetreiber bei der Anmeldung.")
+    facts = [
+        (f"{EBZ_EG['bezug_str']} ct", "Strombezug je kWh"),
+        (f"{EBZ_EG['einsp_str']} ct", "Vergütung je eingespeister kWh"),
+        (f"{EBZ_EG['service_str']} ct", "Servicegebühr je gehandelter kWh"),
+    ]
+    cells = "".join(f"<div><b>{v}</b><span>{l}</span></div>" for v, l in facts)
+    btns = (eg_anmelden("Jetzt online anmelden", cls="btn btn--primary")
+            + a("eg_privat", "Konditionen und Rechenbeispiel", cls="btn btn--light"))
+    return (f'<aside class="art-egpromo" aria-label="{_html.escape(EBZ_EG["name"])}">'
+            f'<p class="art-egpromo__eyebrow">{eyebrow}</p><h3>{h3}</h3><p>{text}</p>'
+            f'<div class="art-egpromo__facts">{cells}</div><div class="art-btns">{btns}</div>'
+            f'<p class="art-egpromo__note">Alle Preise netto exkl. Steuern und Abgaben, Stand {EBZ_EG["stand"]}. '
+            f'Haushalte zahlen brutto {EBZ_EG["bezug_brutto_str"]} ct plus {EBZ_EG["service_brutto_str"]} ct Servicegebühr.</p>'
+            f'</aside>')
 
 
 def figure(img_key_or_path, alt, caption=None, width=1024, height=768):
@@ -162,6 +185,9 @@ def render(art):
         body_parts.append(tldr(art["tldr"]))
     if art.get("kpis"):
         body_parts.append(kpis(art["kpis"]))
+    if art.get("eg_promo"):
+        ep = art["eg_promo"] if isinstance(art["eg_promo"], dict) else {}
+        body_parts.append(eg_promo(**ep))
     toc = []
     for h2, sid, html_ in art["sections"]:
         toc.append((sid, h2))

@@ -32,9 +32,16 @@ ARTICLE = {
         "Förderbeitrag 2027: <b>für alle ausgesetzt</b>",
     ],
     "date_published": "2026-08-15",
-    "date_modified": "2026-11-30",
+    "date_modified": "2026-12-17",
     "hero_img": "gen_gewerbe",
     "hero_alt": "Photovoltaikanlage auf einem Gewerbedach, im Hintergrund Trafostation und Wohnsiedlung",
+
+    "eg_promo": {
+        "h3": "Den Netzentgelt-Rabatt nutzen: EBZ-Energiegemeinschaft",
+        "text": ("Den Abschlag von 57 Prozent (lokal) oder 28 Prozent (regional) gibt es bis Ende 2026 nur in einer "
+                 "Erneuerbare-Energie-Gemeinschaft. Die EBZ-Energiegemeinschaft ist eine EEG: Ob Ihr Zählpunkt im "
+                 "Nahbereich liegt, prüft der Netzbetreiber bei der Anmeldung. Ihr Stromliefervertrag bleibt."),
+    },
 
     "tldr": [
         "Auf Strom aus einer Erneuerbare-Energie-Gemeinschaft (EEG) sinkt der Arbeitspreis des Netznutzungs- und "

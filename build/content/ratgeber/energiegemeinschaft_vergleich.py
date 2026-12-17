@@ -16,6 +16,7 @@ Eigene Rechnungen (mit * gekennzeichnet): Bruttowerte = netto x 1,2 plus Service
 Grundgebühr je kWh = 48 € / 1.000 kWh.
 Weggelassen mangels eigener Belege: Wien Energie, Salzburg AG ENOX.share, Kelag-Gemeinschaften, OurPower,
 eFriends. Für "ben" nur die Bezeichnung "BEN - BEG" auf energiegemeinschaft.info belegt.
+17.12.2026: Abschnitt "Fronius und BEN - BEG: Erfahrungen und Haken" (Anbieter-FAQ, abgerufen 17.12.2026), BEN - BEG auf 4. Quartal 2026 aktualisiert.
 Interessenkonflikt offen gekennzeichnet: EBZ rechnet Energiegemeinschaften über energyfamily ab.
 30.11.2026: EBZ-Energiegemeinschaft (EEG, Konditionen EBZ_EG in common.py, Quelle "Konditionen EBZ Energie GmbH",
 Stand November 2026) als "Angebot des Seitenbetreibers" in beide Tariftabellen aufgenommen, Transparenzhinweis
@@ -55,7 +56,7 @@ ARTICLE = {
     "slug": "energiegemeinschaft-vergleich",
     "path": "/energiegemeinschaft-vergleich/",
     "cluster": "Energiegemeinschaft",
-    "title": "Energiegemeinschaft Vergleich 2026: Tarife, Gebühren | EBZ",
+    "title": "Energiegemeinschaft Vergleich 2026: Fronius, Raiffeisen und Co",
     "description": ("Energiegemeinschaft Vergleich, Stand November 2026: 11 Anbieter und Plattformen mit Bezug "
                     "8,9 bis 12,5 ct netto, Einspeisung 7 bis 10 ct, Gebühren und Bindung."),
     "eyebrow": "Energiegemeinschaft · Vergleich",
@@ -73,9 +74,18 @@ ARTICLE = {
         "Bis zu <b>5 Modelle</b> je Zählpunkt",
     ],
     "date_published": "2026-11-20",
-    "date_modified": "2026-11-30",
+    "date_modified": "2026-12-17",
     "hero_img": "eg_drohne",
     "hero_alt": "Luftaufnahme eines kleinen Dorfes zwischen Feldern und Waldrand im Abendlicht",
+
+    "eg_promo": {
+        "eyebrow": "Angebot des Seitenbetreibers",
+        "h3": "Die EBZ-Energiegemeinschaft im Vergleich: 9,90 Cent netto",
+        "text": ("Bezug und Einspeisung zum selben Preis, 1,40 Cent Servicegebühr nur auf die gehandelte Menge, "
+                 "Abrechnung über energyfamily. Die EBZ-Energiegemeinschaft ist eine EEG; ob Ihr Zählpunkt im Nahbereich "
+                 "liegt, prüft der Netzbetreiber bei der Anmeldung. Die Einordnung neben den anderen Anbietern finden Sie "
+                 "in der Tabelle unten."),
+    },
 
     "tldr": [
         "Die Bezugspreise der verglichenen Gemeinschaften liegen laut Anbietern bei 8,9 bis 12,5 Cent je kWh "
@@ -129,9 +139,9 @@ Lieferanten, nicht mit dem Gesamtpreis pro kWh. Die Grundlagen zu EEG und BEG er
          "keine Anmelde- und keine Grundgebühr", "jederzeit kündbar", "ja",
          f"{Q_BEGK}, Stand August 2026"],
         ["energiegemeinschaft.info (ECS FlexCo)", "BEN - BEG österreichweit und regionale EEGs",
-         "BEN - BEG 9,85 ct netto, EEG Privatanschluss 11,00 ct netto",
-         "BEG zuzüglich Gemeinschaftsaufschlag (Höhe nicht angegeben)", "keine Angabe", "ja",
-         f"{Q_EGINFO}, zuletzt angegeben: 2. Quartal 2026"],
+         "BEN - BEG 9,95 ct netto (4. Quartal 2026), EEG Privatanschluss 11,00 ct netto (2. Quartal 2026)",
+         "keine Beitrittsgebühr, 50 € Kaution je Bezugszählpunkt (wird zurückbezahlt)", "keine Angabe", "ja",
+         f"{Q_EGINFO}, Dezember 2026"],
         ["Raiffeisen Energie-Genossenschaften Kärnten", "51 regionale Genossenschaften in Kärnten",
          "12,50 ct netto vor Netzersparnis (1.10. bis 31.12.2026)",
          "Geschäftsanteil 10 €, bei Kündigung zurück", "jederzeit kündbar, Sperrfrist für Anteile", "ja",
@@ -170,8 +180,8 @@ für Erzeuger fallen je kWh oder je Zählpunkt an und mindern den Erlös.</p>
         ["Bürgerenergiegemeinschaft neoom", "10,00 ct (Privat und Kleinunternehmer), Unternehmen 10,00 ct exkl. USt",
          "Servicebeitrag 1,2 ct je kWh brutto", Q_NEOOM],
         ["BEG Kärnten", "8,0 ct", "keine Grundgebühr", Q_BEGK],
-        ["energiegemeinschaft.info", "BEN - BEG: 8 ct netto (6 bis 20 Uhr), 9,00 ct (20 bis 6 Uhr); "
-         "EEG PV: 8,50 ct netto (6 bis 20 Uhr), 10,00 ct netto (20 bis 6 Uhr)",
+        ["energiegemeinschaft.info", "BEN - BEG (4. Quartal 2026): 8,40 ct netto (6 bis 20 Uhr), 9,40 ct (20 bis 6 Uhr); "
+         "EEG PV (2. Quartal 2026): 8,50 ct netto (6 bis 20 Uhr), 10,00 ct netto (20 bis 6 Uhr)",
          "Gemeinschaftsabschlag (Höhe nicht angegeben)", Q_EGINFO],
         ["Raiffeisen Energie-Genossenschaften Kärnten", "9,50 ct (1.10. bis 31.12.2026)",
          "einmalige Gebühr je Einspeisezählpunkt (Höhe nicht angegeben)", Q_RAIKA],
@@ -228,11 +238,14 @@ geteilten Strom, eine Gebühr je Zählpunkt bleibt fix. Wie eine Gründung ablä
 <p>Fronius aus Wels hat im Februar 2026 eine österreichweite Bürgerenergiegemeinschaft gegründet. Laut Fronius
 beziehen Mitglieder Strom für 8,9 Cent je kWh netto und bekommen für eingespeisten Strom aus PV-Anlagen bis 30 kWp
 7 Cent netto, ohne Mitgliedsbeiträge und laufende Kosten. Für die Anmeldung reicht die Zählpunktnummer, der
-Netzbetreiber muss online freigeben. Einen Fronius-Wechselrichter setzt die Seite nicht voraus.</p>
+Netzbetreiber muss online freigeben. Einen Fronius-Wechselrichter setzt die Seite nicht voraus. Wie sich die
+Fronius Energiegemeinschaft in der Praxis rechnet, zeigt der Abschnitt
+{a('#fronius-ben-erfahrungen', 'Fronius Energiegemeinschaft Erfahrungen')}.</p>
 <h3>Raiffeisen Energiegemeinschaft</h3>
 <p>Hinter "Raiffeisen Energiegemeinschaft" stehen viele regionale Genossenschaften mit eigenen Preisen. In Kärnten
 gibt es laut Raiffeisen 51 Energie-Genossenschaften, für Oktober bis Dezember 2026 mit 12,50 Cent netto Bezug vor
-Netzersparnis und 9,50 Cent Einspeisung, dazu ein Geschäftsanteil von 10 €. In Oberösterreich betreut Raiffeisen
+Netzersparnis und 9,50 Cent Einspeisung, dazu ein Geschäftsanteil von 10 €. Alle Kärntner Gemeinschaften mit
+Tarifen und Regionen stehen im Ratgeber {a('/energiegemeinschaft-kaernten/', 'Energiegemeinschaft Kärnten')}. In Oberösterreich betreut Raiffeisen
 Energie laut Presseinformation vom 3. September 2026 38 Energiegemeinschaften. Die Preise legt jede Genossenschaft
 selbst fest.</p>
 <h3>neoom</h3>
@@ -248,8 +261,10 @@ laut Konditionenübersicht können beide Seiten den Vertrag aber monatlich künd
 100.000 kWh im Jahr erlaubt.</p>
 <h3>energiegemeinschaft.info und BEN - BEG</h3>
 <p>Auf energiegemeinschaft.info (ECS FlexCo) heißt die österreichweite Gemeinschaft "BEN - BEG", daneben gibt es
-regionale EEGs. Die Tarife werden quartalsweise angepasst, zuletzt angegeben ist das 2. Quartal 2026 mit 9,85 Cent
-netto für BEN - BEG und getrennten Tag- und Nachtpreisen für die Einspeisung.</p>
+regionale EEGs. Die Tarife werden quartalsweise angepasst: Im 4. Quartal 2026 kostet der Bezug in der BEN - BEG
+9,95 Cent netto, für die Einspeisung gibt es 8,40 Cent (6 bis 20 Uhr) bzw. 9,40 Cent (20 bis 6 Uhr). Für das
+1. Quartal 2027 sind 9,95 Cent Bezug und 8,50 bzw. 9,50 Cent Einspeisung angekündigt. Erfahrungen und Haken stehen
+im Abschnitt {a('#fronius-ben-erfahrungen', 'Fronius und BEN - BEG im Praxischeck')}.</p>
 <h3>BEG Kärnten</h3>
 <p>Die BEG Kärnten hat ihren Sitz in Kärnten, steht laut eigener Seite aber in ganz Österreich offen. Sie nennt
 12,00 Cent inkl. USt als Fixpreis für den Bezug, 8,0 Cent Einspeisevergütung und keine Grundgebühr.</p>
@@ -307,6 +322,63 @@ eingespeisten Stroms.</p>
 <p>Weitere Stolpersteine sammelt der Artikel {a('/energiegemeinschaft-nachteile/', 'Nachteile einer Energiegemeinschaft')},
 die Schritte zum Beitritt stehen unter {a('/energiegemeinschaft-beitreten/', 'Energiegemeinschaft beitreten')}.
 Mit dem {a('eg_rechner', 'Energiegemeinschaft-Rechner')} spielen Sie Ihre eigenen Mengen durch.</p>
+"""),
+        ("Fronius Energiegemeinschaft und BEN - BEG: Erfahrungen und Haken", "fronius-ben-erfahrungen", f"""
+<p><b>Die Fronius Energiegemeinschaft und die BEN - BEG von energiegemeinschaft.info sind österreichweite
+Bürgerenergiegemeinschaften (BEG).</b> Sie nehmen Mitglieder aus ganz Österreich auf, unabhängig von Trafo oder
+Umspannwerk. Der Preis dafür: Einen Netzentgelt-Rabatt gibt es in der BEG nicht, energiegemeinschaft.info schreibt
+das in den FAQ ausdrücklich. Von Oktober bis Dezember 2026 bekommen ihn nur Mitglieder lokaler oder regionaler EEGs,
+für BEGs im Nahbereich voraussichtlich ab 1. Jänner 2027. Die Angaben unten stammen von den Anbieterseiten, abgerufen
+am 17. Dezember 2026.</p>
+{A.table(
+    ["", "Fronius Energiegemeinschaft", "BEN - BEG (energiegemeinschaft.info)", "EBZ-Energiegemeinschaft (Angebot des Seitenbetreibers)"],
+    [
+        ["Modell", "BEG, gemeinnütziger Verein, österreichweit", "BEG, österreichweit, Plattform der ECS FlexCo",
+         "EEG, Teilnahme im Nahbereich"],
+        ["Bezug netto", "8,9 ct", "9,95 ct (4. Quartal 2026)", f"{EBZ_EG['bezug_str']} ct"],
+        ["Einspeisung netto", "7 ct (Anlagen bis 30 kWp)", "8,40 ct (6 bis 20 Uhr), 9,40 ct (20 bis 6 Uhr)",
+         f"{EBZ_EG['einsp_str']} ct"],
+        ["Gebühren", "keine Beitrittsgebühr, keine laufenden Kosten",
+         "keine Beitrittsgebühr, 50 € Kaution je Bezugszählpunkt, wird am Ende zurückbezahlt",
+         f"{EBZ_EG['service_str']} ct Servicegebühr je gehandelter kWh"],
+        ["Netzentgelt-Rabatt 2026", "nein (BEG)", "nein (BEG)", "ja, im Nahbereich: 57 % lokal, 28 % regional"],
+        ["Abrechnung", "monatlich per E-Mail, Online-Portal", "quartalsweise im Nachhinein, App mit Viertelstundenwerten",
+         "über energyfamily, monatliche Übersicht in der App"],
+        ["Kündigung", "1 Monat (Zählpunkt und Verein)", "keine Angabe", "keine Angabe in den Konditionen"],
+        ["Preisänderung", "Fixpreis, Anpassung bei deutlichen Marktschwankungen vorbehalten", "quartalsweise",
+         f"Konditionen Stand {EBZ_EG['stand']}"],
+    ],
+)}
+<h3>Was das im Jahr bringt</h3>
+<p>Fronius nennt selbst einen Versorgungsgrad von meistens 20 bis 30 Prozent des Bedarfs. Bei einem Haushalt mit
+3.500 kWh Verbrauch sind das 700 bis 1.050 kWh aus der Gemeinschaft. Gegenüber 17 Cent* netto beim Lieferanten
+spart die Fronius Energiegemeinschaft 8,1 Cent je kWh, also rund 57 bis 85 € netto im Jahr. In der BEN - BEG sind es
+bei 7,05 Cent Unterschied rund 49 bis 74 €. Netzentgelte und Abgaben bleiben in beiden Fällen gleich. In einer
+lokalen EEG kommt der Netzentgelt-Rabatt dazu: Mit den Konditionen der {EBZ_EG['name']} sind es rund 12,2 Cent je
+zugeordneter kWh (regional rund 9,6 Cent), bei derselben Menge also rund 85 bis 128 € (regional 67 bis 101 €).*</p>
+<p>Für Erzeuger ist der Unterschied größer: Fronius vergütet 7 Cent netto, die BEN - BEG je nach Uhrzeit 8,40 oder
+9,40 Cent, die EBZ-Energiegemeinschaft {EBZ_EG['einsp_str']} Cent abzüglich {EBZ_EG['service_str']} Cent
+Servicegebühr. Zum Vergleich der OeMAG-Marktpreis: 6,146 Cent im Juli, 14,874 Cent im Oktober 2026.</p>
+<h3>Die Haken, die in den Anbieter-FAQ stehen</h3>
+<ul>
+  <li><b>Fronius:</b> Rechnungen kommen laut FAQ unter Umständen erst einige Wochen später, weil die Daten der
+  Netzbetreiber verzögert eintreffen. Der Beitritt kann länger dauern, wenn noch kein Vertrag mit dem Netzbetreiber
+  besteht. Anlagen über 30 kWp bekommen ein individuelles Angebot. Wer einen variablen Stromtarif hat, kann negative
+  Börsenpreise unter Umständen nicht nutzen, weil der Bedarf schon von der Gemeinschaft gedeckt ist.</li>
+  <li><b>BEN - BEG:</b> Abgerechnet wird nur quartalsweise im Nachhinein, die Tarife ändern sich jedes Quartal, und je
+  Bezugszählpunkt hinterlegen Sie 50 € Kaution. Eine Kündigungsfrist nennen die gelesenen Seiten nicht, fragen Sie
+  vor dem Beitritt nach.</li>
+  <li><b>Bei beiden:</b> Smart Meter mit Viertelstundenwerten und Datenfreigabe beim Netzbetreiber sind Pflicht, der
+  Stromliefervertrag bleibt für den Reststrom bestehen.</li>
+</ul>
+{A.box("Überprüfbare Erfahrungswerte zur Ersparnis je Haushalt veröffentlichen weder Fronius noch "
+       "energiegemeinschaft.info. Bewerten Sie Angebote deshalb nach drei Zahlen: Preis je kWh, Gebühren und ob Ihr "
+       "Zählpunkt einen Netzentgelt-Rabatt bekommt. Mit der Mehrfachteilnahme können Sie eine lokale EEG und eine "
+       "österreichweite BEG kombinieren.", label="Unsere Einordnung:")}
+<p><small>*Lieferantenpreis 17 Cent netto ist ein Beispielwert. Rechnung je zugeordneter kWh, Netto-Werte ohne
+Umsatzsteuer; die Ersparnis der EEG enthält den Netzentgelt-Abschlag laut SNE-VO 2026, Herleitung im Ratgeber
+{a('/energiegemeinschaft-netzkosten/', 'Energiegemeinschaft Netzkosten')}. In einer lokalen EEG kann der
+Versorgungsgrad je nach Erzeugung in der Gemeinschaft anders ausfallen.</small></p>
 """),
         ("Mehrfachteilnahme: Warum es nicht die eine beste Energiegemeinschaft gibt", "mehrfach", f"""
 <p><b>Seit dem ElWG darf jede Erzeugungs- oder Verbrauchsanlage an bis zu 5 Bürgerenergie-Modellen gleichzeitig
@@ -371,6 +443,17 @@ sich. Keine vollständige Marktübersicht, keine Wertung.</small></p>
     },
 
     "faq": [
+        ("Wie sind die Erfahrungen mit der Fronius Energiegemeinschaft?",
+         "Laut Fronius ist die Gemeinschaft ein gemeinnütziger Verein (BEG, österreichweit) mit 8,9 Cent netto Bezug, "
+         "7 Cent Einspeisung für Anlagen bis 30 kWp, ohne Beitrittsgebühr und laufende Kosten, monatlicher Rechnung per "
+         "E-Mail und einem Monat Kündigungsfrist. Den Versorgungsgrad gibt Fronius mit meistens 20 bis 30 Prozent an, "
+         "für einen Haushalt mit 3.500 kWh sind das rund 57 bis 85 € netto im Jahr gegenüber 17 Cent* beim Lieferanten. "
+         "Einen Netzentgelt-Rabatt gibt es in der BEG 2026 nicht."),
+        ("Was ist BEN - BEG?",
+         "BEN - BEG ist die österreichweite Bürgerenergiegemeinschaft auf der Plattform energiegemeinschaft.info "
+         "(ECS FlexCo). Im 4. Quartal 2026 kostet der Bezug 9,95 Cent netto, die Einspeisung bringt 8,40 Cent "
+         "(6 bis 20 Uhr) bzw. 9,40 Cent (20 bis 6 Uhr). Es gibt keine Beitrittsgebühr, aber 50 € Kaution je "
+         "Bezugszählpunkt, abgerechnet wird quartalsweise. Netzgebühren werden in der BEG laut Anbieter nicht reduziert."),
         ("Welche Energiegemeinschaft ist die beste in Österreich?",
          "Eine beste gibt es nicht, weil Netzgebiet, PV-Anlage und Verbrauch entscheiden. Im Nahbereich bringt eine "
          "lokale oder regionale EEG den Netzentgelt-Rabatt, österreichweite BEGs bieten Bezugspreise von 8,9 bis "
@@ -422,6 +505,8 @@ sich. Keine vollständige Marktübersicht, keine Wertung.</small></p>
                     "stammen von den offiziellen Seiten (Stand November 2026) und ändern sich laufend. Keine Rechts- "
                     "oder Steuerberatung."),
     "sources": [
+        ("Fronius Energiegemeinschaft: FAQ", "https://www.fronius-energiegemeinschaft.at/de/faq"),
+        ("energiegemeinschaft.info: FAQ", "https://energiegemeinschaft.info/faq/"),
         ("Koordinationsstelle Energiegemeinschaften: FAQs zum ElWG",
          "https://energiegemeinschaften.gv.at/faqs-zum-elwg/"),
         ("Koordinationsstelle Energiegemeinschaften: Mehrfachteilnahme",
@@ -454,6 +539,8 @@ sich. Keine vollständige Marktübersicht, keine Wertung.</small></p>
         ("/energiegemeinschaft-kosten/", "Was eine Energiegemeinschaft kostet"),
         ("/buergerenergiegemeinschaft/", "Bürgerenergiegemeinschaft: österreichweit Strom teilen"),
         ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
+        ("/energiegemeinschaft-kaernten/", "Energiegemeinschaft Kärnten: Anbieter und Tarife"),
+        ("/energiegemeinschaft-steiermark/", "Energiegemeinschaft Steiermark: Anbieter und Regionen"),
     ],
     "cta": {
         "h3": "Energiegemeinschaft passend zur PV-Anlage",
