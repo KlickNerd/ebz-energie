@@ -664,6 +664,23 @@ img[src*="team-fachbetrieb.jpg"],img[src*="team-ebz-mission.jpg"],img[src*="team
 .finance__price b{display:block;font-family:var(--font-head);font-weight:800;
   font-size:2.4rem;color:var(--amber)}
 @media(max-width:760px){.finance{grid-template-columns:1fr}}
+.egband{background:linear-gradient(150deg,var(--petrol),var(--petrol-3));color:#fff;
+  border-radius:calc(var(--radius) + 6px);padding:clamp(28px,4vw,48px);
+  display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.egband h2{color:#fff}
+.egband .lead{color:#c6dbe2}
+.egband__who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 24px}
+.egband__who div{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
+.egband__who b{display:block;font-family:var(--font-head);color:var(--amber);margin-bottom:4px}
+.egband__who span{color:#e4eef1;font-size:.95rem}
+.egband__prices{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--radius);padding:22px 24px;display:grid;gap:12px}
+.egband__prices div{display:flex;align-items:baseline;gap:14px}
+.egband__prices b{flex:0 0 112px;font-family:var(--font-head);font-weight:800;font-size:1.9rem;color:var(--amber);white-space:nowrap}
+.egband__prices span{color:#e4eef1;font-size:.95rem}
+.egband .form-note{color:#9fbcc6;margin:4px 0 0}
+@media(max-width:860px){.egband{grid-template-columns:1fr}}
+@media(max-width:560px){.egband__who{grid-template-columns:1fr}.egband__prices b{flex-basis:92px;font-size:1.5rem}}
 
 /* --- Contact ------------------------------------------------------------ */
 .contact{background:linear-gradient(160deg,var(--petrol),var(--petrol-3));color:#fff}

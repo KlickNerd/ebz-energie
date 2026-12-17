@@ -124,6 +124,7 @@ def build():
                  "link_key": "balkonkraftwerke", "link_text": "Balkonkraftwerk"},
             ],
         ),
+        C.eg_band(),
         C.hub_section(
             eyebrow="Der EBZ Systemgedanke",
             h2="Wir denken in Systemen, nicht in Einzelteilen",

@@ -7,7 +7,7 @@ keine Icon-Fonts, keine Emojis. Reveal ueber Klasse 'eg-reveal'.
 import html as _html
 import re
 
-from common import FORM_ENDPOINT, NAP, CLAIMS, AUTHOR, AUTHOR_ROLE, IMG, a, href, tel_link
+from common import FORM_ENDPOINT, NAP, CLAIMS, AUTHOR, AUTHOR_ROLE, IMG, a, href, tel_link, EBZ_EG, eg_anmelden
 
 
 def hero(eyebrow, h1, lead, badges, img, img_alt, float_num=None, float_label=None,
@@ -802,6 +802,39 @@ def finance_band():
           <span style="color:#c6dbe2">pro Monat*</span>
           <p class="form-note" style="margin-top:14px">*Beispielkonditionen,
           abhängig von Anlagengröße und Laufzeit.</p>
+        </div>
+      </div>
+    </div>
+  </section>"""
+
+
+def eg_band():
+    """Dunkles Band zur EBZ-Energiegemeinschaft (Startseite): zwei Zielgruppen, drei Preise, Anmeldelink."""
+    B, E, SV = EBZ_EG["bezug_str"], EBZ_EG["einsp_str"], EBZ_EG["service_str"]
+    return f"""
+  <section class="section" id="energiegemeinschaft">
+    <div class="wrap">
+      <div class="egband eg-reveal">
+        <div>
+          <p class="eyebrow">Neu: die {EBZ_EG['name']}</p>
+          <h2>Strom aus der Region teilen, mit oder ohne eigene <span style="white-space:nowrap">PV-Anlage</span></h2>
+          <p class="lead">EBZ Energie betreibt eine eigene Erneuerbare-Energie-Gemeinschaft. Die Anmeldung läuft
+          online über energyfamily, Ihr Stromliefervertrag bleibt bestehen.</p>
+          <div class="egband__who">
+            <div><b>Ohne eigene PV-Anlage</b><span>Sie beziehen Strom aus der Region für {B} ct netto je kWh. Im
+            Nahbereich sinkt zusätzlich das Netzentgelt.</span></div>
+            <div><b>Mit PV-Anlage</b><span>Sie geben Ihren Überschuss für {E} ct netto je kWh weiter, zum fixen
+            Preis statt zum monatlich schwankenden OeMAG-Marktpreis.</span></div>
+          </div>
+          <div class="hero__cta">{eg_anmelden("Jetzt online anmelden", cls="btn btn--primary")}
+            {a('eg_privat', 'Konditionen und Rechenbeispiel', cls='btn btn--light')}</div>
+        </div>
+        <div class="egband__prices">
+          <div><b>{B} ct</b><span>Strombezug je kWh</span></div>
+          <div><b>{E} ct</b><span>Vergütung je eingespeister kWh</span></div>
+          <div><b>{SV} ct</b><span>Servicegebühr je gehandelter kWh</span></div>
+          <p class="form-note">Netto exkl. Steuern und Abgaben, Stand {EBZ_EG['stand']}. Ob Ihr Zählpunkt im
+          Nahbereich liegt und der Netzentgelt-Rabatt gilt, prüft der Netzbetreiber bei der Anmeldung.</p>
         </div>
       </div>
     </div>
