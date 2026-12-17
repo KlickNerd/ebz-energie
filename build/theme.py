@@ -679,6 +679,14 @@ img[src*="team-fachbetrieb.jpg"],img[src*="team-ebz-mission.jpg"],img[src*="team
 .egband__prices b{flex:0 0 112px;font-family:var(--font-head);font-weight:800;font-size:1.9rem;color:var(--amber);white-space:nowrap}
 .egband__prices span{color:#e4eef1;font-size:.95rem}
 .egband .form-note{color:#9fbcc6;margin:4px 0 0}
+.egband__side{display:flex;flex-direction:column;align-items:stretch}
+.egband__mario{position:relative;margin:0 auto -46px;width:min(100%,300px)}
+.egband__mario img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.egband__mario figcaption{position:absolute;left:0;bottom:62px;background:var(--amber);color:var(--petrol-3);border-radius:12px;padding:8px 14px;line-height:1.25;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.egband__mario figcaption b{display:block;font-family:var(--font-head);font-size:.95rem}
+.egband__mario figcaption span{font-size:.78rem}
+.egband__side .egband__prices{position:relative;z-index:1;background:var(--petrol-2)}
+@media(max-width:860px){.egband__mario{width:min(100%,250px);margin:0 auto 26px}.egband__mario figcaption{left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;z-index:2;text-align:center}}
 @media(max-width:860px){.egband{grid-template-columns:1fr}}
 @media(max-width:560px){.egband__who{grid-template-columns:1fr}.egband__prices b{flex-basis:92px;font-size:1.5rem}}
 

@@ -829,12 +829,18 @@ def eg_band():
           <div class="hero__cta">{eg_anmelden("Jetzt online anmelden", cls="btn btn--primary")}
             {a('eg_privat', 'Konditionen und Rechenbeispiel', cls='btn btn--light')}</div>
         </div>
+        <div class="egband__side">
+        <figure class="egband__mario">
+          <img src="{IMG['mario']}" alt="{AUTHOR}, {AUTHOR_ROLE}" width="800" height="750" loading="lazy">
+          <figcaption><b>{AUTHOR}</b><span>{AUTHOR_ROLE}</span></figcaption>
+        </figure>
         <div class="egband__prices">
           <div><b>{B} ct</b><span>Strombezug je kWh</span></div>
           <div><b>{E} ct</b><span>Vergütung je eingespeister kWh</span></div>
           <div><b>{SV} ct</b><span>Servicegebühr je gehandelter kWh</span></div>
           <p class="form-note">Netto exkl. Steuern und Abgaben, Stand {EBZ_EG['stand']}. Ob Ihr Zählpunkt im
           Nahbereich liegt und der Netzentgelt-Rabatt gilt, prüft der Netzbetreiber bei der Anmeldung.</p>
+        </div>
         </div>
       </div>
     </div>
