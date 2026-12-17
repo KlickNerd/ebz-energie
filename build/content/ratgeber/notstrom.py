@@ -277,6 +277,7 @@ nachrüsten, am günstigsten ist die Funktion aber, wenn sie bei einer Neuanlage
         ("/pv-speicher-nachruesten/", "PV-Speicher nachrüsten"),
         ("/ab-wann-lohnt-sich-photovoltaik-mit-speicher/", "Ab wann lohnt sich PV mit Speicher?"),
         ("referenzen", "Referenzprojekte mit Notstrom"),
+        ("/stromspeicher-preis/", "Was ein Notstromspeicher kostet"),
     ],
     "cta": {
         "h3": "Notstrom für Ihr Haus",

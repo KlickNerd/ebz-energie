@@ -302,6 +302,8 @@ zu einer klaren Entscheidung.</p>
         ("waermepumpe", "Wärmepumpen-Installateur in Kärnten und Steiermark"),
         ("batteriespeicher", "Batteriespeicher: Solarstrom rund um die Uhr"),
         ("/kosten-einer-waermepumpe/", "Kosten einer Wärmepumpe 2026"),
+        ("/pv-anlage-15-kwp-mit-speicher/", "PV-Anlage 15 kWp mit Speicher für Wärmepumpe und E-Auto"),
+        ("/waermepumpe-kaufen/", "Wärmepumpe kaufen: Angebot, Preis, Förderung"),
     ],
     "cta": {
         "h3": "PV und Wärmepumpe aus einer Hand",

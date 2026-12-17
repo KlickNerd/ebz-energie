@@ -347,6 +347,8 @@ Bruchteil der bisherigen Kosten.</p>
         ("/waermepumpe-im-altbau/", "Wärmepumpe im Altbau: Lohnt sie sich?"),
         ("/waermepumpenfoerderung-in-oesterreich/", "Wärmepumpenförderung in Österreich"),
         ("/photovoltaik-fuer-waermepumpe/", "Photovoltaik für die Wärmepumpe"),
+        ("/waermepumpe-kaufen/", "Wärmepumpe kaufen: Checkliste für das Angebot"),
+        ("/raus-aus-oel-und-gas/", "Raus aus Öl und Gas: Heizung tauschen in 9 Schritten"),
     ],
     "cta": {
         "h3": "Kosten und Förderung berechnen",

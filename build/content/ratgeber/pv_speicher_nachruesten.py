@@ -300,6 +300,7 @@ Nutzung der Landesförderung, wo es sie gibt.</p>
         ("/notstrom/", "Notstrom mit Photovoltaik"),
         ("/foerderung-pv-speicher-kaernten/", "Förderung für PV-Speicher in Kärnten"),
         ("/ab-wann-lohnt-sich-photovoltaik-mit-speicher/", "Ab wann lohnt sich PV mit Speicher?"),
+        ("/stromspeicher-preis/", "Stromspeicher Preis: 5 bis 15 kWh im Vergleich"),
     ],
     "cta": {
         "h3": "Bestandsanlage prüfen lassen",

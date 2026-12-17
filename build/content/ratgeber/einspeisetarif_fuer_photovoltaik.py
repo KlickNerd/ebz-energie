@@ -339,6 +339,7 @@ Rest den passenden Abnehmer und vergleichen Sie einmal im Jahr.</p>
         ("eg", "Energiegemeinschaft: Strom teilen statt einspeisen"),
         ("/kosten-einer-solaranlage/", "Kosten einer Solaranlage 2026"),
         ("batteriespeicher", "Batteriespeicher: Eigenverbrauch erhöhen"),
+        ("/strom-verkaufen-photovoltaik/", "Strom verkaufen mit Photovoltaik: 4 Wege"),
     ],
     "cta": {
         "h3": "Mehr aus jeder Kilowattstunde",

@@ -372,6 +372,8 @@ bekannten Kriterien erfüllen (EHPA-Gütesiegel, GWP höchstens 750, Vorlauf 55 
         ("/landesfoerderungen-fuer-die-waermepumpe/", "Landesförderungen: alle 9 Bundesländer"),
         ("/waermepumpe-im-altbau/", "Wärmepumpe im Altbau: Voraussetzungen"),
         ("waermepumpe", "Wärmepumpen-Installateur EBZ Energie"),
+        ("/raus-aus-oel-und-gas/", "Raus aus Öl und Gas: der Tausch Schritt für Schritt"),
+        ("/waermepumpe-kaufen/", "Wärmepumpe kaufen: Angebot, Preis, Förderung"),
     ],
     "cta": {
         "h3": "Förderung sichern",

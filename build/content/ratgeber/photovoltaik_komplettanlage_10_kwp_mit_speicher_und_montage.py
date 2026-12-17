@@ -309,6 +309,8 @@ einer Hand liefert und auch nach der Inbetriebnahme erreichbar bleibt.</p>
         ("/photovoltaik-foerderung-oesterreich-2026/", "Photovoltaik-Förderung Österreich 2026"),
         ("batteriespeicher", "Batteriespeicher: Kapazität und Technik"),
         ("referenzen", "Referenzen: über 300 Projekte"),
+        ("/pv-anlage-15-kwp-mit-speicher/", "Größer planen: PV-Anlage 15 kWp mit Speicher"),
+        ("/stromspeicher-preis/", "Stromspeicher Preis: 5 bis 15 kWh"),
     ],
     "cta": {
         "h3": "Festpreis für Ihre Komplettanlage",

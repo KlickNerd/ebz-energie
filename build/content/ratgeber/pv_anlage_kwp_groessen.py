@@ -110,12 +110,14 @@ Wärmepumpe ab. Mit 5 bis 10 kWh Speicher steigt der Eigenverbrauch deutlich. Wa
 zeigt der Ratgeber {a('/photovoltaik-komplettanlage-10-kwp-mit-speicher-und-montage/', 'Photovoltaik-Komplettanlage 10 kWp mit Speicher')}.</p>
 <h3>15 kWp: Für Haus mit Wärmepumpe und E-Auto</h3>
 <p>Wer mit Strom heizt und fährt, profitiert von jeder zusätzlichen Kilowattstunde. 15 kWp liefern auch im Frühjahr
-und Herbst genug für Wärmepumpe und Auto. Der Preis je kWp liegt unter dem kleinerer Anlagen.</p>
+und Herbst genug für Wärmepumpe und Auto. Der Preis je kWp liegt unter dem kleinerer Anlagen. Speichergröße, Netzanschluss
+und Lieferumfang dieser Größe zeigt der Ratgeber {a('/pv-anlage-15-kwp-mit-speicher/', 'PV-Anlage 15 kWp mit Speicher')}.</p>
 <h3>20 kWp: Für großen Verbrauch</h3>
 <p>20 kWp lohnen sich bei hohem Eigenverbrauch, etwa in der Landwirtschaft, mit Einliegerwohnung, Pool, zwei
 E-Autos oder im kleinen Betrieb. Überschüsse lassen sich über eine {a('eg', 'Energiegemeinschaft')} oft besser
 verwerten als über die reine Einspeisung. Ab dieser Größe kann der Netzbetreiber eine Einspeisebegrenzung
-vorschreiben, das klären wir mit dem Netzzugangsantrag.</p>
+vorschreiben, das klären wir mit dem Netzzugangsantrag. Was bei 15 und 20 kW Anschlussleistung gilt, erklärt der
+Ratgeber {a('/pv-anlage-20-kwp-mit-speicher/', 'PV-Anlage 20 kWp mit Speicher')}.</p>
 """),
         ("Dachfläche: Was passt auf Ihr Dach?", "dachflaeche", f"""
 <p>Mit modernen Modulen um 430 Watt braucht 1 kWp rund 5 Quadratmeter Dachfläche. Eine 10-kWp-Anlage benötigt
@@ -304,6 +306,8 @@ Speicher ab 5 kWh.</p>
         ("/photovoltaik-komplettanlage-10-kwp-mit-speicher-und-montage/", "Komplettanlage 10 kWp mit Speicher"),
         ("/ab-wann-lohnt-sich-photovoltaik-mit-speicher/", "Ab wann lohnt sich Photovoltaik mit Speicher?"),
         ("solarrechner", "EBZ-Solarrechner"),
+        ("/pv-anlage-15-kwp-mit-speicher/", "PV-Anlage 15 kWp mit Speicher"),
+        ("/pv-anlage-20-kwp-mit-speicher/", "PV-Anlage 20 kWp mit Speicher"),
     ],
     "cta": {
         "h3": "Die richtige Größe für Ihr Dach",

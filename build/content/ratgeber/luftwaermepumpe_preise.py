@@ -324,6 +324,7 @@ vereinbaren, Heizlast berechnen, Aufstellort klären, Angebot einholen und recht
         ("/erdwaermepumpe-kosten/", "Erdwärmepumpe: Kosten, Bohrung und Förderung"),
         ("/photovoltaik-fuer-waermepumpe/", "Photovoltaik für die Wärmepumpe"),
         ("waermepumpe", "Wärmepumpen-Installateur in Kärnten und Steiermark"),
+        ("/waermepumpe-kaufen/", "Checkliste für das Wärmepumpen-Angebot"),
     ],
     "cta": {
         "h3": "Luftwärmepumpe berechnen lassen",

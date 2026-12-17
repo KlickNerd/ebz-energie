@@ -345,6 +345,7 @@ ab 2027 und netzübergreifende Umsetzung stehen noch nicht endgültig fest.</sma
         ("/energiegemeinschaft-privat/", "Energiegemeinschaft privat: mit Familie und Nachbarn"),
         ("eg_privat", "EBZ-Energiegemeinschaft beitreten"),
         ("/oemag-einspeisetarif/", "OeMAG-Einspeisetarif: was Einspeisen bringt"),
+        ("/strom-verkaufen-photovoltaik/", "Strom verkaufen mit Photovoltaik: alle Wege im Vergleich"),
     ],
     "cta": {
         "h3": "Strom teilen oder selbst nutzen?",
