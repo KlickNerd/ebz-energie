@@ -14,7 +14,7 @@ und ohne handgeschriebenes Layout-HTML bleibt.
 import re
 import html as _html
 
-from common import (NAP, IMG, AUTHOR, AUTHOR_ROLE, S, u, href, a, tel_link, EBZ_EG, eg_anmelden,
+from common import (NAP, IMG, AUTHOR, AUTHOR_ROLE, S, u, href, a, tel_link, EBZ_EG, eg_anmelden, standorte,
                     faq_jsonld, article_jsonld, breadcrumb_jsonld, write_page)
 from layout import page
 import components as C
@@ -101,6 +101,15 @@ def eg_promo(h3=None, text=None, eyebrow="Angebot von EBZ Energie"):
             f'<p class="art-egpromo__note">Alle Preise netto exkl. Steuern und Abgaben, Stand {EBZ_EG["stand"]}. '
             f'Haushalte zahlen brutto {EBZ_EG["bezug_brutto_str"]} ct plus {EBZ_EG["service_brutto_str"]} ct Servicegebühr.</p>'
             f'</aside>')
+
+
+def ortslinks(land, region_key=None, region_text=None):
+    """Linkliste auf alle gebauten Ortsseiten eines Bundeslands ("ktn"/"stmk"), Ankertext "Photovoltaik <Ort>"."""
+    items = [(k, f"Photovoltaik {n}") for k, n in standorte(land=land)]
+    if region_key:
+        items.append((region_key, region_text))
+    lis = "".join(f"<li>{a(k, t)}</li>" for k, t in items)
+    return f'<ul class="art-ortslinks">{lis}</ul>'
 
 
 def figure(img_key_or_path, alt, caption=None, width=1024, height=768):

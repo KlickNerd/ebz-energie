@@ -927,6 +927,10 @@ img[src*="team-fachbetrieb.jpg"],img[src*="team-ebz-mission.jpg"],img[src*="team
 .art-cta h3{color:#fff;margin:0 0 8px}
 .art-cta p{color:#c6dbe2;margin:0 0 18px}
 .art-btns{display:flex;gap:12px;flex-wrap:wrap}
+.art-ortslinks{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.art-ortslinks li{margin:0}
+.art-ortslinks a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;color:var(--petrol);text-decoration:none}
+.art-ortslinks a:hover{border-color:var(--amber);color:var(--petrol-3)}
 .art-egpromo{background:linear-gradient(150deg,var(--petrol),var(--petrol-3));color:#fff;border-radius:var(--radius);padding:26px 28px;margin:28px 0 34px;box-shadow:var(--shadow)}
 .art-egpromo__eyebrow{font-family:var(--font-head);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)!important;margin:0 0 6px!important}
 .art-egpromo h3{color:#fff;margin:0 0 8px;font-size:1.3rem}

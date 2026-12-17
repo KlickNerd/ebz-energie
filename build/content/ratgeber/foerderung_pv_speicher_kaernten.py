@@ -36,7 +36,7 @@ ARTICLE = {
         "2. Landes-Call: <b>12. Oktober bis 31. Dezember 2026</b>",
     ],
     "date_published": "2025-07-25",
-    "date_modified": "2026-10-21",
+    "date_modified": "2026-12-17",
     "hero_img": "gen_eigenheim",
     "hero_alt": "Einfamilienhaus in Kärnten mit Photovoltaikanlage und Batteriespeicher",
 
@@ -207,6 +207,13 @@ folgen; das Land hat 2026 rund 40 Millionen Euro bereitgestellt. Wer die Unterla
 nächsten Call sofort startklar. Ergänzend zum Land gibt es 2026 die
 {a('/ems-foerderung/', 'Energiemanagement-Förderung des Klimafonds')} mit bis zu 600 Euro für die
 intelligente Steuerung von Speicher, Wärmepumpe und Wallbox.</p>
+"""),
+        ("Förderung, Netzanschluss und Genehmigung vor Ort: Ihre Region in Kärnten", "regionen", f"""
+<p>Die Landespauschale ist in ganz Kärnten gleich. Was sich von Ort zu Ort unterscheidet, sind Netzbetreiber,
+Baubehörde und mögliche Zuschüsse der Gemeinde: In Klagenfurt beantragen Sie den Netzanschluss etwa bei der
+Energie Klagenfurt statt bei der Kärnten Netz. Auf unseren Ortsseiten steht, was in Ihrer Region gilt, dazu
+Sonnenertrag, Ablauf und unsere nächstgelegenen Referenzen:</p>
+{A.ortslinks("ktn")}
 """),
         ("Fazit: Kärnten bleibt erste Wahl für PV mit Speicher", "fazit", f"""
 <p>Ob 275 Euro je kWh wie 2025 oder 3.000 Euro Pauschale wie 2026: Kärnten fördert den Speicher konsequent und

@@ -1,5 +1,8 @@
 """Standortseite Photovoltaik Klagenfurt (/photovoltaik-klagenfurt/), Slug-Key pv_klagenfurt.
 
+17.12.2026 (GSC: "pv klagenfurt" Pos. 7,6, "photovoltaik klagenfurt" 7,1, KI-Prompts nach "schluesselfertig inkl.
+Netzzusage"): Title/Description/H1 auf "PV Klagenfurt" und schluesselfertig, Abschnitt "schluesselfertig" + FAQ.
+
 Neue Seite (10.10.2026), optimiert fuer ZWEI Themen am Ort: Photovoltaik (primaer) und Waermepumpe
 (sekundaer), siehe build/pages/README_standort.md. Briefing: build/seo/standort_klagenfurt.json/.md.
 Primaer "photovoltaik klagenfurt" (50/Monat AT), sekundaer "waermepumpe klagenfurt" (20),
@@ -69,9 +72,9 @@ from layout import page
 import components as C
 
 PATH = "/photovoltaik-klagenfurt/"
-TITLE = "Photovoltaik Klagenfurt: PV-Anlage und Wärmepumpe | EBZ"
-DESC = ("Photovoltaik und Wärmepumpe in Klagenfurt: Planung, Speicher, Montage, Netzantrag bei der "
-        "Energie Klagenfurt und Förderung Kärnten. 4,9 Sterne, 300+ Projekte.")
+TITLE = "PV Klagenfurt: Photovoltaik schlüsselfertig mit Speicher | EBZ"
+DESC = ("PV-Anlage in Klagenfurt schlüsselfertig: Planung, Speicher, Montage und Netzantrag bis zur "
+        "Freigabe, 3.000 € Landesförderung. Auch Wärmepumpe. 4,9 Sterne.")
 
 HERO_IMG = IMG["ref_krumpendorf"]
 REF_KRUMPENDORF = "/referenzen/projekt-mehrparteienhaus-krumpendorf/"
@@ -84,6 +87,12 @@ UMLAND = ("Krumpendorf, Pörtschach, Maria Wörth, Keutschach, Moosburg, Maria S
 NACHBARN = ("pv_villach", "pv_st_veit", "pv_feldkirchen", "pv_voelkermarkt", "pv_wolfsberg")
 
 FAQ = [
+    ("Bekomme ich in Klagenfurt eine schlüsselfertige PV-Anlage inklusive Netzzusage?",
+     "Ja. EBZ Energie übernimmt Planung, Projektbericht, Fixangebot, Netzantrag, Mitteilung an die Baubehörde, "
+     "Förderantrag beim Land, Montage und Inbetriebnahme. Die Netzzusage erteilt im Stadtgebiet die Energie Klagenfurt, "
+     "im Umland meist die Kärnten Netz: Den Antrag stellen Sie als Anschlussinhaber, wir bereiten ihn mit Ihrer "
+     "Vollmacht im Portal vor und begleiten ihn bis zum Netzzugangsvertrag. Eine 10-kWp-Anlage mit Speicher kostet "
+     "rund 15.000 bis 22.000 Euro vor Förderung (EBZ-Richtpreis)."),
     ("Wer ist in Klagenfurt der Netzbetreiber für meine Photovoltaikanlage?",
      "Im Stromnetz der Stadt Klagenfurt ist es die Energie Klagenfurt GmbH aus der Gruppe der Stadtwerke Klagenfurt, "
      "nicht die Kärnten Netz GmbH. Den Antrag stellen Sie als Anschlussinhaber im Antragsportal der Stadtwerke "
@@ -155,7 +164,7 @@ def build():
     body = "".join([
         C.hero(
             eyebrow="Photovoltaik und Wärmepumpe Klagenfurt",
-            h1="Photovoltaik in Klagenfurt: PV-Anlage, Speicher und Wärmepumpe vom Fachbetrieb aus Villach",
+            h1="Photovoltaik Klagenfurt: PV-Anlage mit Speicher schlüsselfertig, vom Netzantrag bis zur Freigabe",
             lead=("Sonnenstrom für Klagenfurt am Wörthersee, geplant von einem Kärntner Fachbetrieb: EBZ Energie sitzt "
                   "in Villach und kommt zur Beratung zu Ihnen, ins Stadtgebiet genauso wie nach Krumpendorf, Pörtschach, "
                   "Ebenthal oder Maria Saal. Wir prüfen Dach, Zählerschrank und Verbrauch, begleiten den Netzantrag bei "
@@ -192,6 +201,28 @@ def build():
                  "Sie von uns einen Projektbericht mit 3D-Belegplan und Statikreport für genau Ihr Haus. Typisch "
                  f"rechnet sich eine Anlage in {CLAIMS['amortisation']}*. Die Stadt selbst will als Teil der EU-Mission "
                  "für klimaneutrale Städte bis 2030 bilanziell klimaneutral werden (Stadt Klagenfurt, klagenfurt.at)."),
+            ],
+        ),
+        C.cards_section(
+            eyebrow="Schlüsselfertig",
+            h2="PV-Anlage in Klagenfurt schlüsselfertig: was im Paket steckt",
+            intro=("Schlüsselfertig heißt bei uns: Sie haben einen Ansprechpartner, und alles vom ersten Termin bis zur "
+                   "Freigabe durch den Netzbetreiber läuft über uns. Die Netzzusage selbst erteilt die Energie Klagenfurt "
+                   "(im Umland die Kärnten Netz), den Antrag bereiten wir mit Ihrer Vollmacht vor und begleiten ihn bis "
+                   "zum Netzzugangsvertrag."),
+            cards=[
+                {"ic": "⌂", "title": "Termin vor Ort",
+                 "text": "Dach, Zählerschrank und Verbrauch, auf Wunsch auch Heizraum und Heizkörper. Kostenlos und unverbindlich."},
+                {"ic": "⌖", "title": "Projektbericht und Fixpreis",
+                 "text": "Projektbericht mit 3D-Belegplan und Statikreport, Angebot mit Stückliste. Richtpreis 10 kWp mit Speicher: 15.000 bis 22.000 € vor Förderung."},
+                {"ic": "✓", "title": "Netzantrag bis zur Zusage",
+                 "text": "Antrag im Portal der Energie Klagenfurt (pv.stw.at) mit Ihrer Vollmacht. Im Angebot des Netzbetreibers steht die genehmigte Einspeiseleistung."},
+                {"ic": "◫", "title": "Behörde und Förderung",
+                 "text": "Mitteilung an Magistrat oder Gemeinde nach der Kärntner Bauordnung, Antrag auf 3.000 € Landespauschale für PV mit Speicher."},
+                {"ic": "☀", "title": "Montage und Inbetriebnahme",
+                 "text": "Zertifizierte Fachkräfte montieren Module, Wechselrichter und Speicher. Fertigstellungsmeldung im Portal, danach Netzzugangsvertrag und Freigabe."},
+                {"ic": "€", "title": "Abnehmer und Einschulung",
+                 "text": "Vertrag für den Überschuss vor der Inbetriebnahme (OeMAG, SonnenCity Klagenfurt oder Energiegemeinschaft), dann Übergabe und Einschulung in die App."},
             ],
         ),
         C.media_text(

@@ -38,7 +38,7 @@ ARTICLE = {
         "2. Landes-Call: <b>12. Oktober bis 31. Dezember 2026</b>",
     ],
     "date_published": "2026-05-25",
-    "date_modified": "2026-11-19",
+    "date_modified": "2026-12-17",
     "hero_img": "gen_eigenheim",
     "hero_alt": "Einfamilienhaus in Kärnten mit Photovoltaikanlage auf dem Dach",
 
@@ -230,6 +230,13 @@ Anruf bei der Wohnsitzgemeinde oder ein Blick auf deren Website. In vielen Fäll
 Gemeindeförderungen zusätzlich zur Landesförderung kombinierbar, sofern die
 beihilferechtlichen Höchstgrenzen eingehalten werden. EBZ Energie prüft für jeden Kunden in Kärnten,
 welche Zuschüsse vor Ort möglich sind.</p>
+"""),
+        ("Förderung, Netzanschluss und Genehmigung vor Ort: Ihre Region in Kärnten", "regionen", f"""
+<p>Die Landespauschale ist in ganz Kärnten gleich. Was sich von Ort zu Ort unterscheidet, sind Netzbetreiber,
+Baubehörde und mögliche Zuschüsse der Gemeinde: In Klagenfurt beantragen Sie den Netzanschluss etwa bei der
+Energie Klagenfurt statt bei der Kärnten Netz. Auf unseren Ortsseiten steht, was in Ihrer Region gilt, dazu
+Sonnenertrag, Ablauf und unsere nächstgelegenen Referenzen:</p>
+{A.ortslinks("ktn")}
 """),
         ("Photovoltaik und Wärmepumpe: die Kombination für Kärnten", "waermepumpe", f"""
 <p>Wer die Energiekosten dauerhaft senken will, kombiniert die PV-Anlage mit einer

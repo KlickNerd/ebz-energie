@@ -40,7 +40,7 @@ ARTICLE = {
         "Ökofonds: <b>keine PV-Ausschreibung</b>",
     ],
     "date_published": "2026-04-05",
-    "date_modified": "2026-11-19",
+    "date_modified": "2026-12-17",
     "hero_img": "foerderung",
     "hero_alt": "Beratungsgespräch zur Photovoltaik-Förderung in der Steiermark mit Förderunterlagen am Tisch",
 
@@ -194,6 +194,12 @@ individuell.</p>
 Heizsysteme und thermische Sanierungen gedacht, kann aber beim gleichzeitigen Einbau von Wärmepumpe und
 PV-Anlage zusätzliche Vorteile bringen. Die Voraussetzungen ändern sich regelmäßig, klären Sie das vor
 der Steuererklärung mit Steuerberatung oder Finanzamt.</p>
+"""),
+        ("Förderung, Netzanschluss und Genehmigung vor Ort: Ihre Region in der Steiermark", "regionen", f"""
+<p>Der EAG-Zuschuss des Bundes gilt in der ganzen Steiermark gleich. Was sich von Ort zu Ort unterscheidet, sind
+Netzbetreiber, Baubehörde und mögliche Zuschüsse der Gemeinde. Auf unseren Ortsseiten steht, was in Ihrer Region
+gilt, dazu Ablauf, Wärmepumpe und unsere nächstgelegenen Referenzen:</p>
+{A.ortslinks("stmk", "pv_steiermark", "Photovoltaik Steiermark: alle Regionen")}
 """),
         ("Antragstellung Schritt für Schritt", "antrag", f"""
 <p>Der EAG-Antrag lief 2026 vollständig digital über das Portal der EAG-Abwicklungsstelle. Fehler oder
