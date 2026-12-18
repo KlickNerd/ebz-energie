@@ -59,12 +59,10 @@ FAQ = [
      "Der Montageschwerpunkt liegt in Kärnten und der Steiermark, von Villach über Klagenfurt, Spittal und "
      "Wolfsberg bis Graz. Referenzprojekte gibt es in 6 Bundesländern."),
     ("Was bringt mir eine Energiegemeinschaft?",
-     "Sie teilen Ihren Strom mit Nachbarn oder Verwandten, statt ihn günstig einzuspeisen. In einer lokalen oder "
-     "regionalen Erneuerbare-Energie-Gemeinschaft zahlen die Bezieher zusätzlich weniger Netzentgelt, 2026 bis zu "
-     "57 Prozent im Lokalbereich; die Werte ab 2027 legt die E-Control neu fest. Seit dem ElWG (Oktober 2026) gibt es "
-     "fünf Modelle, darunter Bürgerenergiegemeinschaft und Peer-to-Peer-Vertrag. Teilen über Netzgrenzen hinweg, "
-     "etwa mit Familie in Wien, ist laut Koordinationsstelle voraussichtlich ab April 2027 möglich, dann ohne "
-     "Netzentgelt-Rabatt. EBZ betreibt eine eigene Erneuerbare-Energie-Gemeinschaft, die EBZ-Energiegemeinschaft: "
+     "Sie teilen Ihren Strom mit Nachbarn oder Verwandten, statt ihn günstig einzuspeisen, und bekommen dafür einen "
+     "fixen Preis statt des monatlich schwankenden Marktpreises. Als Bezieher kaufen Sie Strom aus der Region zu einem "
+     "festen Preis. Seit dem ElWG (Oktober 2026) gibt es fünf Modelle, darunter Bürgerenergiegemeinschaft und "
+     "Peer-to-Peer-Vertrag. EBZ betreibt eine eigene Erneuerbare-Energie-Gemeinschaft, die EBZ-Energiegemeinschaft: "
      f"Strombezug und Vergütung je {EBZ_EG['bezug_str']} ct netto pro kWh, dazu {EBZ_EG['service_str']} ct "
      f"Servicegebühr auf die gehandelte Menge (Stand {EBZ_EG['stand']}). Ihr Stromliefervertrag bleibt bestehen."),
     ("Kann ich die Anlage finanzieren?",
@@ -117,7 +115,7 @@ def build():
                  "title": "Energiemanagement", "text": "Ein System steuert Anlage, Speicher, Wärmepumpe und Wallbox automatisch, mit Monitoring per App.",
                  "link_key": "ems", "link_text": "Energiemanagement"},
                 {"img": IMG["eg_drohne"], "alt": "Wohngebiet aus der Luft",
-                 "title": "Energiegemeinschaft", "text": "Überschuss mit Nachbarn oder Familie teilen, statt ihn nur einzuspeisen. In lokalen und regionalen Erneuerbare-Energie-Gemeinschaften sinkt zusätzlich das Netzentgelt. Mitmachen geht auch ohne eigene Anlage.",
+                 "title": "Energiegemeinschaft", "text": "Überschuss mit Nachbarn oder Familie teilen, statt ihn nur einzuspeisen. Mitmachen geht auch ohne eigene Anlage.",
                  "link_key": "eg_privat", "link_text": f"EBZ-Energiegemeinschaft: {EBZ_EG['bezug_str']} ct netto"},
                 {"img": IMG["balkon"], "alt": "Balkonkraftwerk an einem Geländer",
                  "title": "Balkonkraftwerk und Wallbox", "text": "Der einfache Einstieg für Mieter und die Ladelösung für Ihr E-Auto.",

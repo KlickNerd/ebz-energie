@@ -819,12 +819,12 @@ def eg_band():
           <p class="eyebrow">Neu: die {EBZ_EG['name']}</p>
           <h2>Strom aus der Region teilen, mit oder ohne eigene <span style="white-space:nowrap">PV-Anlage</span></h2>
           <p class="lead">EBZ Energie betreibt eine eigene Erneuerbare-Energie-Gemeinschaft. Die Anmeldung läuft
-          online über energyfamily, Ihr Stromliefervertrag bleibt bestehen.</p>
+          online, Ihr Stromliefervertrag bleibt bestehen.</p>
           <div class="egband__who">
-            <div><b>Ohne eigene PV-Anlage</b><span>Sie beziehen Strom aus der Region für {B} ct netto je kWh. Im
-            Nahbereich sinkt zusätzlich das Netzentgelt.</span></div>
+            <div><b>Ohne eigene PV-Anlage</b><span>Sie beziehen Strom aus der Region zum fixen Preis von {B} ct netto
+            je kWh.</span></div>
             <div><b>Mit PV-Anlage</b><span>Sie geben Ihren Überschuss für {E} ct netto je kWh weiter, zum fixen
-            Preis statt zum monatlich schwankenden OeMAG-Marktpreis.</span></div>
+            Preis statt zum monatlich schwankenden Marktpreis.</span></div>
           </div>
           <div class="hero__cta">{eg_anmelden("Jetzt online anmelden", cls="btn btn--primary")}
             {a('eg_privat', 'Konditionen und Rechenbeispiel', cls='btn btn--light')}</div>
@@ -838,8 +838,7 @@ def eg_band():
           <div><b>{B} ct</b><span>Strombezug je kWh</span></div>
           <div><b>{E} ct</b><span>Vergütung je eingespeister kWh</span></div>
           <div><b>{SV} ct</b><span>Servicegebühr je gehandelter kWh</span></div>
-          <p class="form-note">Netto exkl. Steuern und Abgaben, Stand {EBZ_EG['stand']}. Ob Ihr Zählpunkt im
-          Nahbereich liegt und der Netzentgelt-Rabatt gilt, prüft der Netzbetreiber bei der Anmeldung.</p>
+          <p class="form-note">Netto exkl. Steuern und Abgaben, Stand {EBZ_EG['stand']}.</p>
         </div>
         </div>
       </div>
