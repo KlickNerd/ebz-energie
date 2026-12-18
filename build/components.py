@@ -832,9 +832,9 @@ def eg_band():
         <div class="egband__side">
         <figure class="egband__mario">
           <img src="{IMG['mario']}" alt="{AUTHOR}, {AUTHOR_ROLE}" width="800" height="750" loading="lazy">
-          <figcaption><b>{AUTHOR}</b><span>{AUTHOR_ROLE}</span></figcaption>
         </figure>
         <div class="egband__prices">
+          <p class="egband__name"><b>{AUTHOR}</b><span>{AUTHOR_ROLE}</span></p>
           <div><b>{B} ct</b><span>Strombezug je kWh</span></div>
           <div><b>{E} ct</b><span>Vergütung je eingespeister kWh</span></div>
           <div><b>{SV} ct</b><span>Servicegebühr je gehandelter kWh</span></div>
